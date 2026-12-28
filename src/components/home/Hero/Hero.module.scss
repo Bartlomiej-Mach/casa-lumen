@@ -139,6 +139,13 @@
   }
 }
 
+// --drift: how much faster than the page, as a share of the way.
+@keyframes drift {
+  to {
+    translate: 0 calc(-1 * var(--drift) * var(--stop));
+  }
+}
+
 @keyframes show {
   to {
     opacity: 1;
@@ -157,13 +164,60 @@
     margin-top: #{fluid(8, 16)};
   }
 
+  // The texts leave with the page, past the header (decision of the user). They only fade when the
+  // hero is about to stop with a part of them still at the top of the screen.
   > * {
-    @include fade-under-header;
+    @include fade-under-header(rem(80));
+  }
+
+  > h1 {
+    @include fade-under-header(rem(24));
+    animation-range: exit 0% exit 0.55em;
   }
 
   // It would hold the opacity of the toggle at 1 before it comes in.
   :global(html[data-intro]) & > button {
-    animation: none;
+    animation-name: none;
+  }
+
+  @include wide-frame {
+    @supports (animation-timeline: scroll()) {
+      > :is(h1, p, button) {
+        --stop: calc(var(--side) - #{svh(100)});
+
+        animation-name: hide;
+        animation-timeline: scroll();
+        animation-range: calc(var(--stop) - #{rem(160)}) var(--stop);
+      }
+
+      // Parallax: the texts are closer than the houses, so they leave faster than the photo.
+      // The title is the fastest, which also keeps the lines from running into each other.
+      @include motion-ok {
+        > :is(h1, p, button) {
+          animation-name: hide, drift;
+          animation-range:
+            calc(var(--stop) - #{rem(160)}) var(--stop),
+            0px var(--stop);
+        }
+
+        > h1 {
+          --drift: 0.45;
+        }
+
+        > p {
+          --drift: 0.3;
+        }
+
+        > button {
+          --drift: 0.15;
+        }
+
+        // Only the fade waits for the entrance, or the toggle would jump at its end.
+        :global(html[data-intro]) & > button {
+          animation-name: none, drift;
+        }
+      }
+    }
   }
 
   [data-letter] {
