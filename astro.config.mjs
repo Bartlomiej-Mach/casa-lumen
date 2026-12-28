@@ -29,7 +29,8 @@ export default defineConfig({
       cssVariable: '--font-manrope',
       weights: ['400 800'],
       styles: ['normal'],
-      subsets: ['latin'],
+      // The second one only for Polish letters in the footer; browsers fetch it when they need it.
+      subsets: ['latin', 'latin-ext'],
       fallbacks: ['Arial', 'sans-serif'],
     },
   ],

@@ -1,0 +1,265 @@
+@use 'abstracts' as *;
+
+// Figma: frames of 1920 x 1080, the open photo is 2880 x 2160.
+.architecture {
+  // Upright screens. Shares of the screen: where the photo starts and how far it grows.
+  --screen: #{lvh(100)};
+  --photo-width: 100%;
+  --photo-height: #{lvh(118)};
+  --open-screens: 1.4;
+  --start-side: 15%;
+  --start-top: 0.2;
+  --start-bottom: 0.76;
+  --start-zoom: 0.78;
+  --start-shift: 0;
+  --end-side: 15%;
+
+  // One pixel of the Figma flowers, and how far they wait outside the screen.
+  --px: #{rem(0.56)};
+  --tuck: 400;
+
+  position: relative;
+  background: var(--color-bg);
+
+  // The open photo covers the section. What shows when it shrinks belongs to the contact below.
+  &[data-open] {
+    background: var(--midnight);
+  }
+
+  @include up('md') {
+    --px: #{rem(0.72)};
+    --tuck: 220;
+  }
+
+  // A phone on its side: a taller photo keeps the quote clear of the title.
+  @media (max-height: 500px) and (orientation: landscape) {
+    --photo-height: #{lvh(200)};
+    --start-top: 0.24;
+    --start-bottom: 0.88;
+    --px: #{rem(0.44)};
+    --tuck: 0;
+  }
+
+  @include wide-frame {
+    --screen: 100svh;
+    --photo-width: 150%;
+    --photo-height: 112.5vw;
+    --open-screens: 1.7;
+    --start-side: 22.27%;
+    --start-top: 0.176;
+    --start-bottom: 0.813;
+    --start-zoom: 0.67;
+    --start-shift: -0.123;
+    // Leaves 960 of 1920 px. Figma has 600, which looked too small (decision of the user).
+    --end-side: 25%;
+    --px: calc(100vw / 1920);
+    --tuck: 0;
+  }
+
+  @include pinned {
+    // The photo opens during the first part, then scrolls like the rest of the page.
+    height: calc(var(--photo-height) + var(--screen) * var(--open-screens));
+  }
+}
+
+.stage {
+  position: relative;
+  height: var(--photo-height);
+  overflow: clip;
+
+  @include pinned {
+    position: sticky;
+    top: 0;
+  }
+}
+
+// Architecture.motion.ts moves the edges from the small photo to the whole stage.
+.window,
+.area {
+  --edge-top: 0px;
+  --edge-side: 0%;
+  --edge-bottom: 0px;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--edge-top) var(--edge-side) var(--edge-bottom));
+}
+
+.area {
+  position: absolute;
+  inset: var(--edge-top) var(--edge-side) var(--edge-bottom);
+  pointer-events: none;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--photo-width)) / 2);
+  width: var(--photo-width);
+  height: 100%;
+  transform-origin: 50% 0;
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+}
+
+// Behind the header. It stays at the top of the screen while the photo scrolls.
+.headerShade {
+  position: sticky;
+  top: 0;
+  height: calc(var(--screen) * 0.42);
+  background: linear-gradient(rgb(16 26 46 / 62%), rgb(16 26 46 / 50%) 35%, transparent);
+}
+
+// Behind the quote.
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent calc(100% - var(--screen) * 0.65),
+    rgb(16 26 46 / 80%) calc(100% - var(--screen) * 0.2)
+  );
+
+  @include wide-frame {
+    background: linear-gradient(
+      transparent calc(100% - var(--screen) * 0.75),
+      rgb(16 26 46 / 32%) calc(100% - var(--screen) * 0.45),
+      rgb(16 26 46 / 60%)
+    );
+  }
+}
+
+.title {
+  position: absolute;
+  top: calc(var(--screen) * 0.115);
+  left: 50%;
+  // As wide as the screen: 12 letters take 7 times the font size.
+  font-size: 13.2vw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+}
+
+.about {
+  --color-bg: var(--midnight);
+
+  position: absolute;
+  right: var(--page-margin);
+  // The difference keeps the text above the toolbar of a phone browser.
+  bottom: calc(#{rem(32)} + #{lvh(100)} - #{svh(100)});
+  left: var(--page-margin);
+  display: grid;
+  gap: rem(24);
+
+  :focus-visible {
+    outline-color: currentcolor;
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  // Figma: the text from x 241, the ring from x 1198, both on the last screen of the photo.
+  @include wide-frame {
+    --frame-px: min(100vw / 1920, 100svh / 1080);
+
+    right: auto;
+    bottom: 0;
+    left: calc(240 / 1920 * 100vw);
+    grid-template-columns: calc(957 * var(--frame-px)) auto;
+    align-items: end;
+    gap: 0;
+    padding-bottom: calc(104 * var(--frame-px));
+  }
+}
+
+.quote {
+  display: grid;
+  gap: rem(16);
+
+  @include wide-frame {
+    --indent: calc(180 * var(--frame-px));
+
+    gap: calc(48 * var(--frame-px));
+    margin-bottom: calc(206 * var(--frame-px));
+  }
+}
+
+.text {
+  max-width: rem(560);
+  font: 400 #{fluid(28, 48)} / 1.2 var(--font-heading);
+  text-indent: var(--indent, 0);
+
+  > * {
+    text-indent: 0;
+  }
+
+  @include wide-frame {
+    max-width: calc(840 * var(--frame-px));
+    font-size: max(#{rem(24)}, calc(48 * var(--frame-px)));
+  }
+}
+
+.author {
+  padding-left: var(--indent, 0);
+}
+
+.call {
+  --size: #{rem(112)};
+
+  justify-self: end;
+
+  @include wide-frame {
+    --size: max(#{rem(144)}, calc(250 * var(--frame-px)));
+    --dot: calc(16 * var(--frame-px));
+  }
+}
+
+// Figma: a branch 979 px wide, turned to reach in from the side. Only where it can move away.
+.flowers {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  height: var(--screen);
+  visibility: hidden;
+  pointer-events: none;
+
+  @include pinned {
+    display: block;
+  }
+
+  > * {
+    height: 100%;
+  }
+}
+
+.flowersRight {
+  --lower: 22;
+
+  scale: -1 1;
+}
+
+.branch {
+  position: absolute;
+  top: calc(50.6% + (268 + var(--lower, 0)) * var(--px));
+  left: calc((-544 - var(--tuck)) * var(--px));
+  width: calc(979 * var(--px));
+  max-width: none;
+  height: auto;
+  rotate: -62deg;
+  transform-origin: 0 0;
+}

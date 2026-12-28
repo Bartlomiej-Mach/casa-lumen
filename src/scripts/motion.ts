@@ -32,8 +32,29 @@ export async function loadGsap() {
 
   gsap.registerPlugin(ScrollTrigger);
   smoothScroll?.on('scroll', ScrollTrigger.update);
+  watchRotation(ScrollTrigger);
 
   return { gsap, ScrollTrigger };
+}
+
+let isRotationWatched = false;
+
+/**
+ * On touch screens ScrollTrigger ignores a return to the width it started with, so after turning
+ * the phone and turning it back every scene would keep the positions of the other layout.
+ */
+function watchRotation(scrollTrigger: { isTouch: number; refresh: () => void }) {
+  if (isRotationWatched || !scrollTrigger.isTouch) return;
+  isRotationWatched = true;
+
+  let width = window.innerWidth;
+  let timer = 0;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => scrollTrigger.refresh(), 200);
+  });
 }
 
 /** Scrolls the page to a position in px, through Lenis where it runs. */
@@ -49,9 +70,9 @@ export type ScrollTriggerStatic = Awaited<ReturnType<typeof loadGsap>>['ScrollTr
 /** Same condition as the `pinned` mixin, which lays the scenes out. */
 export const PINNED_QUERY = '(prefers-reduced-motion: no-preference) and (scripting: enabled)';
 
-/** Runs `build` while pinned scenes are on. Returns a function that removes the animation. */
+/** Runs `build` while pinned scenes are on; it may return its own clean-up. Returns a function that removes the animation. */
 export function pinnedMotion(
-  build: (gsap: Gsap, scrollTrigger: ScrollTriggerStatic) => void,
+  build: (gsap: Gsap, scrollTrigger: ScrollTriggerStatic) => void | (() => void),
   query = PINNED_QUERY,
 ) {
   let isCancelled = false;

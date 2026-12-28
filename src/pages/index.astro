@@ -5,6 +5,9 @@ import Hero from '~/components/home/Hero/Hero';
 import { getHeroImages } from '~/components/home/Hero/Hero.images';
 import Amenities from '~/components/home/Amenities/Amenities';
 import { getAmenityImages } from '~/components/home/Amenities/Amenities.images';
+import Architecture from '~/components/home/Architecture/Architecture';
+import { getArchitectureImages } from '~/components/home/Architecture/Architecture.images';
+import Contact from '~/components/home/Contact/Contact';
 import Homes from '~/components/home/Homes/Homes';
 import { getHomeImages } from '~/components/home/Homes/Homes.images';
 import Opening from '~/components/home/Opening/Opening';
@@ -16,13 +19,14 @@ import { getResidenceImages } from '~/components/home/Residence/Residence.images
 import ScrollProgress from '~/components/layout/ScrollProgress/ScrollProgress';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
-const [hero, reasons, garden, residence, homes, amenities] = await Promise.all([
+const [hero, reasons, garden, residence, homes, amenities, architecture] = await Promise.all([
   getHeroImages(),
   getReasonImages(),
   getGardenImages(),
   getResidenceImages(),
   getHomeImages(),
   getAmenityImages(),
+  getArchitectureImages(),
 ]);
 ---
 
@@ -37,4 +41,6 @@ const [hero, reasons, garden, residence, homes, amenities] = await Promise.all([
   <Residence client:idle photo={residence.photo} flowers={residence.flowers} />
   <Homes client:idle images={homes} />
   <Amenities client:idle images={amenities} />
+  <Architecture client:idle photo={architecture.photo} flowers={architecture.flowers} />
+  <Contact client:idle />
 </BaseLayout>

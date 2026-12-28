@@ -23,8 +23,8 @@ const { title, description, overlayHeader = false } = Astro.props;
     <meta name="theme-color" content="#f6f1e8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Font cssVariable="--font-lora" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-lora" preload={[{ style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-manrope" preload={[{ subset: 'latin' }]} />
     <Seo title={title} description={description} />
     <slot name="head" />
   </head>

@@ -1,0 +1,56 @@
+@use 'abstracts' as *;
+
+// Figma: a frame of 1920 x 1080, the photo above ends at y 132 and the logo starts at y 252.
+.contact {
+  padding: #{fluid(72, 120)} var(--page-margin) #{fluid(24, 82)};
+  background: var(--midnight);
+  overflow: clip;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  color: var(--color-text);
+  text-align: center;
+  transform-origin: 50% 0;
+
+  > h2 {
+    margin-top: #{fluid(24, 40)};
+  }
+
+  // A phone on its side is lower than the content, so the text passes under the header.
+  @media (max-height: 500px) and (orientation: landscape) {
+    > h2,
+    > .phone,
+    > .address {
+      @include fade-under-header;
+    }
+  }
+}
+
+.logo {
+  --logo-size: #{fluid(72, 110)};
+}
+
+.phone {
+  margin-top: rem(6);
+  // Display/Section, but its 17 characters always stay on one line.
+  font: 400 min(10.4vw, var(--text-section)) / 1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.address {
+  display: grid;
+  margin-block: #{fluid(24, 36)} #{fluid(32, 36)};
+  font-size: #{fluid(16, 20)};
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.office {
+  margin-bottom: rem(8);
+  font-size: #{fluid(14, 16)};
+}

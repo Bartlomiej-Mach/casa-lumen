@@ -1,8 +1,26 @@
 @use 'abstracts' as *;
 
+// Figma: from x 421 to x 1498 of 1920, so it stays clear of the progress bar on the left.
 .footer {
-  display: grid;
-  gap: rem(24);
-  padding-block: rem(48);
-  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: rem(20) rem(40);
+  padding: rem(48) var(--page-margin) #{fluid(32, 60)};
+  background: var(--midnight);
+
+  @include up('lg') {
+    padding-inline: 21.9vw;
+  }
+
+  p {
+    display: grid;
+    gap: rem(4);
+  }
+
+  @include up('md') {
+    p + p {
+      text-align: right;
+    }
+  }
 }

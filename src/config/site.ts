@@ -3,7 +3,8 @@ export const site = {
   tagline: 'A home full of light',
   description:
     'Casa Lumen is a Mediterranean residence of sunlit apartments built from local stone, a few steps from the sea.',
-  conceptNote: 'Casa Lumen is a concept project. The residence and its apartments are fictional.',
+  conceptNote: 'Concept project, not a real residence',
+  author: 'Bartłomiej Mach',
 } as const;
 
 export const navigation = [
