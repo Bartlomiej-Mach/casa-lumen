@@ -19,33 +19,27 @@
   }
 
   // The hover colour: a larger circle that rolls in from behind the arrow.
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -25%;
-    border-radius: 50%;
-    background: currentcolor;
-    transform: translateX(-101%);
-  }
-
-  @include hover {
+  // Touch screens do not get it at all; there the focus ring alone marks the button.
+  @include mouse {
     &::before {
-      transform: none;
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -25%;
+      border-radius: 50%;
+      background: currentcolor;
+      transform: translateX(-101%);
     }
 
-    .window {
-      color: var(--color-bg);
-    }
-  }
+    &:hover,
+    &:focus-visible {
+      &::before {
+        transform: none;
+      }
 
-  &:focus-visible {
-    &::before {
-      transform: none;
-    }
-
-    .window {
-      color: var(--color-bg);
+      .window {
+        color: var(--color-bg);
+      }
     }
   }
 }
@@ -58,7 +52,12 @@
 .copy {
   position: absolute;
   inset: 0;
+  display: none;
   transform: translateX(-100%);
+
+  @include mouse {
+    display: block;
+  }
 }
 
 @include motion-ok {

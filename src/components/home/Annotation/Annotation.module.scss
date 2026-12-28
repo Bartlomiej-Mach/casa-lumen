@@ -25,6 +25,8 @@
   width: rem(48);
   height: rem(48);
   border-radius: 50%;
+  // Keeps the layers of the point to itself, so the open card lies above every other point.
+  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 
   &::before,

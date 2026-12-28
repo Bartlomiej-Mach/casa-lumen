@@ -75,7 +75,7 @@ export default function Hero({ day, night }: Props) {
         <DayNightToggle isNight={isNight} onToggle={toggleNight} />
       </div>
 
-      <div className={styles.stage}>
+      <div className={styles.stage} data-hero-points>
         {annotations.map((annotation) => (
           <Annotation
             key={annotation.id}

@@ -1,5 +1,8 @@
 import { pinnedMotion, type Gsap } from '~/scripts/motion';
 
+/** Same condition as the wide-frame mixin. */
+const WIDE_QUERY = '(min-width: 64rem) and (min-aspect-ratio: 4/3)';
+
 /** Where the top of the small arch pauses its rise and starts to grow: y 640 of 1080 in Figma. */
 const FIRST_STOP = 0.5926;
 /** Centre of the logo below the top of the small arch, as a share of the arch radius. */
@@ -22,6 +25,7 @@ function buildTimeline(gsap: Gsap, parts: Parts) {
   // On upright screens the hero text is still in view when the arch arrives.
   const opening = root.closest('[data-opening]');
   const heroPhoto = opening?.querySelector('[data-hero-photo]') ?? null;
+  const heroPoints = opening?.querySelector('[data-hero-points]') ?? null;
   const heroText = opening?.querySelector('[data-hero-text]') ?? null;
 
   // Measured again on every refresh. offset* ignores transforms, so it gives the resting layout.
@@ -88,6 +92,13 @@ function buildTimeline(gsap: Gsap, parts: Parts) {
       { y: () => logoOffset(firstStop()), duration: 45 },
       0,
     )
+    // Where cards open at the bottom of the screen, the arch would lie on them, so the points
+    // leave when it arrives. Wide screens keep them.
+    .to(
+      heroPoints,
+      { autoAlpha: () => (window.matchMedia(WIDE_QUERY).matches ? 1 : 0), duration: 12 },
+      0,
+    )
     .to(heroText, { autoAlpha: 0, duration: 35 }, 10)
     // 2. It opens into a dome and the title runs along its edge.
     .to(domes, { scale: 1, duration: 60, ease: 'sine.inOut' }, 45)
@@ -115,6 +126,8 @@ function buildTimeline(gsap: Gsap, parts: Parts) {
       },
       140,
     )
-    .to(content, { y: () => -screen(), duration: 100 }, 140)
+    // Starts slowly and has faded out before it speeds up, so the title stays inside the arch.
+    // On upright screens the arch has little way to go and a steady pace would overtake its edge.
+    .to(content, { y: () => -screen(), duration: 100, ease: 'power1.in' }, 140)
     .to(content, { opacity: 0, duration: 28 }, 144);
 }

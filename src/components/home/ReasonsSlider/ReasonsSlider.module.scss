@@ -5,14 +5,22 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  align-content: center;
-  min-height: #{svh(100)};
-  // Figma: the title starts at y 196, under a 208 px header.
-  padding-block: calc(var(--header-height) - #{fluid(0, 12)}) #{fluid(48, 64)};
+  align-content: start;
+  // Phones and upright tablets: as high as its content. A full screen left large gaps.
+  padding-block: calc(var(--header-height) + #{rem(16)}) #{fluid(40, 64)};
   text-align: center;
 
+  // The garden photo below starts with a sky in the page colour, which looks like empty space.
+  // On upright screens it slides under the end of this section.
+  @media (orientation: portrait) {
+    z-index: 1;
+    margin-bottom: #{lvh(-20)};
+  }
+
+  // Figma: a full screen, the title starts at y 196, under a 208 px header.
   @include wide-frame {
-    align-content: start;
+    min-height: 100svh;
+    padding-top: calc(var(--header-height) - #{fluid(0, 12)});
   }
 
   // Slides in over the last screen of the pinned arch, which already has the page colour.

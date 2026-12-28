@@ -51,11 +51,19 @@ export default function Annotation(props: Props) {
       if (hadFocus) trigger.current?.focus({ preventScroll: true });
     };
 
+    // The card stays with the hero: it goes away when the arch that ends the hero comes into view.
+    const arch = document.querySelector('[data-cover]');
+    const onScroll = () => {
+      if (arch && arch.getBoundingClientRect().top < window.innerHeight - 1) onClose();
+    };
+
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scroll', onScroll);
     };
     // The parent passes a new onClose on every render; only opening matters here.
   }, [isOpen]);
