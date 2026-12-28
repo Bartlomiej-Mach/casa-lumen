@@ -1,0 +1,177 @@
+@use 'abstracts' as *;
+
+// Light text on dark photos: stronger than the page colour of the day theme.
+.amenities[data-theme] {
+  --color-bg: var(--midnight);
+
+  isolation: isolate;
+  // The turned square around the dot of the round link is wider than the link.
+  overflow: clip;
+  background: var(--color-bg);
+
+  :focus-visible {
+    outline-color: currentcolor;
+  }
+}
+
+.slider {
+  // Phones and tablets: a fixed height. With one that follows the screen the page would jump
+  // each time the browser hides or shows its toolbar.
+  --photo-height: 62%;
+
+  height: rem(680);
+  grid-template-rows: 1fr auto auto;
+  row-gap: rem(20);
+  padding: var(--header-height) var(--page-margin) rem(32);
+
+  @include up('md') {
+    height: rem(820);
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    height: rem(460);
+  }
+
+  // Figma: a frame of 1920 x 1080.
+  @include wide-frame {
+    --photo-height: 100%;
+    --px: min(100vw / 1920, 100svh / 1080);
+
+    grid-template-rows: 100%;
+    height: 100svh;
+    min-height: rem(560);
+    padding: 0;
+  }
+
+  // Shade over the photos. It stays still while they move.
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    // On phones the photo ends in plain Midnight, where the text begins.
+    background:
+      linear-gradient(rgb(16 26 46 / 55%), transparent 24%),
+      linear-gradient(transparent 28%, var(--midnight) var(--photo-height)), rgb(16 26 46 / 15%);
+    pointer-events: none;
+
+    // Also behind the names, which run over a pale sky.
+    @include wide-frame {
+      background:
+        radial-gradient(ellipse 32% 44% at 82% 26%, rgb(16 26 46 / 60%) 25%, transparent),
+        linear-gradient(rgb(16 26 46 / 45%), transparent 25%),
+        linear-gradient(transparent 45%, rgb(16 26 46 / 80%)), rgb(16 26 46 / 18%);
+    }
+  }
+}
+
+.slider .photo {
+  position: absolute;
+  inset: 0 0 auto;
+  // Out of the grid cell, up to the edges of the section.
+  grid-area: auto;
+  height: var(--photo-height);
+
+  > *,
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+
+.about {
+  z-index: 2;
+  grid-row: 2;
+  align-self: end;
+  // Swipes and clicks go through to the photo.
+  pointer-events: none;
+
+  @include wide-frame {
+    --indent: #{px(180)};
+
+    grid-row: 1;
+    width: px(760);
+    margin: 0 0 px(59) px(240);
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    margin: 0 0 rem(12) var(--indent, 0);
+  }
+}
+
+.text {
+  max-width: rem(560);
+  font: 400 #{fluid(28, 48)} / 1.2 var(--font-heading);
+  text-indent: var(--indent, 0);
+
+  > * {
+    text-indent: 0;
+  }
+
+  @include wide-frame {
+    max-width: none;
+    font-size: max(#{rem(24)}, #{px(48)});
+  }
+}
+
+// Next to the arrows on phones, at the bottom right of large screens.
+.call {
+  --size: #{rem(104)};
+
+  z-index: 2;
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
+
+  @include wide-frame {
+    --size: max(#{rem(144)}, #{px(250)});
+    --dot: #{px(16)};
+
+    grid-row: 1;
+    justify-self: start;
+    margin: 0 0 px(55) px(1336);
+  }
+}
+
+.controls {
+  z-index: 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: start;
+  // Room for the round link.
+  max-width: calc(100% - #{rem(120)});
+
+  [data-slide-names] {
+    display: none;
+  }
+
+  @media (max-width: 359px) {
+    > * {
+      gap: rem(8);
+    }
+  }
+
+  @include wide-frame {
+    --name-height: #{px(60)};
+
+    grid-row: 1;
+    align-self: start;
+    max-width: none;
+    margin: px(205) 0 0 px(1310);
+
+    [data-slide-names] {
+      display: block;
+    }
+
+    > :not([data-slide-names]) {
+      display: none;
+    }
+  }
+}

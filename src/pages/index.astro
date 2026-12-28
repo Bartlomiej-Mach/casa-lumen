@@ -1,16 +1,14 @@
 ---
-import gardenDay from '~/assets/images/garden/garden-day-1920.webp';
-import gardenNight from '~/assets/images/garden/garden-night-1920.webp';
-import heroDay from '~/assets/images/hero/hero-day-1920.webp';
-import heroNight from '~/assets/images/hero/hero-night-1920.webp';
+import gardenDay from '~/assets/images/garden/day.webp';
+import gardenNight from '~/assets/images/garden/night.webp';
+import heroDay from '~/assets/images/hero/day.webp';
+import heroNight from '~/assets/images/hero/night.webp';
 import flowersBottom from '~/assets/images/residence/flowers-bottom.webp';
 import flowersTop from '~/assets/images/residence/flowers-top.webp';
 import terrace from '~/assets/images/residence/terrace.webp';
-import neighbours from '~/assets/images/reasons/neighbours.webp';
-import stone from '~/assets/images/reasons/stone.webp';
-import sun from '~/assets/images/reasons/sun.webp';
 import GardenQuote from '~/components/home/GardenQuote/GardenQuote';
 import Hero from '~/components/home/Hero/Hero';
+import Amenities from '~/components/home/Amenities/Amenities';
 import Homes from '~/components/home/Homes/Homes';
 import Opening from '~/components/home/Opening/Opening';
 import ReasonsArch from '~/components/home/ReasonsArch/ReasonsArch';
@@ -77,42 +75,60 @@ const [terracePhoto, hanging, standing] = await Promise.all([
   ]),
 ]);
 
-// The file name is the id of the reason: sun, stone or neighbours.
-const reasonFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '~/assets/images/reasons/*.{webp,avif,jpg,jpeg,png}',
-  { eager: true },
-);
-const reasonImages = Object.fromEntries(
-  await Promise.all(
-    Object.entries(reasonFiles).map(async ([path, file]) => [
-      path.split('/').at(-1)!.split('.')[0],
-      await getImageSource([
-        {
-          src: file.default,
-          ratio: 9 / 16,
-          widths: [480, 712, 1080, 1424],
-          sizes: '(min-width: 1920px) 712px, (min-width: 768px) 40vw, 90vw',
-        },
-      ]),
+// Sections with several slides load their whole folder. The file name is the id of the slide.
+type Photos = Record<string, { default: ImageMetadata }>;
+
+const getSources = async (
+  photos: Photos,
+  getSource: (src: ImageMetadata, id: string) => ReturnType<typeof getImageSource>,
+) =>
+  Object.fromEntries(
+    await Promise.all(
+      Object.entries(photos).map(async ([path, photo]) => {
+        const id = path.split('/').at(-1)!.split('.')[0]!;
+        return [id, await getSource(photo.default, id)] as const;
+      }),
+    ),
+  );
+
+const [reasonImages, homeImages, amenityImages] = await Promise.all([
+  getSources(import.meta.glob('~/assets/images/reasons/*.webp', { eager: true }), (src) =>
+    getImageSource([
+      {
+        src,
+        ratio: 9 / 16,
+        widths: [480, 712, 1080, 1424],
+        sizes: '(min-width: 1920px) 712px, (min-width: 768px) 40vw, 90vw',
+      },
     ]),
   ),
-);
-
-// The same photos as in the reasons, cut to an upright frame of 530 x 700.
-const getHomeSource = (src: ImageMetadata) =>
-  getImageSource([
-    {
-      src,
-      ratio: 700 / 530,
-      widths: [360, 530, 720, 818],
-      sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) min(28vw, 50vh), min(90vw, 45vh)',
-    },
-  ]);
-
-const [gardenHome, terraceHome, penthouse] = await Promise.all([
-  getHomeSource(stone),
-  getHomeSource(sun),
-  getHomeSource(neighbours),
+  getSources(import.meta.glob('~/assets/images/homes/*.webp', { eager: true }), (src) =>
+    getImageSource([
+      {
+        src,
+        widths: [360, 530, 720, 818],
+        sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) min(28vw, 50vh), min(90vw, 45vh)',
+      },
+    ]),
+  ),
+  // As wide as the screen. Phones get a square cut, of the pool its right end.
+  getSources(import.meta.glob('~/assets/images/amenities/*.webp', { eager: true }), (src, id) =>
+    getImageSource([
+      {
+        src,
+        media: '(max-width: 480px)',
+        ratio: 1,
+        position: id === 'pool' ? 'right' : 'center',
+        widths: [480, 760, 1080],
+        sizes: '430px',
+      },
+      {
+        src,
+        widths: [1080, 1440, 1920],
+        sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) max(100vw, 178vh), 1460px',
+      },
+    ]),
+  ),
 ]);
 ---
 
@@ -125,5 +141,6 @@ const [gardenHome, terraceHome, penthouse] = await Promise.all([
   <ReasonsSlider client:visible images={reasonImages} />
   <GardenQuote client:idle day={garden} night={gardenAtNight} />
   <Residence client:idle photo={terracePhoto} flowers={{ hanging, standing }} />
-  <Homes client:idle images={{ garden: gardenHome, terrace: terraceHome, penthouse }} />
+  <Homes client:idle images={homeImages} />
+  <Amenities client:idle images={amenityImages} />
 </BaseLayout>

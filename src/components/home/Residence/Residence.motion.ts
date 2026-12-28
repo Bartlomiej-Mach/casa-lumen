@@ -125,12 +125,16 @@ function moveSideways(gsap: Gsap, parts: Parts) {
     },
   );
 
-  gsap.from(parts.coastText.children, {
-    x: px(140),
-    opacity: 0,
-    stagger: 0.15,
-    ease: 'power1.out',
-    scrollTrigger: during(parts.coastText, 'left right', 'left 60%'),
+  // One tween each: with `stagger` only the first element is hidden before its turn, so the
+  // others would be on the screen, vanish and jump to the side.
+  [...parts.coastText.children].forEach((element, index) => {
+    const delay = index * 7.5;
+    gsap.from(element, {
+      x: px(140),
+      opacity: 0,
+      ease: 'power1.out',
+      scrollTrigger: during(parts.coastText, `left ${100 - delay}%`, `left ${75 - delay}%`),
+    });
   });
 
   gsap.from(parts.placesLines, {

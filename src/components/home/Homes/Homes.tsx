@@ -7,7 +7,7 @@ import { homes, type HomeType } from './Homes.data';
 import styles from './Homes.module.scss';
 
 interface Props {
-  images: Record<HomeType, ImageSource>;
+  images: Partial<Record<HomeType, ImageSource>>;
 }
 
 /** The three types of apartments, one per slide. */

@@ -1,0 +1,76 @@
+@use 'abstracts' as *;
+
+// The parent may set --name-height, the height of one row.
+.names {
+  position: relative;
+  padding-left: calc(0.45 * var(--name-height, #{rem(48)}));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 1px;
+    width: 1px;
+    background: currentcolor;
+    opacity: 0.4;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  height: var(--name-height, #{rem(48)});
+  font: 400 calc(0.8 * var(--name-height, #{rem(48)})) / 1 var(--font-heading);
+  white-space: nowrap;
+  opacity: 0.65;
+  transition: opacity 500ms;
+
+  &[aria-current],
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @include hover {
+    opacity: 1;
+  }
+}
+
+// A horizontal line turned by 90 degrees, so that it fills like the one between the arrows.
+.mark {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: var(--name-height, #{rem(48)});
+  height: 3px;
+  overflow: clip;
+  transform: translateY(calc(var(--active) * var(--name-height, #{rem(48)}))) rotate(90deg);
+  transform-origin: 0 0;
+
+  @include motion-ok {
+    transition: transform 800ms var(--ease-in-out);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentcolor;
+    opacity: 0.35;
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  transform-origin: left;
+
+  @include motion-ok {
+    transform: scaleX(0);
+  }
+}

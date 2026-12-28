@@ -1,6 +1,7 @@
 export type HomeType = 'garden' | 'terrace' | 'penthouse';
 
 export interface Home {
+  /** Also the file name of its photo in assets/images/homes. */
   id: HomeType;
   title: string;
   bedrooms: string;

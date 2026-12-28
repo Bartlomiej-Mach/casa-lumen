@@ -12,15 +12,13 @@ interface Props {
   onMove: (direction: 1 | -1) => void;
   /** The line starts empty for each slide, see useAutoplay. */
   isCountdown?: boolean;
-  /** The filled part of the line. */
-  line?: RefObject<HTMLSpanElement | null>;
   ref?: RefObject<HTMLDivElement | null>;
   className?: string | undefined;
 }
 
 /** Arrows, slide number and a line that fills up. */
 export default function SliderControls(props: Props) {
-  const { active, count, item, onMove, isCountdown = false, line, ref, className } = props;
+  const { active, count, item, onMove, isCountdown = false, ref, className } = props;
 
   return (
     <div ref={ref} className={cx(styles.controls, className)}>
@@ -30,7 +28,7 @@ export default function SliderControls(props: Props) {
       </span>
       <span className={styles.line}>
         <span
-          ref={line}
+          data-countdown={isCountdown || undefined}
           className={cx(styles.filled, isCountdown && styles.countdown)}
           style={{ '--filled': (active + 1) / count } as CSSProperties}
         />

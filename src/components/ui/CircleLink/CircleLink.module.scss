@@ -1,0 +1,90 @@
+@use 'abstracts' as *;
+
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size, #{rem(128)});
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-decoration: none;
+
+  > :last-child {
+    position: relative;
+
+    @include motion-ok {
+      transition: color 300ms 150ms;
+    }
+  }
+
+  @include hover {
+    .ring::before {
+      transform: none;
+    }
+
+    .orbit {
+      rotate: 405deg;
+    }
+
+    > :last-child {
+      color: var(--color-bg);
+    }
+  }
+
+  &:focus-visible {
+    .ring::before {
+      transform: none;
+    }
+
+    > :last-child {
+      color: var(--color-bg);
+    }
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(16 26 46 / 25%);
+  box-shadow: inset 0 0 0 1px;
+  overflow: clip;
+
+  // The hover colour: a larger circle, so it rises with a round top.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -5%;
+    border-radius: 50%;
+    background: currentcolor;
+    transform: translateY(101%);
+
+    @include motion-ok {
+      transition: transform 700ms var(--ease-in-out);
+    }
+  }
+}
+
+// Turned by 45 degrees, the dot at its top stands where the design has it.
+.orbit {
+  position: absolute;
+  inset: 0;
+  rotate: 45deg;
+  pointer-events: none;
+
+  @include motion-ok {
+    transition: rotate 1200ms var(--ease-in-out);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--dot, #{rem(12)});
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentcolor;
+    translate: -50% -50%;
+  }
+}
