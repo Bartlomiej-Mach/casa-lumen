@@ -71,6 +71,22 @@ $breakpoints: (
   }
 }
 
+/// Parts of the first screen that wait behind the loader of the first visit (see home/Intro) and
+/// come in while it opens. At any other time they are simply there. Only for SCSS modules.
+/// Rules in the block describe the hidden state.
+@mixin after-intro($delay, $duration: 900ms) {
+  :global(html[data-intro='load']) & {
+    @content;
+  }
+
+  :global(html[data-intro='open']) & {
+    transition:
+      opacity $duration ease-out $delay,
+      translate $duration var(--ease-soft) $delay,
+      scale $duration var(--ease-soft) $delay;
+  }
+}
+
 /// Large title inside a <Carousel>: its words are slower than those of the small text.
 @mixin carousel-title {
   --arrive: 1100ms;

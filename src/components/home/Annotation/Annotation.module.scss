@@ -29,6 +29,10 @@
   isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 
+  @include after-intro(1500ms, 700ms) {
+    scale: 0;
+  }
+
   &::before,
   &::after {
     content: '';

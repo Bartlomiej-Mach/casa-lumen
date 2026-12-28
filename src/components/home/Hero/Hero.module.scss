@@ -46,12 +46,19 @@
   position: absolute;
   inset: 0;
   transform-origin: 50% 65%;
+  // Sky until the photo is here, so the light title is readable from the start.
+  background: #2f557f;
 }
 
 .photo {
   position: absolute;
   inset: 0;
   transition: opacity var(--duration-theme) ease-in-out;
+
+  // Settles while the window of the loader opens.
+  @include after-intro(0ms, 2400ms) {
+    scale: 1.12;
+  }
 
   picture,
   img {
@@ -152,5 +159,29 @@
 
   > * {
     @include fade-under-header;
+  }
+
+  // It would hold the opacity of the toggle at 1 while the loader is on.
+  :global(html[data-intro]) & > button {
+    animation: none;
+  }
+
+  [data-letter] {
+    @include after-intro(calc(750ms + var(--letter) * 45ms), 1100ms) {
+      translate: 0 130%;
+    }
+  }
+
+  > p [data-word] {
+    @include after-intro(calc(1150ms + var(--index) * 70ms)) {
+      translate: 0 140%;
+    }
+  }
+
+  > button {
+    @include after-intro(1500ms) {
+      opacity: 0;
+      translate: 0 rem(16);
+    }
   }
 }

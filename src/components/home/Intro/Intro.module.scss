@@ -1,0 +1,116 @@
+@use 'abstracts' as *;
+
+.intro {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: none;
+  height: #{lvh(100)};
+  overflow: clip;
+  color: var(--color-text);
+
+  :global(html[data-intro]) & {
+    display: block;
+  }
+
+  :global(html[data-intro='open']) & {
+    pointer-events: none;
+  }
+}
+
+// From below: the pane hides the hero while it loads, the rim is the line of the arch, the cover
+// the page around it. When the window opens, both upper layers get a hole (see Intro.motion.ts).
+.pane,
+.rim,
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+}
+
+.pane {
+  :global(html[data-intro='open']) & {
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+}
+
+.rim,
+.cover {
+  visibility: hidden;
+
+  :global(html[data-intro='open']) & {
+    visibility: visible;
+  }
+}
+
+.rim {
+  background: var(--color-text);
+}
+
+.logo {
+  position: absolute;
+  top: #{svh(48)};
+  left: 50%;
+  width: #{fluid(132, 184)};
+  translate: -50% -50%;
+
+  // The rim has taken over the arch, so the drawn one goes at once and the sun melts into the photo.
+  :global(html[data-intro='open']) & {
+    > svg > path {
+      visibility: hidden;
+    }
+
+    > svg > g {
+      opacity: 0;
+      transition: opacity 450ms ease-out;
+    }
+  }
+}
+
+// The progress bar of the page lying on its side: a number that travels along a thin line.
+.counter {
+  --progress: 0;
+  --track: min(#{rem(400)}, 100vw - 2 * var(--page-margin));
+  --number: #{rem(40)};
+  --travel: calc(var(--progress) * (var(--track) - var(--number)));
+
+  position: absolute;
+  top: #{svh(88)};
+  left: calc(50% - var(--track) / 2);
+  display: grid;
+  align-items: center;
+  width: var(--track);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    height: 1px;
+    background: currentcolor;
+    opacity: 0.4;
+  }
+
+  &::before {
+    left: 0;
+    width: max(0px, var(--travel) - #{rem(6)});
+    opacity: 0.7;
+  }
+
+  &::after {
+    right: 0;
+    left: calc(var(--travel) + var(--number) + #{rem(6)});
+  }
+
+  :global(html[data-intro='open']) & {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+}
+
+.number {
+  width: var(--number);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(var(--travel));
+}

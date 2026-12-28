@@ -9,14 +9,20 @@ interface Props {
   byLetter?: boolean;
 }
 
-/** Text whose words can move one by one: animate [data-word]; --index is the place in the text. */
+/** Text whose words can move one by one: animate [data-word]; --index and --letter are the places in the text. */
 export default function SplitWords({ children, isMasked = false, byLetter = false }: Props) {
+  let letters = 0;
   const words = children.split(' ').map((text, index) => {
     const word = (
       <span className={styles.word} style={{ '--index': index } as CSSProperties} data-word>
         {byLetter
           ? [...text].map((letter, place) => (
-              <span key={place} className={styles.word} data-letter>
+              <span
+                key={place}
+                className={styles.word}
+                style={{ '--letter': letters++ } as CSSProperties}
+                data-letter
+              >
                 {letter}
               </span>
             ))

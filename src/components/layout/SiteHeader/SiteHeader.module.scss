@@ -26,6 +26,11 @@
   z-index: 10;
   inset: 0 0 auto;
 
+  @include after-intro(1000ms) {
+    opacity: 0;
+    translate: 0 rem(-16);
+  }
+
   :focus-visible {
     outline-color: var(--color-text);
   }

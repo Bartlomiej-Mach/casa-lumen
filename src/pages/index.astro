@@ -10,6 +10,8 @@ import { getArchitectureImages } from '~/components/home/Architecture/Architectu
 import Contact from '~/components/home/Contact/Contact';
 import Homes from '~/components/home/Homes/Homes';
 import { getHomeImages } from '~/components/home/Homes/Homes.images';
+import Intro from '~/components/home/Intro/Intro';
+import introGate from '~/components/home/Intro/Intro.gate.js?raw';
 import Opening from '~/components/home/Opening/Opening';
 import ReasonsArch from '~/components/home/ReasonsArch/ReasonsArch';
 import ReasonsSlider from '~/components/home/ReasonsSlider/ReasonsSlider';
@@ -31,6 +33,8 @@ const [hero, reasons, garden, residence, homes, amenities, architecture] = await
 ---
 
 <BaseLayout overlayHeader>
+  <script is:inline slot="head" set:html={introGate} />
+  <Intro />
   <ScrollProgress client:idle />
   <Opening>
     <Hero client:load day={hero.day} night={hero.night} />
@@ -44,3 +48,9 @@ const [hero, reasons, garden, residence, homes, amenities, architecture] = await
   <Architecture client:idle photo={architecture.photo} flowers={architecture.flowers} />
   <Contact client:idle />
 </BaseLayout>
+
+<script>
+  import { playIntro } from '~/components/home/Intro/Intro.motion';
+
+  playIntro();
+</script>

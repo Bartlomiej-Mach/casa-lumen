@@ -9,6 +9,10 @@
   color: var(--color-text);
   pointer-events: none;
 
+  @include after-intro(1200ms) {
+    opacity: 0;
+  }
+
   // Figma, 1920 x 1080: 400 px track from y 340, centred under the logo.
   @include up('lg') {
     --track: 37svh;

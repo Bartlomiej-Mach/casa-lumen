@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Annotation from '~/components/home/Annotation/Annotation';
 import DayNightToggle from '~/components/home/DayNightToggle/DayNightToggle';
 import Image from '~/components/ui/Image/Image';
+import SplitWords from '~/components/ui/SplitWords/SplitWords';
 import { site } from '~/config/site';
 import { cx } from '~/utils/cx';
 import type { ImageSource } from '~/utils/image';
@@ -69,9 +70,13 @@ export default function Hero({ day, night }: Props) {
 
       <div className={cx(styles.content, 'container')} data-hero-text>
         <h1 id="hero-title" className="text-hero">
-          {site.name}
+          <SplitWords isMasked byLetter>
+            {site.name}
+          </SplitWords>
         </h1>
-        <p className="text-tagline">{site.tagline}</p>
+        <p className="text-tagline">
+          <SplitWords isMasked>{site.tagline}</SplitWords>
+        </p>
         <DayNightToggle isNight={isNight} onToggle={toggleNight} />
       </div>
 

@@ -1,0 +1,78 @@
+@use 'abstracts' as *;
+
+.logo {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--logo-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.arch {
+  stroke: var(--color-text);
+  stroke-width: 5;
+
+  @include motion-ok {
+    stroke-dasharray: 1 2;
+    animation: draw 1000ms var(--ease-in-out) both;
+  }
+}
+
+.sun > circle {
+  fill: var(--logo-accent);
+  stroke: none;
+}
+
+@include motion-ok {
+  .sun {
+    animation: rise 1000ms var(--ease-out) 350ms both;
+  }
+
+  .rays {
+    transform-origin: 60px 60px;
+    animation: shine 700ms var(--ease-out) 850ms both;
+  }
+
+  // The reflection spreads from the middle, line after line.
+  .wave {
+    transform-origin: 60px 0;
+    animation: spread 600ms var(--ease-out) 650ms both;
+
+    + .wave {
+      animation-delay: 740ms;
+
+      + .wave {
+        animation-delay: 830ms;
+      }
+    }
+  }
+}
+
+@keyframes draw {
+  // A little more than its length, or the round cap would leave a dot.
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(32px);
+  }
+}
+
+@keyframes shine {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes spread {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
