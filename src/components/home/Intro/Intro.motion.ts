@@ -3,6 +3,8 @@ const MIN_TIME = 1500;
 /** Slow connections see the hero after this time, loaded or not. */
 const MAX_TIME = 3500;
 const OPEN_TIME = 1500;
+/** Without the loader the hero waits for its font no longer than this. */
+const FONT_TIME = 600;
 /** The last texts of the hero are in place, see the after-intro mixin. */
 const END_TIME = 2600;
 
@@ -11,13 +13,59 @@ const ARCH = { centre: 60, radius: 36, line: 5, bottom: 110.5 };
 
 type Parts = Record<'root' | 'cover' | 'rim' | 'logo' | 'counter' | 'number', HTMLElement>;
 
-/** Counts while the first screen loads, then opens the arch. */
+const page = document.documentElement;
+
+/** Brings the hero in on every visit, on the first one from behind the loader. */
 export function playIntro() {
-  const page = document.documentElement;
+  // The Back button can bring the page back as it was left, without running Intro.gate.js.
+  window.addEventListener('pageshow', (event) => {
+    const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!event.persisted || isStill || window.scrollY > window.innerHeight) return;
+    page.dataset.intro = 'load';
+    void nextFrame().then(openHero);
+  });
+
   if (page.dataset.intro !== 'load') return;
   // Tells the fallback of Intro.gate.js that the scripts are here.
   page.dataset.introRunning = '';
 
+  if ('loader' in page.dataset) playLoader();
+  // The title must not come in with a substitute font.
+  else
+    void Promise.race([document.fonts.ready, wait(FONT_TIME)])
+      .then(nextFrame)
+      .then(openHero);
+}
+
+const wait = (time: number) => new Promise<void>((resolve) => window.setTimeout(resolve, time));
+
+/**
+ * Waits until the page has really been drawn. Coming from another page the browser first fades that
+ * one out, and the texts would arrive unseen behind it.
+ */
+const nextFrame = () =>
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  );
+
+let endTimer = 0;
+
+/** Lets the parts with the after-intro mixin come in. */
+function openHero() {
+  // Makes the browser take note of the hidden state, or there would be nothing to move from.
+  void document.body.offsetHeight;
+  page.dataset.intro = 'open';
+
+  window.clearTimeout(endTimer);
+  endTimer = window.setTimeout(() => {
+    delete page.dataset.intro;
+    delete page.dataset.introRunning;
+    delete page.dataset.loader;
+  }, END_TIME);
+}
+
+/** Counts while the first screen loads, then opens the arch. */
+function playLoader() {
   const parts = getParts();
 
   const controller = new AbortController();
@@ -63,11 +111,7 @@ export function playIntro() {
   const open = () => {
     controller.abort();
     openWindow(parts);
-    page.dataset.intro = 'open';
-    window.setTimeout(() => {
-      delete page.dataset.intro;
-      delete page.dataset.introRunning;
-    }, END_TIME);
+    openHero();
   };
 
   requestAnimationFrame(count);

@@ -39,11 +39,13 @@ const { title, description, overlayHeader = false } = Astro.props;
     <SiteFooter />
     <script>
       import { initBackdrop } from '~/scripts/backdrop';
+      import { initHomeLink } from '~/scripts/home-link';
       import { initSmoothScroll } from '~/scripts/motion';
       import { initViewport } from '~/scripts/viewport';
 
       initViewport();
       initBackdrop();
+      initHomeLink();
       void initSmoothScroll();
     </script>
   </body>

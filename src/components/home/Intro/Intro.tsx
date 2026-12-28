@@ -5,7 +5,7 @@ import styles from './Intro.module.scss';
 /**
  * Short loader of the first visit: the logo draws itself while the hero photo and the fonts load,
  * then its arch becomes a window that grows until the hero fills the screen.
- * Hidden unless Intro.gate.js has set data-intro on <html>. Plain HTML moved by Intro.motion.ts,
+ * Hidden unless Intro.gate.js has set data-loader on <html>. Plain HTML moved by Intro.motion.ts,
  * so it does not have to wait for React.
  */
 export default function Intro() {

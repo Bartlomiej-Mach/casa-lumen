@@ -26,7 +26,7 @@
   z-index: 10;
   inset: 0 0 auto;
 
-  @include after-intro(1000ms) {
+  @include after-intro(1000ms, $loader-only: true) {
     opacity: 0;
     translate: 0 rem(-16);
   }

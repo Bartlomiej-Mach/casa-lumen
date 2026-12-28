@@ -1,22 +1,27 @@
-// Runs in <head> before the first paint (see index.astro), so the hero never flashes.
-// The intro plays once per visit: sessionStorage is emptied when the tab is closed.
-// data-intro on <html>: "load" while the loader covers the page, "open" while the hero is revealed.
+// Runs in <head> before the first paint (see index.astro), so nothing flashes.
+// data-intro on <html>: "load" while the hero waits, "open" while its texts come in. Every visit.
+// data-loader: the loader with the logo covers the page before that. Once per tab, because
+// sessionStorage is emptied when the tab is closed.
 (() => {
   const key = 'casa-lumen:intro';
+  let hasLoader = false;
   try {
-    const isSeen = sessionStorage.getItem(key);
+    hasLoader = !sessionStorage.getItem(key);
     sessionStorage.setItem(key, 'seen');
-    if (isSeen || location.hash) return;
   } catch {
-    // Without storage it would come back on every page view.
-    return;
+    // Without storage the loader would come back on every page view, so it never plays.
   }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // A link to a section further down does not start at the hero.
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const root = document.documentElement;
   root.dataset.intro = 'load';
-  // If the scripts do not come, nobody stays behind the loader.
-  setTimeout(() => {
-    if (!('introRunning' in root.dataset)) delete root.dataset.intro;
-  }, 6000);
+  if (hasLoader) root.dataset.loader = '';
+  // If the scripts do not come, nothing stays hidden.
+  setTimeout(
+    () => {
+      if (!('introRunning' in root.dataset)) delete root.dataset.intro;
+    },
+    hasLoader ? 6000 : 3000,
+  );
 })();

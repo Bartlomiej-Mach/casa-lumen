@@ -61,7 +61,8 @@ function watchRotation(scrollTrigger: { isTouch: number; refresh: () => void }) 
 export async function scrollPageTo(top: number, isInstant = false) {
   const smoothScroll = await initSmoothScroll();
   if (smoothScroll) smoothScroll.scrollTo(top, { immediate: isInstant, duration: 1.4 });
-  else window.scrollTo({ top, behavior: isInstant ? 'instant' : 'smooth' });
+  else
+    window.scrollTo({ top, behavior: isInstant || prefersReducedMotion() ? 'instant' : 'smooth' });
 }
 
 export type Gsap = Awaited<ReturnType<typeof loadGsap>>['gsap'];

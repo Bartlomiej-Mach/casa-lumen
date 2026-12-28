@@ -71,19 +71,23 @@ $breakpoints: (
   }
 }
 
-/// Parts of the first screen that wait behind the loader of the first visit (see home/Intro) and
-/// come in while it opens. At any other time they are simply there. Only for SCSS modules.
-/// Rules in the block describe the hidden state.
-@mixin after-intro($delay, $duration: 900ms) {
-  :global(html[data-intro='load']) & {
+/// Parts of the home page that come in each time it is opened (see home/Intro). Only for SCSS
+/// modules. Rules in the block describe the hidden state. Delays count from the moment the loader
+/// opens; without it everything starts sooner. With $loader-only the part moves only after the
+/// loader and is simply there at any other time.
+@mixin after-intro($delay, $duration: 900ms, $loader-only: false) {
+  $page: if(sass($loader-only): 'html[data-loader]'; else: 'html');
+  $wait: max(0ms, #{$delay} - var(--intro-lead));
+
+  :global(#{$page}[data-intro='load']) & {
     @content;
   }
 
-  :global(html[data-intro='open']) & {
+  :global(#{$page}[data-intro='open']) & {
     transition:
-      opacity $duration ease-out $delay,
-      translate $duration var(--ease-soft) $delay,
-      scale $duration var(--ease-soft) $delay;
+      opacity $duration ease-out $wait,
+      translate $duration var(--ease-soft) $wait,
+      scale $duration var(--ease-soft) $wait;
   }
 }
 

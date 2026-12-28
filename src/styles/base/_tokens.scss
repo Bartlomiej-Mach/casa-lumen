@@ -41,6 +41,12 @@
   --duration-fast: 200ms;
   --duration-theme: 900ms;
   --duration-adapt: 350ms;
+  // How much sooner the hero comes in when no loader has to open first, see after-intro.
+  --intro-lead: 650ms;
+
+  &[data-loader] {
+    --intro-lead: 0ms;
+  }
 }
 
 // Registered, so it can be animated.

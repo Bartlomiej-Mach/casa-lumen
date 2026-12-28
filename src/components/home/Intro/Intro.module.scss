@@ -9,7 +9,7 @@
   overflow: clip;
   color: var(--color-text);
 
-  :global(html[data-intro]) & {
+  :global(html[data-intro][data-loader]) & {
     display: block;
   }
 

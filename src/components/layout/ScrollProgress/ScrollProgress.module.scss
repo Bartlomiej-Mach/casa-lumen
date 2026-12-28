@@ -9,7 +9,7 @@
   color: var(--color-text);
   pointer-events: none;
 
-  @include after-intro(1200ms) {
+  @include after-intro(1200ms, $loader-only: true) {
     opacity: 0;
   }
 
