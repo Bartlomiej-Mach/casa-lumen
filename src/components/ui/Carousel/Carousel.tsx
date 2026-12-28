@@ -38,6 +38,8 @@ interface Props<Slide> {
 
 /** Shortest swipe in px that changes the slide. */
 const SWIPE = 40;
+/** Time in ms in which the next slide arrives. Until then another move is ignored. */
+const ARRIVAL = 1100;
 
 /** Slides that change by themselves, with arrows, swipes and arrow keys. The parent sets the layout. */
 export default function Carousel<Slide extends { id: string }>(props: Props<Slide>) {
@@ -55,14 +57,26 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
   const line = useRef<HTMLSpanElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<number | null>(null);
+  const lockedUntil = useRef(0);
 
-  const move = (direction: 1 | -1, byUser = true) =>
+  /** False while a slide is still on its way in. Without motion slides change at once. */
+  const startMove = () => {
+    const now = performance.now();
+    if (now < lockedUntil.current) return false;
+    const hasMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    lockedUntil.current = hasMotion ? now + ARRIVAL : 0;
+    return true;
+  };
+
+  const move = (direction: 1 | -1, byUser = true) => {
+    if (!startMove()) return;
     setSlide((slide) => ({
       active: (slide.active + direction + slides.length) % slides.length,
       previous: slide.active,
       step: direction,
       isByUser: byUser,
     }));
+  };
 
   useAutoplay({
     line,
@@ -84,6 +98,7 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry!.isIntersecting) return;
+        startMove();
         setEntrance('done');
         observer.disconnect();
       },

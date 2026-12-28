@@ -1,16 +1,51 @@
 @use 'abstracts' as *;
 
+// Everything moves in the direction of the arrow. The left button is a mirrored right one.
 .button {
+  position: relative;
   display: grid;
   place-items: center;
   width: rem(48);
   height: rem(48);
-  border: 1.5px solid;
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px;
+  isolation: isolate;
+  overflow: clip;
   -webkit-tap-highlight-color: transparent;
 
   &[data-direction='left'] {
     transform: scaleX(-1);
+  }
+
+  // The hover colour: a larger circle that rolls in from behind the arrow.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -25%;
+    border-radius: 50%;
+    background: currentcolor;
+    transform: translateX(-101%);
+  }
+
+  @include hover {
+    &::before {
+      transform: none;
+    }
+
+    .window {
+      color: var(--color-bg);
+    }
+  }
+
+  &:focus-visible {
+    &::before {
+      transform: none;
+    }
+
+    .window {
+      color: var(--color-bg);
+    }
   }
 }
 
@@ -26,12 +61,17 @@
 }
 
 @include motion-ok {
-  .icon,
-  .copy {
-    transition: transform 450ms var(--ease-out);
-  }
-
   .button {
+    transition: scale 300ms var(--ease-out);
+
+    &::before {
+      transition: transform 600ms var(--ease-in-out);
+    }
+
+    &:active {
+      scale: 0.92;
+    }
+
     @include hover {
       .icon {
         transform: translateX(100%);
@@ -41,5 +81,14 @@
         transform: none;
       }
     }
+  }
+
+  .window {
+    transition: color 250ms 150ms;
+  }
+
+  .icon,
+  .copy {
+    transition: transform 600ms var(--ease-in-out);
   }
 }
