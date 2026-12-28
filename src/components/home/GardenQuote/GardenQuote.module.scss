@@ -1,0 +1,146 @@
+@use 'abstracts' as *;
+
+// Figma: the 1920 x 1430 photo at full width. Narrow screens crop its sides instead.
+// Keep in step with `sizes` in pages/index.astro.
+.garden {
+  --height: max(74.48vw, 120lvh);
+
+  position: relative;
+
+  @include pinned {
+    // How long the photo stands still while the quote appears.
+    height: calc(var(--height) + 120lvh);
+  }
+}
+
+.stage {
+  position: relative;
+  height: var(--height);
+  overflow: clip;
+
+  @include pinned {
+    position: sticky;
+    top: calc(100lvh - var(--height));
+  }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  // The sky already matches the page; this hides the last trace of an edge.
+  mask-image: linear-gradient(transparent, #000 8%);
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 60% 50%;
+
+    // The upright crop from pages/index.astro: the end of the house, a palm and the pool.
+    @media (max-aspect-ratio: 3/4) {
+      object-position: 15% 50%;
+    }
+  }
+}
+
+.night,
+[data-theme='night'] .day {
+  display: none;
+}
+
+[data-theme='night'] .night {
+  display: block;
+}
+
+.area {
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+}
+
+.house {
+  left: 0;
+  top: 42%;
+
+  @include up('lg') {
+    top: 20%;
+  }
+}
+
+.trees {
+  right: 0;
+  top: 47%;
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    top: 38%;
+  }
+}
+
+.sideShade,
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// Under the logo and the progress bar, which smaller screens show at the top. Leaves the sky clear.
+.sideShade {
+  display: none;
+  background: linear-gradient(90deg, rgb(16 26 46 / 60%), transparent 25%);
+  mask-image: linear-gradient(transparent 15%, #000 25%);
+
+  @include up('lg') {
+    display: block;
+  }
+}
+
+// Behind the quote, because its right side runs over pale stone.
+.shade {
+  background: linear-gradient(transparent 55%, rgb(16 26 46 / 80%));
+
+  // A phone on its side: the header lies across the house and the sky, so both get darker.
+  @media (max-height: 500px) and (orientation: landscape) {
+    background: linear-gradient(transparent 20%, rgb(16 26 46 / 60%) 42%, rgb(16 26 46 / 80%));
+  }
+
+  @include up('lg') {
+    background: radial-gradient(
+      ellipse 60% 36% at 82% 88%,
+      rgb(16 26 46 / 75%),
+      rgb(16 26 46 / 55%) 45%,
+      transparent
+    );
+  }
+}
+
+// Figma, 1920 x 1080 with the photo at rest: text from x 1180, the last line ends at y 1012.
+.quote {
+  position: absolute;
+  right: var(--page-margin);
+  // The difference keeps the text above the toolbar of a phone browser.
+  bottom: calc(#{fluid(40, 68)} + 100lvh - 100svh);
+  left: var(--page-margin);
+  display: grid;
+  gap: #{fluid(24, 48)};
+
+  @include up('lg') {
+    left: 61.46%;
+  }
+}
+
+.text {
+  max-width: rem(610);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.caption {
+  display: grid;
+  font-size: var(--text-label-sm);
+}

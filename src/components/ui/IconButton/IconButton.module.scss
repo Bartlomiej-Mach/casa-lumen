@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+.button {
+  display: grid;
+  place-items: center;
+  width: rem(48);
+  height: rem(48);
+  border: 1.5px solid;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-direction='left'] {
+    transform: scaleX(-1);
+  }
+}
+
+.window {
+  position: relative;
+  overflow: clip;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+}
+
+@include motion-ok {
+  .icon,
+  .copy {
+    transition: transform 450ms var(--ease-out);
+  }
+
+  .button {
+    @include hover {
+      .icon {
+        transform: translateX(100%);
+      }
+
+      .copy {
+        transform: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.word,
+.mask {
+  display: inline-block;
+}
+
+// The padding leaves room for tall and hanging letters, the margin takes it back.
+.mask {
+  margin: -0.15em -0.08em;
+  padding: 0.15em 0.08em;
+  overflow: clip;
+}

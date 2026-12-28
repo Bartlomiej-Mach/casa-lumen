@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(12) #{fluid(24, 48)};
+
+  a {
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,12 @@
+@use 'abstracts' as *;
+
+.section {
+  display: grid;
+  gap: rem(32);
+  padding-block: var(--section-space);
+
+  > a,
+  > button {
+    justify-self: start;
+  }
+}

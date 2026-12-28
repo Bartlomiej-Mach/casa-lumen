@@ -1,0 +1,356 @@
+@use 'abstracts' as *;
+
+// Figma: one frame of 6880 x 1080. When it moves sideways, --px is one pixel of that frame,
+// so the whole scene grows and shrinks with the height of the screen.
+@function px($value) {
+  @return calc(#{$value} * var(--px));
+}
+
+// The page scroll moves the scene. Same condition as SIDEWAYS_QUERY in Residence.motion.ts.
+@mixin sideways {
+  @include wide-frame {
+    @include pinned {
+      @content;
+    }
+  }
+}
+
+// Large screens that do not move sideways: clear of the progress bar on the left.
+@mixin beside-progress {
+  @include up('lg') {
+    padding-left: calc(var(--page-margin) + var(--logo-size) + #{rem(40)});
+  }
+}
+
+.residence {
+  // Three parts: a screen, 3040 px of the frame, a screen.
+  --px: calc(100svh / 1080);
+  --coast: #{px(3040)};
+
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  @include sideways {
+    // One pixel of scroll moves the scene by one pixel, plus a short rest at both ends.
+    height: calc(100lvh + 100vw + var(--coast) + 40lvh);
+  }
+}
+
+.stage {
+  overflow: clip;
+
+  @include sideways {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+  }
+}
+
+.track {
+  @include sideways {
+    display: flex;
+    width: calc(200vw + var(--coast));
+    height: 100%;
+    will-change: transform;
+  }
+}
+
+.display {
+  font: 400 #{fluid(36, 72)} / 1.2 var(--font-heading);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+
+  @include sideways {
+    font-size: max(#{rem(32)}, #{px(72)});
+  }
+}
+
+// Down the page the texts pass under the transparent header, so they fade out before it.
+.coastTitle > span,
+.coastText > *,
+.placesTitle > span {
+  @include fade-under-header;
+
+  @include sideways {
+    animation: none;
+  }
+}
+
+// --- 1. Intro
+
+.intro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: var(--header-height) var(--page-margin);
+  text-align: center;
+
+  @include sideways {
+    // Fits the width as well, so the flowers stay clear of the title on squarer screens.
+    --px: min(100vw / 1920, 100svh / 1080);
+
+    // Above the next part, because the flowers reach into it.
+    z-index: 1;
+    flex: none;
+    width: 100vw;
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+
+.introTitle {
+  max-width: 15.5em;
+  margin-top: #{fluid(16, 20)};
+}
+
+.introText {
+  max-width: rem(430);
+  margin-top: #{fluid(24, 40)};
+}
+
+.introLogo {
+  --logo-size: #{rem(72)};
+
+  margin-top: #{fluid(32, 44)};
+}
+
+.startFlowers,
+.middleFlowers,
+.endFlowers {
+  position: absolute;
+  pointer-events: none;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.startFlowers {
+  top: 0;
+  left: 0;
+  width: #{fluid(170, 380)};
+
+  @media (max-height: 500px) {
+    width: 28svh;
+  }
+  margin-top: #{fluid(-24, -54)};
+  transform-origin: 0 0;
+
+  @include sideways {
+    width: px(380);
+    margin-top: px(-54);
+  }
+}
+
+.middleFlowers {
+  right: rem(-150);
+  bottom: 0;
+  width: rem(300);
+  transform-origin: 100% 100%;
+
+  @include up('md') {
+    right: rem(-200);
+    width: rem(480);
+  }
+
+  @media (max-height: 500px) {
+    right: -24svh;
+    width: 48svh;
+  }
+
+  // A third of the flowers is on the first screen, the rest waits behind its edge.
+  @include sideways {
+    right: px(-402);
+    width: px(741);
+  }
+}
+
+// --- 2. Above the quiet coast
+
+.coast {
+  position: relative;
+  display: grid;
+  padding: var(--section-space) var(--page-margin);
+
+  @include beside-progress;
+
+  @include sideways {
+    display: block;
+    flex: none;
+    width: var(--coast);
+    padding: 0;
+  }
+}
+
+.coastTitle {
+  position: relative;
+  z-index: 1;
+  font-size: min(20.5vw, #{rem(200)});
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+
+  > span {
+    display: block;
+    width: max-content;
+
+    &:nth-child(2) {
+      margin-left: 0.36em;
+    }
+
+    &:nth-child(3) {
+      margin-left: 0.12em;
+    }
+  }
+
+  @include sideways {
+    position: absolute;
+    top: px(112);
+    left: px(438);
+    font-size: px(216);
+    line-height: px(250);
+
+    > span {
+      &:nth-child(2) {
+        margin-left: px(227);
+      }
+
+      &:nth-child(3) {
+        margin-left: px(189);
+      }
+    }
+  }
+}
+
+.photo {
+  justify-self: end;
+  width: min(100%, 90svh, #{rem(760)});
+  aspect-ratio: 760 / 920;
+  // The last line of the title lies over the photo.
+  margin-top: calc(-0.35 * min(20.5vw, #{rem(200)}));
+  overflow: clip;
+
+  @include sideways {
+    position: absolute;
+    top: px(80);
+    left: px(1440);
+    width: px(760);
+    margin: 0;
+  }
+}
+
+// Wider than the frame, so it can drift inside it.
+.photoInner {
+  width: 119%;
+  height: 100%;
+  margin-left: -9.5%;
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.coastText {
+  display: grid;
+  justify-items: start;
+  margin-top: #{fluid(40, 64)};
+
+  p {
+    max-width: rem(480);
+    margin-block: #{fluid(16, 24)} #{fluid(32, 40)};
+  }
+
+  // The button ends level with the photo.
+  @include sideways {
+    position: absolute;
+    bottom: calc(100% - #{px(1000)});
+    left: px(2280);
+    width: max(#{rem(440)}, #{px(580)});
+    margin: 0;
+  }
+}
+
+// --- 3. Everything close, nothing loud
+
+.places {
+  position: relative;
+  padding: var(--section-space) var(--page-margin);
+
+  @include beside-progress;
+
+  // The last screen shows the whole width of its frame, also on screens that are less wide.
+  @include sideways {
+    --px: min(100vw / 1920, 100svh / 1080);
+
+    display: grid;
+    flex: none;
+    align-content: center;
+    width: 100vw;
+    padding: 0;
+  }
+}
+
+.placesTitle {
+  position: relative;
+  z-index: 1;
+  font-size: min(var(--text-section), 11.6vw);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+
+  > span {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  // Figma: centred at x 900, a little left of the middle.
+  @include sideways {
+    margin-right: px(120);
+    font-size: px(128);
+  }
+}
+
+.route {
+  --logo-size: #{rem(56)};
+
+  margin-top: #{fluid(64, 200)};
+
+  @include up('md') {
+    --logo-size: #{rem(80)};
+  }
+
+  @include sideways {
+    --logo-size: max(#{rem(56)}, #{px(82)});
+
+    width: px(1560);
+    margin: px(272) 0 0 px(201);
+  }
+}
+
+.endFlowers {
+  display: none;
+
+  @include up('md') {
+    display: block;
+    top: 0;
+    right: rem(-60);
+    width: #{fluid(150, 380, 768, 1920)};
+    scale: -1 1;
+  }
+
+  // Figma: the same flowers, mirrored and larger, cut off by the end of the frame.
+  @include sideways {
+    right: px(-173);
+    width: px(608);
+  }
+}

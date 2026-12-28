@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: #{fluid(16, 24)};
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  position: relative;
+  width: #{fluid(96, 210)};
+  height: 1.5px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentcolor;
+    opacity: 0.4;
+  }
+}
+
+.filled {
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  transform: scaleX(var(--filled));
+  transform-origin: left;
+}
+
+// With reduced motion the slides do not change by themselves, so the line shows which one this is.
+.countdown {
+  @include motion-ok {
+    transform: scaleX(0);
+  }
+}

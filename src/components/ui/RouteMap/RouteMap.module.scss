@@ -1,0 +1,112 @@
+@use 'abstracts' as *;
+
+.map {
+  --dot: #{rem(16)};
+  // How much of the line is visible, from 0 to 1. For animations.
+  --drawn: 1;
+
+  position: relative;
+  height: rem(560);
+
+  // Down the middle of the page: the waves are 80 px wide, the names stand on both sides in turn.
+  @media (width < 48rem) {
+    width: rem(80);
+    margin-inline: auto;
+  }
+
+  @include up('md') {
+    --dot: #{rem(20)};
+
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
+}
+
+.across,
+.down {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.across {
+  clip-path: inset(-1rem calc(101% - var(--drawn) * 102%) -1rem -1%);
+  display: none;
+
+  @include up('md') {
+    display: block;
+  }
+}
+
+.down {
+  clip-path: inset(-1% -1rem calc(101% - var(--drawn) * 102%));
+  width: rem(80);
+  stroke-width: 2;
+
+  @include up('md') {
+    display: none;
+  }
+}
+
+.place {
+  position: absolute;
+  top: calc(var(--along) * 100%);
+  left: calc(var(--across) * #{rem(80)});
+  display: grid;
+  width: 0;
+  height: 0;
+  place-items: center;
+
+  @include up('md') {
+    top: calc(var(--across) * 100%);
+    left: calc(var(--along) * 100%);
+  }
+}
+
+.dot {
+  position: absolute;
+  top: calc(var(--dot) / -2);
+  left: calc(var(--dot) / -2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.home .dot {
+  background: var(--color-action);
+}
+
+.label {
+  position: absolute;
+  left: rem(24);
+  display: grid;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  @media (width < 48rem) {
+    .place:nth-child(even) & {
+      right: rem(24);
+      left: auto;
+      justify-items: end;
+    }
+  }
+
+  @include up('md') {
+    bottom: rem(26);
+    left: auto;
+    justify-items: center;
+    gap: rem(4);
+    text-align: center;
+  }
+}

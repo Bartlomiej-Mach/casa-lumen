@@ -1,0 +1,107 @@
+---
+import gardenDay from '~/assets/images/garden/garden-day-1920.webp';
+import gardenNight from '~/assets/images/garden/garden-night-1920.webp';
+import heroDay from '~/assets/images/hero/hero-day-1920.webp';
+import heroNight from '~/assets/images/hero/hero-night-1920.webp';
+import flowersBottom from '~/assets/images/residence/flowers-bottom.webp';
+import flowersTop from '~/assets/images/residence/flowers-top.webp';
+import terrace from '~/assets/images/residence/terrace.webp';
+import GardenQuote from '~/components/home/GardenQuote/GardenQuote';
+import Hero from '~/components/home/Hero/Hero';
+import Opening from '~/components/home/Opening/Opening';
+import ReasonsArch from '~/components/home/ReasonsArch/ReasonsArch';
+import ReasonsSlider from '~/components/home/ReasonsSlider/ReasonsSlider';
+import Residence from '~/components/home/Residence/Residence';
+import ScrollProgress from '~/components/layout/ScrollProgress/ScrollProgress';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getImageSource } from '~/utils/image';
+
+// Phones get a 9:16 cut from the middle of the photo, so they do not download the cropped sides.
+const getHeroSource = (src: ImageMetadata) =>
+  getImageSource([
+    {
+      src,
+      media: '(max-aspect-ratio: 9/16)',
+      ratio: 16 / 9,
+      widths: [540, 720, 900, 1080],
+      sizes: '71vh',
+    },
+    {
+      src,
+      widths: [828, 1280, 1600, 1920],
+      sizes: '(max-aspect-ratio: 4/3) max(100vw, 125vh), max(100vw, 150vh)',
+    },
+  ]);
+
+const [day, night] = await Promise.all([getHeroSource(heroDay), getHeroSource(heroNight)]);
+
+// Upright screens get the right part of the photo: the end of the house, the palms and the pool.
+const getGardenSource = (src: ImageMetadata) =>
+  getImageSource([
+    {
+      src,
+      media: '(max-aspect-ratio: 3/4)',
+      ratio: 1.3,
+      position: 'right',
+      widths: [560, 720, 900, 1100],
+      sizes: '92vh',
+    },
+    { src, widths: [1080, 1440, 1920], sizes: 'max(100vw, 161vh)' },
+  ]);
+
+const [garden, gardenAtNight] = await Promise.all([
+  getGardenSource(gardenDay),
+  getGardenSource(gardenNight),
+]);
+
+// The photo is 1.19 times wider than its frame, so that it can drift inside it.
+const [terracePhoto, hanging, standing] = await Promise.all([
+  getImageSource([
+    {
+      src: terrace,
+      widths: [440, 700, 1065],
+      sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) 84vh, min(108vw, 107vh, 905px)',
+    },
+  ]),
+  getImageSource([{ src: flowersTop, widths: [240, 420, 704], sizes: 'max(170px, 20vw)' }]),
+  getImageSource([
+    {
+      src: flowersBottom,
+      widths: [300, 600, 900, 1150],
+      sizes: '(min-width: 1024px) 69vh, (min-width: 768px) 480px, 300px',
+    },
+  ]),
+]);
+
+// The file name is the id of the reason: sun, stone or neighbours.
+const reasonFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '~/assets/images/reasons/*.{webp,avif,jpg,jpeg,png}',
+  { eager: true },
+);
+const reasonImages = Object.fromEntries(
+  await Promise.all(
+    Object.entries(reasonFiles).map(async ([path, file]) => [
+      path.split('/').at(-1)!.split('.')[0],
+      await getImageSource([
+        {
+          src: file.default,
+          ratio: 9 / 16,
+          widths: [480, 712, 1080, 1424],
+          sizes: '(min-width: 1920px) 712px, (min-width: 768px) 40vw, 90vw',
+        },
+      ]),
+    ]),
+  ),
+);
+---
+
+<BaseLayout overlayHeader>
+  <ScrollProgress client:idle />
+  <Opening>
+    <Hero client:load day={day} night={night} />
+    <ReasonsArch client:idle />
+  </Opening>
+  <ReasonsSlider client:visible images={reasonImages} />
+  <GardenQuote client:idle day={garden} night={gardenAtNight} />
+  <Residence client:idle photo={terracePhoto} flowers={{ hanging, standing }} />
+</BaseLayout>

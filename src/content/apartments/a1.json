@@ -1,0 +1,12 @@
+{
+  "name": "Apartment A1",
+  "type": "garden",
+  "status": "available",
+  "floor": 0,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 92,
+  "outdoorArea": 48,
+  "price": 485000,
+  "summary": "A ground-floor home that opens straight onto its own garden and the pool terrace."
+}

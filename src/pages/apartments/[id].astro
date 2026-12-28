@@ -1,0 +1,31 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ApartmentDetails from '~/components/apartments/ApartmentDetails/ApartmentDetails';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getImageSource } from '~/utils/image';
+
+export async function getStaticPaths() {
+  const apartments = await getCollection('apartments');
+  return apartments.map((apartment) => ({
+    params: { id: apartment.id },
+    props: { apartment },
+  }));
+}
+
+interface Props {
+  apartment: CollectionEntry<'apartments'>;
+}
+
+const { apartment } = Astro.props;
+const [photo] = apartment.data.gallery;
+const cover = photo && {
+  alt: photo.alt,
+  src: await getImageSource([
+    { src: photo.src, widths: [640, 1080, 1728], sizes: '(min-width: 1920px) 1728px, 90vw' },
+  ]),
+};
+---
+
+<BaseLayout title={apartment.data.name} description={apartment.data.summary}>
+  <ApartmentDetails apartment={apartment} cover={cover} />
+</BaseLayout>

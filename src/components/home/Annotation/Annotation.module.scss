@@ -1,0 +1,150 @@
+@use 'abstracts' as *;
+
+.annotation {
+  position: absolute;
+  top: var(--compact-y);
+  left: var(--compact-x);
+  pointer-events: auto;
+
+  &[data-open] {
+    z-index: 1;
+  }
+
+  @include wide-frame {
+    top: var(--y);
+    left: var(--x);
+  }
+}
+
+.point {
+  position: absolute;
+  top: rem(-24);
+  left: rem(-24);
+  display: grid;
+  place-items: center;
+  width: rem(48);
+  height: rem(48);
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 1 / 1;
+    border-radius: 50%;
+  }
+
+  &::before {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid var(--limestone);
+    background: rgb(16 26 46 / 60%);
+    transition: background-color var(--duration-fast);
+  }
+
+  &::after {
+    z-index: 1;
+    width: rem(12);
+    height: rem(12);
+    background: var(--limestone);
+    transition:
+      scale var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast);
+  }
+
+  @include hover {
+    &::after {
+      scale: 1.4;
+    }
+  }
+
+  [data-open] > & {
+    &::before {
+      background: var(--limestone);
+    }
+
+    &::after {
+      background: var(--bougainvillea);
+      scale: 1.7;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--limestone);
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px var(--midnight);
+  }
+}
+
+// Bottom sheet by default, an arch next to the point on wide screens.
+.card {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  display: grid;
+  --logo-size: #{rem(56)};
+
+  gap: rem(12);
+  justify-items: center;
+  padding: rem(32) var(--page-margin) calc(#{rem(24)} + env(safe-area-inset-bottom));
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+  visibility: hidden;
+  transform: translateY(100%);
+
+  [data-open] > & {
+    visibility: visible;
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  @include wide-frame {
+    position: absolute;
+    --logo-size: #{rem(72)};
+
+    inset: rem(-200) auto auto rem(56);
+    gap: rem(16);
+    align-content: center;
+    width: rem(320);
+    height: rem(400);
+    padding: rem(44) rem(32) rem(32);
+    border-radius: rem(160) rem(160) var(--radius) var(--radius);
+    opacity: 0;
+    transform: translateY(#{rem(16)});
+
+    [data-side='left'] > & {
+      inset-inline: auto rem(56);
+    }
+
+    [data-open] > & {
+      opacity: 1;
+    }
+  }
+}
+
+// Wide screens close the card when the mouse leaves, with Escape or with a click outside.
+// Two classes, so it wins over the button styles whatever order the build puts them in.
+.card .close {
+  @include wide-frame {
+    display: none;
+  }
+}
+
+@include motion-ok {
+  .card {
+    transition:
+      transform 400ms var(--ease-out),
+      opacity var(--duration-fast),
+      visibility 400ms;
+
+    // Visible at once when opening, otherwise the card cannot take focus.
+    [data-open] > & {
+      transition-duration: 400ms, var(--duration-fast), 0s;
+    }
+  }
+}

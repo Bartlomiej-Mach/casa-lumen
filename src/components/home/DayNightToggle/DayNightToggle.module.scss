@@ -1,0 +1,59 @@
+@use 'abstracts' as *;
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: #{fluid(16, 40)};
+  min-height: rem(48);
+  margin-top: clamp(2.5rem, 8.9svh, 6rem);
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline-offset: rem(8);
+    border-radius: rem(4);
+  }
+}
+
+.label {
+  font-size: #{fluid(14, 18)};
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  // Cancels the space after the last letter, so the gaps on both sides of the line match.
+  margin-right: -0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.6;
+  transition: opacity var(--duration-theme);
+}
+
+.active {
+  opacity: 1;
+}
+
+// The gradient is twice as wide as the line and brightest in its middle.
+// Sliding it moves the bright end from one label to the other.
+.line {
+  width: #{fluid(72, 128)};
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentcolor, transparent) 100% 0 / 200% 100%;
+
+  [aria-checked='true'] > & {
+    background-position-x: 0%;
+  }
+}
+
+// Only a hint: the active label has to stay clearly brighter.
+.toggle {
+  @include hover {
+    .label:not(.active) {
+      opacity: 0.8;
+      transition-duration: var(--duration-fast);
+    }
+  }
+}
+
+@include motion-ok {
+  .line {
+    transition: background-position var(--duration-theme) ease-in-out;
+  }
+}

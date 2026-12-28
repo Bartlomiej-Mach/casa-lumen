@@ -1,0 +1,65 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 90rem,
+);
+
+/// Mobile first: styles from a breakpoint up.
+@mixin up($name) {
+  @media (width >= #{map.get($breakpoints, $name)}) {
+    @content;
+  }
+}
+
+/// Real hover only, so nothing sticks after a tap.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+/// Wide enough to show almost the whole hero photo; anything narrower crops its sides.
+@mixin wide-frame {
+  @media (width >= 64rem) and (aspect-ratio >= 4/3) {
+    @content;
+  }
+}
+
+/// Scenes that stop while the page scrolls. Same condition as PINNED_QUERY in scripts/motion.ts.
+/// Without motion or JavaScript the sections simply follow one another.
+@mixin pinned {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @content;
+  }
+}
+
+/// Fades an element out as it slides under the fixed, transparent header.
+/// It starts when the top of the element is $from away from the top of the screen.
+@mixin fade-under-header($from: var(--header-height)) {
+  @supports (animation-timeline: view()) {
+    animation-name: fade-under-header;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(block #{$from} 0px);
+    // A length, not a percentage: inside a pinned section the exit range is far longer.
+    animation-range: exit 0% exit 4rem;
+  }
+
+  @at-root {
+    @keyframes fade-under-header {
+      to {
+        opacity: 0;
+      }
+    }
+  }
+}

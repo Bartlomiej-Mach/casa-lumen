@@ -1,0 +1,12 @@
+{
+  "name": "Penthouse C1",
+  "type": "penthouse",
+  "status": "available",
+  "floor": 2,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "area": 146,
+  "outdoorArea": 72,
+  "price": 980000,
+  "summary": "The top floor, with a pergola terrace and an open view towards the sea."
+}

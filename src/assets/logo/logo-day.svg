@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="icon" viewBox="0 0 120 120" fill="none" stroke-linecap="round">
+  <path d="M24 108V60A36 36 0 0 1 96 60V108" stroke="currentColor" stroke-width="5" />
+  <g style="stroke: var(--logo-accent, #a8245a)" stroke-width="3.5">
+    <circle cx="60" cy="60" r="11" style="fill: var(--logo-accent, #a8245a)" stroke="none" />
+    <path d="M77 60H85M74.72 51.5L81.65 47.5M68.5 45.28L72.5 38.35M60 43V35M51.5 45.28L47.5 38.35M45.28 51.5L38.35 47.5M43 60H35" />
+    <path d="M50 84H70M44 95H76M38 106H82" />
+  </g>
+</svg>

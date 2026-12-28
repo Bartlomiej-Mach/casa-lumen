@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ApartmentList from '~/components/apartments/ApartmentList/ApartmentList';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const apartments = (await getCollection('apartments')).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<BaseLayout title="Apartments" description="Browse the apartments for sale at Casa Lumen.">
+  <ApartmentList apartments={apartments} />
+</BaseLayout>

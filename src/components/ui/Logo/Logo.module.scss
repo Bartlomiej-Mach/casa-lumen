@@ -1,0 +1,20 @@
+.logo {
+  display: grid;
+  width: var(--logo-size);
+
+  > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    transition: opacity var(--duration-theme);
+  }
+}
+
+.day {
+  opacity: calc(1 - var(--is-night));
+}
+
+.night {
+  opacity: var(--is-night);
+}

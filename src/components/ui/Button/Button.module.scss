@@ -1,0 +1,53 @@
+@use 'abstracts' as *;
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: rem(16) rem(32);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--color-action);
+  color: var(--color-on-action);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+
+  // The hover colour: an arch, like the one in the logo, that rises from below and fills the pill.
+  // It is wider and taller than the button, so its round top ends up outside.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -60% -10% 0;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    background: var(--color-action-hover);
+    transform: translateY(101%);
+
+    @include motion-ok {
+      transition: transform 650ms var(--ease-in-out);
+    }
+  }
+
+  @include hover {
+    &::before {
+      transform: none;
+    }
+  }
+
+  &:focus-visible::before {
+    transform: none;
+  }
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-height: rem(44);
+
+  // A border, because an underline would roll away with the text.
+  > span {
+    border-bottom: 1px solid;
+  }
+}

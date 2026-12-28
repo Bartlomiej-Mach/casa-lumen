@@ -1,0 +1,48 @@
+---
+import '~/styles/main.scss';
+import { Font } from 'astro:assets';
+import Seo from '~/components/layout/Seo/Seo.astro';
+import SiteFooter from '~/components/layout/SiteFooter/SiteFooter';
+import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Lets the first section run under the header. */
+  overlayHeader?: boolean;
+}
+
+const { title, description, overlayHeader = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-lora" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-manrope" preload />
+    <Seo title={title} description={description} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader overlay={overlayHeader} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import { initBackdrop } from '~/scripts/backdrop';
+      import { initSmoothScroll } from '~/scripts/motion';
+
+      initBackdrop();
+      void initSmoothScroll();
+    </script>
+  </body>
+</html>

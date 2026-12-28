@@ -1,0 +1,95 @@
+@use 'abstracts' as *;
+
+.window {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.366;
+}
+
+.text,
+.copy {
+  display: block;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+// One letter of a staggered label. --index is its place in the text.
+.letter {
+  display: inline-block;
+  white-space: pre;
+}
+
+@include motion-ok {
+  .text,
+  .copy {
+    transition: transform 450ms var(--ease-out);
+  }
+
+  .letter {
+    transition: transform 450ms var(--ease-out) calc(var(--index) * 14ms);
+  }
+
+  // The letters move instead of the whole lines.
+  .isStaggered {
+    .text,
+    .copy {
+      transform: none;
+      transition: none;
+    }
+
+    .copy .letter {
+      transform: translateY(100%);
+    }
+  }
+
+  :is(a, button) {
+    @include hover {
+      .text {
+        transform: translateY(-100%);
+      }
+
+      .copy {
+        transform: none;
+      }
+
+      .isStaggered .text {
+        transform: none;
+      }
+
+      .isStaggered .text .letter {
+        transform: translateY(-100%);
+      }
+
+      .isStaggered .copy .letter {
+        transform: none;
+      }
+    }
+
+    &:focus-visible {
+      .text {
+        transform: translateY(-100%);
+      }
+
+      .copy {
+        transform: none;
+      }
+
+      .isStaggered .text {
+        transform: none;
+      }
+
+      .isStaggered .text .letter {
+        transform: translateY(-100%);
+      }
+
+      .isStaggered .copy .letter {
+        transform: none;
+      }
+    }
+  }
+}

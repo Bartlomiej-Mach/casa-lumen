@@ -1,0 +1,35 @@
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 var(--text-body) / 1.55 var(--font-body);
+  transition:
+    background-color var(--duration-theme),
+    color var(--duration-theme);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 4px;
+}
+
+// Fixed over the page, see scripts/backdrop.ts. The button keeps its own transition.
+:where([data-adaptive]) {
+  transition:
+    color var(--duration-adapt),
+    --logo-accent var(--duration-adapt);
+}
+
+// Its own colour, because it can have a different theme than the page.
+// Weak on purpose: stronger than the reset of links, weaker than the colour of a button.
+:where([data-adaptive]),
+a:where([data-adaptive]) {
+  color: var(--color-text);
+}
+
+// Native cross-page transition: no JavaScript, ignored by browsers without support.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

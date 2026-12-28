@@ -1,0 +1,15 @@
+@use 'sass:math';
+
+/// Pixels from Figma to rem.
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+/// Fluid size that hits $min at 390 px and $max at 1920 px (both Figma frames).
+/// The rem part keeps text responsive to browser zoom and font-size settings.
+@function fluid($min, $max, $from: 390, $to: 1920) {
+  $slope: math.div($max - $min, $to - $from);
+  $base: $min - $slope * $from;
+
+  @return clamp(#{rem($min)}, #{rem($base)} + #{$slope * 100vw}, #{rem($max)});
+}

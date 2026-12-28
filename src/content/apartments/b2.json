@@ -1,0 +1,12 @@
+{
+  "name": "Apartment B2",
+  "type": "terrace",
+  "status": "available",
+  "floor": 1,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 61,
+  "outdoorArea": 16,
+  "price": 345000,
+  "summary": "A compact home for two, with sun on the terrace from breakfast to evening."
+}

@@ -1,0 +1,45 @@
+h1,
+h2,
+h3,
+.text-hero,
+.text-section,
+.text-tagline {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.text-hero {
+  font-size: var(--text-hero);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.text-section {
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-tagline {
+  font-size: var(--text-tagline);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+h3,
+.text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+}
+
+.text-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+}

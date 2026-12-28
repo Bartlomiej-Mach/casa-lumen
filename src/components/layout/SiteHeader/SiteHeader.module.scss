@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: #{fluid(24, 48)};
+}
+
+.links {
+  display: none;
+
+  @include up('md') {
+    display: block;
+  }
+}
+
+.overlay {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+
+  :focus-visible {
+    outline-color: var(--color-text);
+  }
+}

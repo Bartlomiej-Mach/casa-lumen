@@ -1,0 +1,94 @@
+@use 'abstracts' as *;
+
+:root {
+  // Palette
+  --limestone: #f6f1e8;
+  --travertine: #d9c7a7;
+  --midnight: #101a2e;
+  --bougainvillea: #a8245a;
+  --olive: #56624a;
+  --lagoon: #4fb3bf;
+
+  // Type families
+  --font-heading: var(--font-lora);
+  --font-body: var(--font-manrope);
+
+  // Type scale
+  --text-hero: min(27vw, 28svh, #{fluid(104, 256)});
+  --text-section: #{fluid(48, 128)};
+  --text-tagline: #{fluid(24, 44)};
+  --text-h3: #{fluid(24, 32)};
+  --text-body: #{rem(16)};
+  --text-label: #{rem(16)};
+  --text-label-sm: #{rem(14)};
+
+  // Layout
+  --page-margin: #{fluid(20, 96)};
+  --section-space: #{fluid(80, 192)};
+  --logo-size: #{fluid(48, 96)};
+  --header-height: #{fluid(72, 208)};
+  --radius: #{rem(16)};
+  --radius-pill: 999px;
+
+  // Motion
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-theme: 900ms;
+  --duration-adapt: 350ms;
+}
+
+// Registered, so it can be animated.
+@property --is-night {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --logo-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a8245a;
+}
+
+// Semantic colours. Put data-theme on <html> or on a single section to switch it.
+:root,
+[data-theme='day'] {
+  --color-bg: var(--limestone);
+  --color-text: var(--midnight);
+  --color-line: var(--travertine);
+  --color-tag: var(--olive);
+  --color-action: var(--bougainvillea);
+  --color-action-hover: var(--midnight);
+  --color-on-action: var(--limestone);
+  --logo-accent: var(--color-action);
+  --is-night: 0;
+}
+
+[data-theme='night'] {
+  --color-bg: var(--midnight);
+  --color-text: var(--limestone);
+  --color-line: color-mix(in srgb, var(--travertine) 40%, transparent);
+  --color-tag: var(--travertine);
+  --color-action: var(--lagoon);
+  --color-action-hover: var(--limestone);
+  --color-on-action: var(--midnight);
+  --logo-accent: var(--color-action);
+  --is-night: 1;
+}
+
+// Text on top of a darkened photo is light in both themes, and the day logo is one colour.
+[data-on-photo] {
+  --color-text: var(--limestone);
+}
+
+// Weak on purpose, so a button on the photo keeps its own text colour.
+:where([data-on-photo]) {
+  color: var(--color-text);
+}
+
+[data-theme='day'] [data-on-photo],
+[data-theme='day'][data-on-photo] {
+  --logo-accent: var(--limestone);
+}

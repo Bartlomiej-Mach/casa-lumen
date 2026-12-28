@@ -1,0 +1,5 @@
+// Keeps the stacking of the pinned scene to itself.
+.opening {
+  position: relative;
+  isolation: isolate;
+}

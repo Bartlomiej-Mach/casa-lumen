@@ -1,0 +1,37 @@
+---
+import { getImage } from 'astro:assets';
+import heroDay from '~/assets/images/hero/hero-day-1920.webp';
+import { site } from '~/config/site';
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const shareImage = await getImage({
+  src: heroDay,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'bottom',
+  format: 'jpg',
+  layout: 'none',
+});
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
