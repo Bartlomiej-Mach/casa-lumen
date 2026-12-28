@@ -3,6 +3,7 @@ import Button from '~/components/ui/Button/Button';
 import Image from '~/components/ui/Image/Image';
 import Logo from '~/components/ui/Logo/Logo';
 import RouteMap from '~/components/ui/RouteMap/RouteMap';
+import SplitWords from '~/components/ui/SplitWords/SplitWords';
 import { scrollPageTo } from '~/scripts/motion';
 import { cx } from '~/utils/cx';
 import type { ImageSource } from '~/utils/image';
@@ -41,7 +42,7 @@ export default function Residence({ photo, flowers }: Props) {
     >
       <div className={styles.stage} data-part="stage">
         <div className={styles.track} data-part="track">
-          <div className={styles.intro}>
+          <div className={styles.intro} data-part="intro">
             <div className={styles.startFlowers}>
               <div data-part="start-flowers">
                 <Image src={flowers.hanging} alt="" />
@@ -52,12 +53,16 @@ export default function Residence({ photo, flowers }: Props) {
                 <Image src={flowers.standing} alt="" />
               </div>
             </div>
-            <p className="text-label">{intro.label}</p>
+            <p className="text-label">
+              <SplitWords isMasked>{intro.label}</SplitWords>
+            </p>
             <h2 id="residence-title" className={cx(styles.introTitle, styles.display)}>
-              {intro.title}
+              <SplitWords isMasked>{intro.title}</SplitWords>
             </h2>
-            <p className={styles.introText}>{intro.text}</p>
-            <div className={styles.introLogo}>
+            <p className={styles.introText}>
+              <SplitWords isMasked>{intro.text}</SplitWords>
+            </p>
+            <div className={styles.introLogo} data-part="intro-logo">
               <Logo />
             </div>
           </div>
@@ -66,19 +71,27 @@ export default function Residence({ photo, flowers }: Props) {
             <h3 className={styles.coastTitle} data-part="coast-title">
               {coast.title.map((line) => (
                 <span key={line} data-part="coast-line">
-                  {line}{' '}
+                  <SplitWords isMasked byLetter>
+                    {line}
+                  </SplitWords>
                 </span>
               ))}
             </h3>
-            <div className={styles.photo}>
+            <div className={styles.photo} data-part="photo-frame">
               <div className={styles.photoInner} data-part="photo">
                 <Image src={photo} alt={coast.photoAlt} />
               </div>
             </div>
             <div className={styles.coastText} data-part="coast-text">
-              <h4 className={styles.display}>{coast.subtitle}</h4>
-              <p>{coast.text}</p>
-              <Button href="/apartments">{coast.link}</Button>
+              <h4 className={styles.display}>
+                <SplitWords isMasked>{coast.subtitle}</SplitWords>
+              </h4>
+              <p>
+                <SplitWords isMasked>{coast.text}</SplitWords>
+              </p>
+              <Button href="/apartments" data-part="coast-link">
+                {coast.link}
+              </Button>
             </div>
           </div>
 

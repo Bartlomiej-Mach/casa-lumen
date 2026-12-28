@@ -7,6 +7,8 @@ interface Options {
    */
   view: RefObject<HTMLElement | null>;
   active: number;
+  /** Another number starts the time of the same slide again. */
+  round?: number;
   /** Time in ms that each slide stays. */
   duration: number;
   /** Stops the timer where it is, for example under the cursor. */
@@ -18,7 +20,7 @@ interface Options {
 const LEAVE = 400;
 
 /** Changes slides by itself. The line fills once per slide, from empty to full. Does nothing with reduced motion. */
-export function useAutoplay({ view, active, duration, isHeld, onEnd }: Options) {
+export function useAutoplay({ view, active, round = 0, duration, isHeld, onEnd }: Options) {
   const timers = useRef<Animation[]>([]);
   const lastFill = useRef<string | null>(null);
   const onEndRef = useRef(onEnd);
@@ -79,7 +81,7 @@ export function useAutoplay({ view, active, duration, isHeld, onEnd }: Options) 
       media.removeEventListener('change', restart);
       stop();
     };
-  }, [view, active, duration]);
+  }, [view, active, round, duration]);
 
   useEffect(() => {
     isRunningRef.current = isRunning;

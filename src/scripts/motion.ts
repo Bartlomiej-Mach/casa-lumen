@@ -44,21 +44,25 @@ export async function scrollPageTo(top: number, isInstant = false) {
 }
 
 export type Gsap = Awaited<ReturnType<typeof loadGsap>>['gsap'];
+export type ScrollTriggerStatic = Awaited<ReturnType<typeof loadGsap>>['ScrollTrigger'];
 
 /** Same condition as the `pinned` mixin, which lays the scenes out. */
 export const PINNED_QUERY = '(prefers-reduced-motion: no-preference) and (scripting: enabled)';
 
 /** Runs `build` while pinned scenes are on. Returns a function that removes the animation. */
-export function pinnedMotion(build: (gsap: Gsap) => void, query = PINNED_QUERY) {
+export function pinnedMotion(
+  build: (gsap: Gsap, scrollTrigger: ScrollTriggerStatic) => void,
+  query = PINNED_QUERY,
+) {
   let isCancelled = false;
   let revert = () => {};
 
   // Browsers that do not know this query get the still layout, so they need no animation.
   if (window.matchMedia('(scripting: enabled)').matches) {
-    void loadGsap().then(({ gsap }) => {
+    void loadGsap().then(({ gsap, ScrollTrigger }) => {
       if (isCancelled) return;
       const media = gsap.matchMedia();
-      media.add(query, () => build(gsap));
+      media.add(query, () => build(gsap, ScrollTrigger));
       revert = () => media.revert();
     });
   }

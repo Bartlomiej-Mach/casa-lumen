@@ -226,7 +226,10 @@
   aspect-ratio: 760 / 920;
   // The last line of the title lies over the photo.
   margin-top: calc(-0.35 * min(20.5vw, #{rem(200)}));
-  overflow: clip;
+  // The photo rises as an arch, then its corners open. See Residence.motion.ts.
+  clip-path: inset(
+    var(--photo-top, 0%) 0% 0% 0% round var(--photo-round, 0px) var(--photo-round, 0px) 0px 0px
+  );
 
   @include sideways {
     position: absolute;

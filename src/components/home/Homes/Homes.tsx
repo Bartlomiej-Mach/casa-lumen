@@ -24,7 +24,6 @@ export default function Homes({ images }: Props) {
         item="apartment type"
         duration={5000}
         announce={({ title, text }) => `${title}. ${text}`}
-        hasEntrance
         className={styles.slider}
         controlsClassName={styles.controls}
       >

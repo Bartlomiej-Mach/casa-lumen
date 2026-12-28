@@ -31,8 +31,6 @@ interface Props<Slide> {
    * anything with data-fade fades.
    */
   children: (slide: Slide, photo: ComponentPropsWithoutRef<'div'>) => ReactNode;
-  /** The first slide arrives like the others when the carousel scrolls into view. */
-  hasEntrance?: boolean;
   /** Adds a list of the slides, next to the arrows. The parent decides which of them is displayed. */
   getName?: (slide: Slide) => string;
   /** The slides wait while the cursor is on the photo. Not for a photo as large as the screen. */
@@ -47,11 +45,16 @@ interface Props<Slide> {
 const SWIPE = 40;
 /** Time in ms in which the next slide arrives. Until then another move is ignored. */
 const ARRIVAL = 1100;
+/** How much of the carousel, or of the screen if that is less, is in view when it arrives. */
+const ENTRANCE = 0.35;
 
-/** Slides that change by themselves, with arrows, swipes and arrow keys. The parent sets the layout. */
+/**
+ * Slides that change by themselves, with arrows, swipes and arrow keys. The parent sets the layout.
+ * The slide arrives on scroll, so load it with client:idle: client:visible would be too late.
+ */
 export default function Carousel<Slide extends { id: string }>(props: Props<Slide>) {
   const { slides, label, item, duration, announce, children, getName, aside } = props;
-  const { hasEntrance = false, isHeldByPhoto = true } = props;
+  const { isHeldByPhoto = true } = props;
   const [{ active, previous, step, isByUser }, setSlide] = useState({
     active: 0,
     previous: -1,
@@ -59,6 +62,8 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
     isByUser: false,
   });
   const [entrance, setEntrance] = useState<'none' | 'waiting' | 'done'>('none');
+  /** How many times the user has gone back above the carousel. */
+  const [visits, setVisits] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -85,31 +90,45 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
   useAutoplay({
     view: controls,
     active,
+    round: visits,
     duration,
     isHeld: isHovered || isFocused,
     onEnd: () => move(1, false),
   });
 
+  // The current slide arrives like the others each time the user scrolls down to the carousel.
+  // On the way up it is simply there.
   useEffect(() => {
     const element = root.current!;
-    const canMove = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-    // Already on screen or above it: hiding it now would only flash.
-    if (!hasEntrance || !canMove || element.getBoundingClientRect().top < window.innerHeight)
-      return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
-    setEntrance('waiting');
+    let isWaiting = false;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry!.isIntersecting) return;
-        startMove();
-        setEntrance('done');
-        observer.disconnect();
+        const { isIntersecting, intersectionRatio, intersectionRect } = entry!;
+        if (!isIntersecting) {
+          // Below the screen, so it gets ready for the next visit. A focused link must stay,
+          // or the keyboard would lose its place.
+          if (isWaiting || element.querySelector('[data-state] :focus')) return;
+          isWaiting = true;
+          setSlide((slide) => ({ ...slide, previous: -1, step: 1, isByUser: false }));
+          setVisits((count) => count + 1);
+          setEntrance('waiting');
+        } else if (
+          isWaiting &&
+          (intersectionRatio >= ENTRANCE || intersectionRect.height >= innerHeight * ENTRANCE)
+        ) {
+          isWaiting = false;
+          startMove();
+          setEntrance('done');
+        }
       },
-      { threshold: 0.35 },
+      // Everything above the screen counts as seen, so only a carousel below it is out of view.
+      { threshold: [0, 0.1, 0.2, ENTRANCE], rootMargin: '99999px 0px 0px' },
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [hasEntrance]);
+  }, []);
 
   // Keyboard focus stops the slides; a click with the mouse does not.
   const onFocus = (event: FocusEvent) => setIsFocused(event.target.matches(':focus-visible'));
@@ -153,8 +172,9 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      data-moving={previous !== -1 || entrance === 'done' || undefined}
+      data-moving={(entrance !== 'waiting' && previous !== -1) || entrance === 'done' || undefined}
       data-hidden={entrance === 'waiting' || undefined}
+      data-entered={entrance === 'done' || undefined}
       onKeyDown={onKeyDown}
       onFocus={onFocus}
       onBlur={() => setIsFocused(false)}

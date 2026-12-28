@@ -31,11 +31,20 @@
   }
 }
 
+// Before the first slide arrives. Not hidden, so that the keyboard can still reach the controls.
+.carousel[data-hidden] > :not(.slide) {
+  opacity: 0;
+}
+
 // The old words leave behind an invisible edge and the new ones follow, one after another,
 // while the next photo slides over the last one.
 // Everything follows the direction of the move: --step is 1 for next and -1 for previous.
 // A large title takes more time, see the carousel-title mixin.
 @include motion-ok {
+  .carousel[data-entered] > :not(.slide) {
+    animation: appear 900ms 600ms var(--ease-soft) backwards;
+  }
+
   .carousel[data-moving] {
     [data-state='active'] {
       [data-word] {

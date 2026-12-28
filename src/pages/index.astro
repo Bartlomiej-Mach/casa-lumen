@@ -32,7 +32,7 @@ const [hero, reasons, garden, residence, homes, amenities] = await Promise.all([
     <Hero client:load day={hero.day} night={hero.night} />
     <ReasonsArch client:idle />
   </Opening>
-  <ReasonsSlider client:visible images={reasons} />
+  <ReasonsSlider client:idle images={reasons} />
   <GardenQuote client:idle day={garden.day} night={garden.night} />
   <Residence client:idle photo={residence.photo} flowers={residence.flowers} />
   <Homes client:idle images={homes} />

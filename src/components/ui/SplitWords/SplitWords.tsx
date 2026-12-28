@@ -5,14 +5,22 @@ interface Props {
   children: string;
   /** Hides each word outside its own line, so it can slide in from behind an invisible edge. */
   isMasked?: boolean;
+  /** Splits the words further: animate [data-letter]. For short, large titles. */
+  byLetter?: boolean;
 }
 
 /** Text whose words can move one by one: animate [data-word]; --index is the place in the text. */
-export default function SplitWords({ children, isMasked = false }: Props) {
-  return children.split(' ').map((text, index) => {
+export default function SplitWords({ children, isMasked = false, byLetter = false }: Props) {
+  const words = children.split(' ').map((text, index) => {
     const word = (
       <span className={styles.word} style={{ '--index': index } as CSSProperties} data-word>
-        {text}
+        {byLetter
+          ? [...text].map((letter, place) => (
+              <span key={place} className={styles.word} data-letter>
+                {letter}
+              </span>
+            ))
+          : text}
       </span>
     );
 
@@ -22,4 +30,14 @@ export default function SplitWords({ children, isMasked = false }: Props) {
       </Fragment>
     );
   });
+
+  if (!byLetter) return words;
+
+  // Screen readers would spell out single letters, so they get the plain text.
+  return (
+    <>
+      <span className="visually-hidden">{children} </span>
+      <span aria-hidden="true">{words}</span>
+    </>
+  );
 }
