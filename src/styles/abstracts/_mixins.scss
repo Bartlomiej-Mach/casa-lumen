@@ -63,3 +63,12 @@ $breakpoints: (
     }
   }
 }
+
+/// Large title inside a <Carousel>: its words are slower than those of the small text.
+@mixin carousel-title {
+  --arrive: 1100ms;
+  --arrive-delay: 320ms;
+  --arrive-step: 80ms;
+  --depart: 480ms;
+  --depart-step: 40ms;
+}

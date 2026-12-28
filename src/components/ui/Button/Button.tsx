@@ -4,7 +4,7 @@ import { cx } from '~/utils/cx';
 import styles from './Button.module.scss';
 
 interface OwnProps {
-  variant?: 'primary' | 'text';
+  variant?: 'primary' | 'outline' | 'text';
 }
 
 type Props = OwnProps &
@@ -18,7 +18,7 @@ export default function Button({ variant = 'primary', className, children, ...pr
     className,
   );
 
-  const label = <RollingText isStaggered={variant === 'primary'}>{children}</RollingText>;
+  const label = <RollingText isStaggered={variant !== 'text'}>{children}</RollingText>;
 
   return 'href' in props ? (
     <a className={classes} {...props}>

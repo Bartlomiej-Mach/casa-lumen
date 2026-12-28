@@ -13,3 +13,9 @@
 
   @return clamp(#{rem($min)}, #{rem($base)} + #{$slope * 100vw}, #{rem($max)});
 }
+
+/// Pixels of a Figma frame that grows and shrinks with the screen.
+/// The section sets --px, the size of one such pixel.
+@function px($value) {
+  @return calc(#{$value} * var(--px));
+}

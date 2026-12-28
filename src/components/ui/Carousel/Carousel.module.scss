@@ -1,0 +1,147 @@
+@use 'abstracts' as *;
+
+.carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  > * {
+    grid-column: 1;
+  }
+}
+
+// All slides share the same cells, so the tallest one sets the height and nothing jumps.
+.slide {
+  display: contents;
+
+  > * {
+    grid-column: 1;
+  }
+
+  &:not([data-state='active']) > *,
+  [data-hidden] > & > * {
+    visibility: hidden;
+  }
+
+  > [data-photo-frame] {
+    position: relative;
+    border-radius: var(--photo-radius, 0px);
+    overflow: clip;
+    touch-action: pan-y;
+  }
+}
+
+// The old words leave behind an invisible edge and the new ones follow, one after another,
+// while the next photo slides over the last one.
+// Everything follows the direction of the move: --step is 1 for next and -1 for previous.
+// A large title takes more time, see the carousel-title mixin.
+@include motion-ok {
+  .carousel[data-moving] {
+    [data-state='active'] {
+      [data-word] {
+        animation: arrive var(--arrive, 900ms)
+          calc(var(--arrive-delay, 480ms) + var(--index) * var(--arrive-step, 14ms))
+          var(--ease-soft) backwards;
+      }
+
+      > [data-photo-frame] {
+        z-index: 1;
+        animation: wipe 1100ms var(--ease-in-out);
+
+        > * {
+          animation: settle 1500ms var(--ease-in-out);
+        }
+      }
+
+      [data-fade] {
+        animation: appear 900ms 600ms var(--ease-soft) backwards;
+      }
+    }
+
+    [data-state='leaving'] {
+      [data-word] {
+        animation: depart var(--depart, 380ms) calc(var(--index) * var(--depart-step, 6ms)) ease-in
+          both;
+      }
+
+      > [data-photo-frame] {
+        animation: stay 1100ms;
+
+        > * {
+          animation: drift 1100ms var(--ease-in-out);
+        }
+      }
+
+      [data-fade] {
+        animation: disappear 300ms ease-in both;
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--step) * #{rem(24)});
+  }
+}
+
+@keyframes disappear {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+// Far enough to clear the mask with its padding.
+@keyframes arrive {
+  from {
+    translate: 0 calc(var(--step) * 140%);
+  }
+}
+
+@keyframes depart {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: hidden;
+    translate: 0 calc(var(--step) * -140%);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(
+      0 max(0%, -100% * var(--step)) 0 max(0%, 100% * var(--step)) round var(--photo-radius, 0px)
+    );
+  }
+
+  to {
+    clip-path: inset(0 0% 0 0% round var(--photo-radius, 0px));
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateX(calc(var(--step) * 14%)) scale(1.15);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(var(--step) * -10%));
+  }
+}
+
+@keyframes stay {
+  from,
+  to {
+    visibility: visible;
+  }
+}

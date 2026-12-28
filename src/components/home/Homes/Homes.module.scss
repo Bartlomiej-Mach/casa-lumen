@@ -1,0 +1,142 @@
+@use 'abstracts' as *;
+
+// Always light, on Travertine: stronger than the page colour of the day theme.
+.homes[data-theme] {
+  --color-bg: var(--travertine);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+// Phones and upright tablets: photo, title over its lower edge, facts, text, arrows.
+.slider {
+  --title: min((100vw - 2 * var(--page-margin)) / 8.4, #{rem(150)});
+
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + #{rem(16)}) var(--page-margin) #{fluid(40, 64)};
+
+  // Figma: a frame of 1920 x 1080 with everything placed around the photo.
+  @include wide-frame {
+    --px: min(100vw / 1920, 100svh / 1080);
+    --title: #{px(160)};
+
+    grid-template-rows: #{px(1080)};
+    grid-template-columns: #{px(1920)};
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.photo {
+  grid-row: 1;
+  width: min(100%, 46svh);
+
+  img {
+    width: 100%;
+    height: auto;
+    // Lower than in Figma, so that the arrows fit on the screen of a phone.
+    aspect-ratio: 10 / 11;
+    object-fit: cover;
+
+    @include wide-frame {
+      aspect-ratio: 530 / 700;
+    }
+  }
+
+  @include wide-frame {
+    align-self: start;
+    width: px(530);
+    margin-top: px(150);
+  }
+}
+
+.title {
+  @include carousel-title;
+
+  grid-row: 2;
+  // Over the photo, also while the next one slides in.
+  z-index: 2;
+  margin-top: calc(-0.45 * var(--title));
+  font: 400 var(--title) / 1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+
+  @include wide-frame {
+    grid-row: 1;
+    align-self: start;
+    margin-top: px(786);
+  }
+}
+
+.facts {
+  display: grid;
+  grid-row: 3;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: rem(480);
+  margin-top: #{fluid(20, 40)};
+
+  dd {
+    font: 400 #{fluid(28, 48)} / 1.2 var(--font-heading);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+
+  @include wide-frame {
+    grid-row: 1;
+    grid-template-columns: auto;
+    gap: px(24);
+    align-self: start;
+    justify-self: start;
+    width: auto;
+    margin: px(409) 0 0 px(400);
+
+    dt {
+      font-size: max(#{rem(16)}, #{px(20)});
+      line-height: 1.5;
+    }
+
+    dd {
+      margin-top: px(7);
+      font-size: max(#{rem(24)}, #{px(48)});
+    }
+  }
+}
+
+.about {
+  display: grid;
+  grid-row: 4;
+  gap: #{fluid(20, 34)};
+  align-content: start;
+  justify-items: start;
+  width: 100%;
+  max-width: rem(480);
+  margin-top: #{fluid(20, 32)};
+
+  @include wide-frame {
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    max-width: max(#{rem(240)}, #{px(400)});
+    margin: px(409) 0 0 px(1330);
+
+    p {
+      font-size: max(#{rem(16)}, #{px(20)});
+      line-height: 1.5;
+    }
+  }
+}
+
+.controls {
+  grid-row: 5;
+  margin-top: #{fluid(24, 40)};
+
+  @include wide-frame {
+    grid-row: 1;
+    align-self: start;
+    margin-top: px(1000);
+  }
+}

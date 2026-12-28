@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
-.primary {
+.primary,
+.outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8,8 +9,6 @@
   border-radius: var(--radius-pill);
   text-decoration: none;
   white-space: nowrap;
-  background: var(--color-action);
-  color: var(--color-on-action);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -38,6 +37,36 @@
 
   &:focus-visible::before {
     transform: none;
+  }
+}
+
+.primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+// On hover it fills with the colour of its text, and the text takes the colour of the page.
+.outline {
+  --color-action-hover: currentcolor;
+
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1.5px;
+
+  // The label only, so the arch and the border keep the dark colour.
+  > span {
+    @include motion-ok {
+      transition: color 300ms 150ms;
+    }
+  }
+
+  @include hover {
+    > span {
+      color: var(--color-bg);
+    }
+  }
+
+  &:focus-visible > span {
+    color: var(--color-bg);
   }
 }
 

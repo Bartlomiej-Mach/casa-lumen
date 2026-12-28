@@ -6,8 +6,12 @@ import heroNight from '~/assets/images/hero/hero-night-1920.webp';
 import flowersBottom from '~/assets/images/residence/flowers-bottom.webp';
 import flowersTop from '~/assets/images/residence/flowers-top.webp';
 import terrace from '~/assets/images/residence/terrace.webp';
+import neighbours from '~/assets/images/reasons/neighbours.webp';
+import stone from '~/assets/images/reasons/stone.webp';
+import sun from '~/assets/images/reasons/sun.webp';
 import GardenQuote from '~/components/home/GardenQuote/GardenQuote';
 import Hero from '~/components/home/Hero/Hero';
+import Homes from '~/components/home/Homes/Homes';
 import Opening from '~/components/home/Opening/Opening';
 import ReasonsArch from '~/components/home/ReasonsArch/ReasonsArch';
 import ReasonsSlider from '~/components/home/ReasonsSlider/ReasonsSlider';
@@ -93,6 +97,23 @@ const reasonImages = Object.fromEntries(
     ]),
   ),
 );
+
+// The same photos as in the reasons, cut to an upright frame of 530 x 700.
+const getHomeSource = (src: ImageMetadata) =>
+  getImageSource([
+    {
+      src,
+      ratio: 700 / 530,
+      widths: [360, 530, 720, 818],
+      sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) min(28vw, 50vh), min(90vw, 45vh)',
+    },
+  ]);
+
+const [gardenHome, terraceHome, penthouse] = await Promise.all([
+  getHomeSource(stone),
+  getHomeSource(sun),
+  getHomeSource(neighbours),
+]);
 ---
 
 <BaseLayout overlayHeader>
@@ -104,4 +125,5 @@ const reasonImages = Object.fromEntries(
   <ReasonsSlider client:visible images={reasonImages} />
   <GardenQuote client:idle day={garden} night={gardenAtNight} />
   <Residence client:idle photo={terracePhoto} flowers={{ hanging, standing }} />
+  <Homes client:idle images={{ garden: gardenHome, terrace: terraceHome, penthouse }} />
 </BaseLayout>

@@ -2,10 +2,6 @@
 
 // Figma: one frame of 6880 x 1080. When it moves sideways, --px is one pixel of that frame,
 // so the whole scene grows and shrinks with the height of the screen.
-@function px($value) {
-  @return calc(#{$value} * var(--px));
-}
-
 // The page scroll moves the scene. Same condition as SIDEWAYS_QUERY in Residence.motion.ts.
 @mixin sideways {
   @include wide-frame {
