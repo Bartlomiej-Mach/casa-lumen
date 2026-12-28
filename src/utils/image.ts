@@ -20,7 +20,7 @@ export interface ImageSource {
   sources: { type: string; srcSet: string; sizes: string; media?: string }[];
 }
 
-/** Build-time only, for .astro pages: prepares optimised files as the `src` of <Image>. */
+/** Build-time only, for `*.images.ts` files and .astro pages: prepares optimised files as the `src` of <Image>. */
 export async function getImageSource(variants: Variant[]): Promise<ImageSource> {
   const fallback = variants.at(-1);
   if (!fallback) throw new Error('getImageSource needs at least one variant');
@@ -40,6 +40,23 @@ export async function getImageSource(variants: Variant[]): Promise<ImageSource> 
   const image = await getImage({ src: fallback.src, width: 1280, format: 'webp', layout: 'none' });
 
   return { src: image.src, width, height, sources };
+}
+
+/**
+ * Prepares every photo of a folder, given by `import.meta.glob` with `eager`.
+ * The key of a photo is its file name, which is the id of its slide.
+ */
+export async function getFolderSources(
+  photos: Record<string, { default: ImageMetadata }>,
+  getSource: (src: ImageMetadata, id: string) => Promise<ImageSource>,
+): Promise<Record<string, ImageSource>> {
+  const entries = await Promise.all(
+    Object.entries(photos).map(async ([path, photo]) => {
+      const id = path.split('/').at(-1)!.split('.')[0]!;
+      return [id, await getSource(photo.default, id)] as const;
+    }),
+  );
+  return Object.fromEntries(entries);
 }
 
 async function getSrcSet(

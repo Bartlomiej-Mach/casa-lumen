@@ -13,8 +13,8 @@ Astro 7 (statyczny, wielostronicowy) + React 19 (komponenty `.tsx`) + TypeScript
 Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`, `npm run format`. Na hostingu ustaw `SITE_URL`.
 
 ## Struktura
-- `src/pages` tylko adresy i dane, bez stylów · `src/layouts/BaseLayout.astro` wspólna rama
-- `src/components/{layout,ui,home,apartments}`: każdy komponent ma własny folder, np. `home/Hero/Hero.tsx`, `Hero.module.scss`, `Hero.data.ts`. `.astro` tylko dla podstron, `BaseLayout` i `Seo`. Bez bloków `<style>`
+- `src/pages` tylko importy, pobranie danych i układ sekcji, bez stylów i bez przygotowania zdjęć · `src/layouts/BaseLayout.astro` wspólna rama
+- `src/components/{layout,ui,home,apartments}`: każdy komponent ma własny folder, np. `home/Hero/Hero.tsx`, `Hero.module.scss`, `Hero.data.ts`, `Hero.images.ts` (rozmiary i kadry zdjęć sekcji; działa tylko przy buildzie, więc importuj go w `.astro`, nigdy w `.tsx`). `.astro` tylko dla podstron, `BaseLayout` i `Seo`. Bez bloków `<style>`
 - `src/content/apartments/*.json` jeden plik na apartament, schemat w `src/content.config.ts` · `src/config/site.ts` nazwa, opis, nawigacja
 - `src/styles`: `abstracts` (rem, fluid, up, hover, motion-ok), `base` (tokeny, typografia). Kolory tylko przez zmienne `--color-*`; motyw przełącza `data-theme="day|night"` na `<html>` lub na sekcji
 - `src/hooks`: wspólne hooki React, np. `useMagnetic` (element podąża za kursorem o kilka pikseli)
@@ -22,7 +22,7 @@ Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`,
 - Wszystkie pliki graficzne w `src/assets`: `images/{hero,garden,reasons,residence,homes,amenities,apartments}`, `icons`, `logo` (oryginały w `logo/original`). Zdjęcia zawsze w `.webp`, każda sekcja ma swój folder, a nazwa pliku to `id` slajdu; oryginały PNG leżą poza projektem w `../graphic`. W `public` tylko `favicon.svg`
 
 ## Zasady komponentów (ustalone z użytkownikiem)
-- Nie pisz `<img>`, `<picture>` ani `<svg>` w sekcjach. Zdjęcie: `<Image src alt />` (bez `src` pokazuje placeholder; `priority` dla pierwszego ekranu; `src` przygotowuje w `.astro` funkcja `getImageSource()`). SVG: `<Icon src alt />`, plik importuj z końcówką `?no-inline`, a w pliku daj `id="icon"` i `viewBox`
+- Nie pisz `<img>`, `<picture>` ani `<svg>` w sekcjach. Zdjęcie: `<Image src alt />` (bez `src` pokazuje placeholder; `priority` dla pierwszego ekranu; `src` przygotowuje w `*.images.ts` funkcja `getImageSource()`, a cały folder slajdów `getFolderSources()`). SVG: `<Icon src alt />`, plik importuj z końcówką `?no-inline`, a w pliku daj `id="icon"` i `viewBox`
 - Zanim napiszesz nowy element, sprawdź `src/components/ui` (Image, Icon, Button, IconButton, Carousel, SliderControls, SlideNames, CircleLink, RouteMap, ArcText, RollingText, SplitWords, Section, NavList, Logo, Placeholder) i użyj lub rozbuduj istniejący przez propsy
 - Tekst każdego pojedynczego przycisku i linku w nawigacji idzie przez `<RollingText>`: po najechaniu wyjeżdża w górę, a ten sam tekst wjeżdża z dołu (`Button` i `NavList` mają to wbudowane)
 - Gdy podobny element pojawia się drugi raz, wyciągnij go do `ui` jako jeden komponent z propsami. Różnice to propsy lub warianty, nie kopie. Każdy slider to `ui/Carousel`: zmiana slajdów, odliczanie, gesty, klawisze i animacje są w nim, a sekcja daje tylko treść i układ

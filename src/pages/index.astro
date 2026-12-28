@@ -1,146 +1,40 @@
 ---
-import gardenDay from '~/assets/images/garden/day.webp';
-import gardenNight from '~/assets/images/garden/night.webp';
-import heroDay from '~/assets/images/hero/day.webp';
-import heroNight from '~/assets/images/hero/night.webp';
-import flowersBottom from '~/assets/images/residence/flowers-bottom.webp';
-import flowersTop from '~/assets/images/residence/flowers-top.webp';
-import terrace from '~/assets/images/residence/terrace.webp';
 import GardenQuote from '~/components/home/GardenQuote/GardenQuote';
+import { getGardenImages } from '~/components/home/GardenQuote/GardenQuote.images';
 import Hero from '~/components/home/Hero/Hero';
+import { getHeroImages } from '~/components/home/Hero/Hero.images';
 import Amenities from '~/components/home/Amenities/Amenities';
+import { getAmenityImages } from '~/components/home/Amenities/Amenities.images';
 import Homes from '~/components/home/Homes/Homes';
+import { getHomeImages } from '~/components/home/Homes/Homes.images';
 import Opening from '~/components/home/Opening/Opening';
 import ReasonsArch from '~/components/home/ReasonsArch/ReasonsArch';
 import ReasonsSlider from '~/components/home/ReasonsSlider/ReasonsSlider';
+import { getReasonImages } from '~/components/home/ReasonsSlider/ReasonsSlider.images';
 import Residence from '~/components/home/Residence/Residence';
+import { getResidenceImages } from '~/components/home/Residence/Residence.images';
 import ScrollProgress from '~/components/layout/ScrollProgress/ScrollProgress';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getImageSource } from '~/utils/image';
 
-// Phones get a 9:16 cut from the middle of the photo, so they do not download the cropped sides.
-const getHeroSource = (src: ImageMetadata) =>
-  getImageSource([
-    {
-      src,
-      media: '(max-aspect-ratio: 9/16)',
-      ratio: 16 / 9,
-      widths: [540, 720, 900, 1080],
-      sizes: '71vh',
-    },
-    {
-      src,
-      widths: [828, 1280, 1600, 1920],
-      sizes: '(max-aspect-ratio: 4/3) max(100vw, 125vh), max(100vw, 150vh)',
-    },
-  ]);
-
-const [day, night] = await Promise.all([getHeroSource(heroDay), getHeroSource(heroNight)]);
-
-// Upright screens get the right part of the photo: the end of the house, the palms and the pool.
-const getGardenSource = (src: ImageMetadata) =>
-  getImageSource([
-    {
-      src,
-      media: '(max-aspect-ratio: 3/4)',
-      ratio: 1.3,
-      position: 'right',
-      widths: [560, 720, 900, 1100],
-      sizes: '92vh',
-    },
-    { src, widths: [1080, 1440, 1920], sizes: 'max(100vw, 161vh)' },
-  ]);
-
-const [garden, gardenAtNight] = await Promise.all([
-  getGardenSource(gardenDay),
-  getGardenSource(gardenNight),
-]);
-
-// The photo is 1.19 times wider than its frame, so that it can drift inside it.
-const [terracePhoto, hanging, standing] = await Promise.all([
-  getImageSource([
-    {
-      src: terrace,
-      widths: [440, 700, 1065],
-      sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) 84vh, min(108vw, 107vh, 905px)',
-    },
-  ]),
-  getImageSource([{ src: flowersTop, widths: [240, 420, 704], sizes: 'max(170px, 20vw)' }]),
-  getImageSource([
-    {
-      src: flowersBottom,
-      widths: [300, 600, 900, 1150],
-      sizes: '(min-width: 1024px) 69vh, (min-width: 768px) 480px, 300px',
-    },
-  ]),
-]);
-
-// Sections with several slides load their whole folder. The file name is the id of the slide.
-type Photos = Record<string, { default: ImageMetadata }>;
-
-const getSources = async (
-  photos: Photos,
-  getSource: (src: ImageMetadata, id: string) => ReturnType<typeof getImageSource>,
-) =>
-  Object.fromEntries(
-    await Promise.all(
-      Object.entries(photos).map(async ([path, photo]) => {
-        const id = path.split('/').at(-1)!.split('.')[0]!;
-        return [id, await getSource(photo.default, id)] as const;
-      }),
-    ),
-  );
-
-const [reasonImages, homeImages, amenityImages] = await Promise.all([
-  getSources(import.meta.glob('~/assets/images/reasons/*.webp', { eager: true }), (src) =>
-    getImageSource([
-      {
-        src,
-        ratio: 9 / 16,
-        widths: [480, 712, 1080, 1424],
-        sizes: '(min-width: 1920px) 712px, (min-width: 768px) 40vw, 90vw',
-      },
-    ]),
-  ),
-  getSources(import.meta.glob('~/assets/images/homes/*.webp', { eager: true }), (src) =>
-    getImageSource([
-      {
-        src,
-        widths: [360, 530, 720, 818],
-        sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) min(28vw, 50vh), min(90vw, 45vh)',
-      },
-    ]),
-  ),
-  // As wide as the screen. Phones get a square cut, of the pool its right end.
-  getSources(import.meta.glob('~/assets/images/amenities/*.webp', { eager: true }), (src, id) =>
-    getImageSource([
-      {
-        src,
-        media: '(max-width: 480px)',
-        ratio: 1,
-        position: id === 'pool' ? 'right' : 'center',
-        widths: [480, 760, 1080],
-        sizes: '430px',
-      },
-      {
-        src,
-        widths: [1080, 1440, 1920],
-        sizes: '(min-width: 1024px) and (min-aspect-ratio: 4/3) max(100vw, 178vh), 1460px',
-      },
-    ]),
-  ),
+const [hero, reasons, garden, residence, homes, amenities] = await Promise.all([
+  getHeroImages(),
+  getReasonImages(),
+  getGardenImages(),
+  getResidenceImages(),
+  getHomeImages(),
+  getAmenityImages(),
 ]);
 ---
 
 <BaseLayout overlayHeader>
   <ScrollProgress client:idle />
   <Opening>
-    <Hero client:load day={day} night={night} />
+    <Hero client:load day={hero.day} night={hero.night} />
     <ReasonsArch client:idle />
   </Opening>
-  <ReasonsSlider client:visible images={reasonImages} />
-  <GardenQuote client:idle day={garden} night={gardenAtNight} />
-  <Residence client:idle photo={terracePhoto} flowers={{ hanging, standing }} />
-  <Homes client:idle images={homeImages} />
-  <Amenities client:idle images={amenityImages} />
+  <ReasonsSlider client:visible images={reasons} />
+  <GardenQuote client:idle day={garden.day} night={garden.night} />
+  <Residence client:idle photo={residence.photo} flowers={residence.flowers} />
+  <Homes client:idle images={homes} />
+  <Amenities client:idle images={amenities} />
 </BaseLayout>
