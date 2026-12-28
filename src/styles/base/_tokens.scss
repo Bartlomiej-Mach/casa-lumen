@@ -43,6 +43,13 @@
   --duration-adapt: 350ms;
   // How much sooner the hero comes in when no loader has to open first, see after-intro.
   --intro-lead: 650ms;
+  // First half of a page transition, see _transitions.scss.
+  --page-leave: 450ms;
+
+  // Coming from another page the hero waits until that one has gone.
+  &[data-arriving] {
+    --intro-lead: 150ms;
+  }
 
   &[data-loader] {
     --intro-lead: 0ms;

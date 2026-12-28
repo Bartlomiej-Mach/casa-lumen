@@ -30,6 +30,7 @@ Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`,
 - Style wspólne należą do komponentu, układ w danym miejscu do rodzica. Klasy łącz przez `cx()`
 - Elementy przyklejone do ekranu (nagłówek, pasek) dostają `adaptiveProps`: `scripts/backdrop.ts` sam przełącza ich kolor. Sekcja ze zdjęciem pod nagłówkiem musi mieć `data-photo`
 - Przypięcie hero i łuku to CSS `sticky` (mixin `pinned`), GSAP tylko przesuwa i skaluje. Bez animacji sekcje układają się jedna pod drugą
+- Przejścia między podstronami to wbudowane View Transitions, bez biblioteki (`base/_transitions.scss`): stara strona przybliża się do 1,2 i rozpływa w kolorze tła, nowa schodzi z 1,2 do 1 (decyzja użytkownika). Włącza je `<style>` w `<head>` w `BaseLayout.astro`; nie przenoś go do pliku CSS, bo wtedy część przejść się nie odpala. Logo na stronie głównej przewija na górę (`scripts/home-link.ts`)
 - `data-on-photo` na elemencie leżącym na przyciemnionym zdjęciu: tekst jest jasny także w dzień, a logo dzienne całe jasne
 
 ## Podstrony

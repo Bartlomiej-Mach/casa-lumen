@@ -2,7 +2,13 @@
 // data-intro on <html>: "load" while the hero waits, "open" while its texts come in. Every visit.
 // data-loader: the loader with the logo covers the page before that. Once per tab, because
 // sessionStorage is emptied when the tab is closed.
+// data-arriving: another page is still fading out in front, so the hero waits a little longer.
 (() => {
+  // Also runs when the Back button brings this page back as it was left.
+  addEventListener('pagereveal', (event) => {
+    if (event.viewTransition) document.documentElement.dataset.arriving = '';
+  });
+
   const key = 'casa-lumen:intro';
   let hasLoader = false;
   try {

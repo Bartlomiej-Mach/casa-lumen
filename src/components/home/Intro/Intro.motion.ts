@@ -61,6 +61,7 @@ function openHero() {
     delete page.dataset.intro;
     delete page.dataset.introRunning;
     delete page.dataset.loader;
+    delete page.dataset.arriving;
   }, END_TIME);
 }
 

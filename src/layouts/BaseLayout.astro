@@ -20,6 +20,15 @@ const { title, description, overlayHeader = false } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Page transitions. Here and not in a stylesheet, because the browser asks for it so early
+        that a separate file sometimes came too late and the transition was dropped. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <meta name="theme-color" content="#f6f1e8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

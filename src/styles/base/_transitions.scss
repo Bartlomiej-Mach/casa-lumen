@@ -1,0 +1,35 @@
+// Going to another page: this one comes closer and melts into the page colour, then the next one
+// settles from slightly too large. The browser moves pictures of both pages, so nothing pinned or
+// fixed is disturbed. It is switched on in BaseLayout.astro; browsers without support just go there.
+::view-transition {
+  background: var(--color-bg);
+  // The visitor can click on the new page before it has settled.
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: page-leave var(--page-leave) cubic-bezier(0.55, 0, 0.8, 0.5) both;
+}
+
+::view-transition-new(root) {
+  animation: page-arrive 900ms var(--ease-soft) var(--page-leave) both;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    scale: 1.2;
+  }
+}

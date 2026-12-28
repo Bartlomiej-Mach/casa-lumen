@@ -26,10 +26,3 @@ body {
 a:where([data-adaptive]) {
   color: var(--color-text);
 }
-
-// Native cross-page transition: no JavaScript, ignored by browsers without support.
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
