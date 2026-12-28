@@ -4,6 +4,7 @@ import { Font } from 'astro:assets';
 import Seo from '~/components/layout/Seo/Seo.astro';
 import SiteFooter from '~/components/layout/SiteFooter/SiteFooter';
 import SiteHeader from '~/components/layout/SiteHeader/SiteHeader';
+import { getMenuPhoto } from '~/components/layout/SiteMenu/SiteMenu.images';
 
 interface Props {
   title?: string;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const { title, description, overlayHeader = false } = Astro.props;
+const menuPhoto = await getMenuPhoto();
 ---
 
 <!doctype html>
@@ -41,20 +43,22 @@ const { title, description, overlayHeader = false } = Astro.props;
     <a class="visually-hidden" href="#main">
       Skip to content
     </a>
-    <SiteHeader overlay={overlayHeader} />
+    <SiteHeader overlay={overlayHeader} path={Astro.url.pathname} menuPhoto={menuPhoto} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter />
     <script>
+      import { initMenu } from '~/components/layout/SiteMenu/SiteMenu.motion';
       import { initBackdrop } from '~/scripts/backdrop';
-      import { initHomeLink } from '~/scripts/home-link';
       import { initSmoothScroll } from '~/scripts/motion';
+      import { initSamePageLinks } from '~/scripts/same-page';
       import { initViewport } from '~/scripts/viewport';
 
       initViewport();
       initBackdrop();
-      initHomeLink();
+      initMenu();
+      initSamePageLinks();
       void initSmoothScroll();
     </script>
   </body>

@@ -1,0 +1,274 @@
+@use 'abstracts' as *;
+
+// Figma: 69-1543 (the arch on its way), 69-1554 (open), 69-1565 and 69-1567 (phone).
+// The header gets data-menu="open". Everything is a transition, so a click in the middle of the
+// movement turns it back from where it is.
+.panel {
+  --arch-time: 850ms;
+
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: #{lvh(100)};
+  overflow: clip;
+  color: var(--color-text);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms,
+    visibility 200ms;
+
+  :global([data-menu='open']) & {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // The panel stays until the arch has gone down.
+  @include motion-ok {
+    opacity: 1;
+    transition: visibility 0s calc(var(--arch-time) + 150ms);
+
+    :global([data-menu='open']) & {
+      --arch-time: 1100ms;
+
+      transition: none;
+    }
+  }
+}
+
+// Its circle has its centre in the middle of the screen and reaches past the corners.
+.arch {
+  --width: calc(100vw + #{lvh(100)});
+
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+  height: calc(50vw + #{lvh(100)});
+  border-radius: calc(var(--width) / 2) calc(var(--width) / 2) 0 0;
+  background: var(--midnight);
+
+  @include motion-ok {
+    transform-origin: 50% 100%;
+    // Just below the screen: at this scale it is 30% of its height.
+    transform: translateY(31%) scale(0.3);
+    transition: transform var(--arch-time) var(--ease-in-out) 150ms;
+
+    :global([data-menu='open']) & {
+      transform: none;
+      transition-delay: 0ms;
+    }
+  }
+}
+
+.content {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  height: #{svh(100)};
+  padding: #{svh(25)} var(--page-margin) rem(40);
+  overflow: hidden auto;
+  text-align: center;
+
+  @include wide-frame {
+    justify-items: start;
+    padding: #{svh(28.5)} 0 #{svh(8.5)} 12.5vw;
+    width: 56vw;
+    text-align: start;
+  }
+
+  // A phone on its side: the links next to one another.
+  @media (max-height: 500px) and (orientation: landscape) {
+    padding-top: var(--header-height);
+  }
+}
+
+.tagline {
+  color: var(--travertine);
+  font: italic 400 min(#{rem(44)}, 11vw) / 1.4 var(--font-heading);
+
+  @include motion-ok {
+    [data-word] {
+      translate: 0 140%;
+      transition: translate 300ms var(--ease-in-out);
+
+      :global([data-menu='open']) & {
+        translate: none;
+        transition: translate 1000ms var(--ease-soft) calc(550ms + var(--index) * 60ms);
+      }
+    }
+  }
+}
+
+.list {
+  display: grid;
+  justify-items: center;
+  gap: rem(40);
+  margin-top: rem(56);
+  font: 400 #{fluid(32, 72)} / 1 var(--font-heading);
+
+  @include wide-frame {
+    justify-items: start;
+    gap: 0.42em;
+    margin-top: 0.22em;
+    font-size: min(#{fluid(48, 72)}, #{svh(6.8)});
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    display: flex;
+    margin-top: rem(24);
+  }
+
+  li {
+    overflow: clip;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    // Inside, because the item cuts off everything around the link.
+    outline-offset: -2px;
+
+    @include motion-ok {
+      translate: 0 105%;
+      transition:
+        color 300ms,
+        translate 300ms var(--ease-in-out);
+
+      :global([data-menu='open']) & {
+        translate: none;
+        transition:
+          color 300ms,
+          translate 1100ms var(--ease-soft) calc(620ms + var(--index) * 80ms);
+      }
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: currentcolor;
+      opacity: 0.5;
+    }
+  }
+
+  // With a mouse only one link is lit: the one under the cursor, otherwise the current page.
+  @include wide-frame {
+    a {
+      color: color-mix(in srgb, var(--color-text) 55%, var(--midnight));
+
+      &::after {
+        height: 2px;
+        background: var(--lagoon);
+        opacity: 1;
+        scale: 0 1;
+        transform-origin: 0 50%;
+
+        @include motion-ok {
+          transition: scale 600ms var(--ease-in-out);
+        }
+      }
+    }
+
+    &:not(:has(a:hover, a:focus-visible)) a[aria-current],
+    a:hover,
+    a:focus-visible {
+      color: var(--color-text);
+
+      &::after {
+        scale: 1;
+      }
+    }
+  }
+}
+
+.contact,
+.logo {
+  align-self: end;
+
+  @include motion-ok {
+    opacity: 0;
+    transition: opacity 250ms;
+
+    :global([data-menu='open']) & {
+      opacity: 1;
+      transition: opacity 900ms 1000ms;
+    }
+  }
+}
+
+.contact {
+  display: none;
+  font-style: normal;
+
+  @include wide-frame {
+    display: grid;
+    gap: rem(6);
+  }
+
+  a {
+    justify-self: start;
+    text-decoration: none;
+  }
+}
+
+.logo {
+  --logo-size: #{rem(60)};
+
+  @include wide-frame {
+    display: none;
+  }
+
+  @media (max-height: 600px) {
+    display: none;
+  }
+}
+
+.photo {
+  display: none;
+
+  @include wide-frame {
+    position: absolute;
+    top: max(18.5%, var(--header-height) * 0.96);
+    right: 9.4vw;
+    bottom: 0;
+    display: block;
+    width: 33.4vw;
+    border-radius: 16.7vw 16.7vw 0 0;
+    overflow: clip;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  picture {
+    height: 100%;
+  }
+
+  // Rises like the arch behind it, while the photo inside settles.
+  @include motion-ok {
+    translate: 0 101%;
+    transition: translate 650ms var(--ease-in-out);
+
+    img {
+      scale: 1.25;
+      transition: scale 650ms var(--ease-in-out);
+    }
+
+    :global([data-menu='open']) & {
+      translate: none;
+      transition: translate 1300ms var(--ease-soft) 500ms;
+
+      img {
+        scale: 1;
+        transition: scale 1800ms var(--ease-soft) 500ms;
+      }
+    }
+  }
+}

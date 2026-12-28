@@ -65,6 +65,13 @@ export async function scrollPageTo(top: number, isInstant = false) {
     window.scrollTo({ top, behavior: isInstant || prefersReducedMotion() ? 'instant' : 'smooth' });
 }
 
+/** Holds the smooth scroll while something covers the page. */
+export async function pauseSmoothScroll(isPaused: boolean) {
+  const smoothScroll = await initSmoothScroll();
+  if (isPaused) smoothScroll?.stop();
+  else smoothScroll?.start();
+}
+
 export type Gsap = Awaited<ReturnType<typeof loadGsap>>['gsap'];
 export type ScrollTriggerStatic = Awaited<ReturnType<typeof loadGsap>>['ScrollTrigger'];
 

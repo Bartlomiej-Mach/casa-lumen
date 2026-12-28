@@ -1,8 +1,11 @@
+let schedule = () => {};
+
 /**
  * Keeps fixed elements readable: each [data-adaptive] element gets data-on-photo (light text)
  * while its centre is over a [data-photo] section, and loses it over the page colour.
  * Over a section with its own data-theme it takes that theme, whatever the page is set to.
- * A [data-cover] element, such as the arch, hides the photo underneath.
+ * A [data-cover] element, such as the arch, hides the photo underneath. The arch of the menu,
+ * [data-menu-arch], lies over all of this and is always dark.
  */
 export function initBackdrop() {
   const elements = document.querySelectorAll<HTMLElement>('[data-adaptive]');
@@ -14,6 +17,7 @@ export function initBackdrop() {
     frame = 0;
     const photos = getBoxes('[data-photo]');
     const covers = getBoxes('[data-cover]');
+    const menu = getBoxes('[data-menu-arch]')[0];
     const themed = [...document.querySelectorAll<HTMLElement>('main [data-theme]')].map(
       (section) => ({
         theme: section.dataset.theme!,
@@ -26,6 +30,7 @@ export function initBackdrop() {
       const box = element.getBoundingClientRect();
       const x = box.left + box.width / 2;
       const y = box.top + box.height / 2;
+      if (menu && isInsideArch(menu, x, y)) return { isOnPhoto: true, theme: 'day' };
       return {
         isOnPhoto:
           photos.some((p) => isInside(p, x, y)) && !covers.some((c) => isInsideArch(c, x, y)),
@@ -39,13 +44,23 @@ export function initBackdrop() {
       else delete element.dataset.theme;
     });
   };
-  const schedule = () => {
+  schedule = () => {
     frame ||= requestAnimationFrame(update);
   };
 
   schedule();
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
+}
+
+/** Keeps the colours right while something other than the page moves, for `time` ms. */
+export function followBackdrop(time: number) {
+  const end = performance.now() + time;
+  const step = () => {
+    schedule();
+    if (performance.now() < end) requestAnimationFrame(step);
+  };
+  step();
 }
 
 const getBoxes = (selector: string) =>

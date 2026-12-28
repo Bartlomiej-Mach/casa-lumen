@@ -33,7 +33,7 @@ export default function Amenities({ images }: Props) {
         getName={({ name }) => name}
         isHeldByPhoto={false}
         aside={
-          <CircleLink href="/#contact" className={styles.call}>
+          <CircleLink href="/contact" className={styles.call}>
             Book a call
           </CircleLink>
         }

@@ -1,37 +1,57 @@
 @use 'abstracts' as *;
 
+// Above everything on the page except the loader, because the open menu lies inside.
 .header {
+  position: relative;
+  z-index: 15;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
+
+  :focus-visible {
+    outline-color: var(--color-text);
+  }
 }
 
-.nav {
+.actions {
   display: flex;
   align-items: center;
-  gap: #{fluid(24, 48)};
+  gap: #{fluid(24, 40)};
 }
 
-.links {
-  display: none;
+// On phones the same link is in the menu.
+.link {
+  @media (scripting: enabled) and (width < 48rem) {
+    display: none;
+  }
 
-  @include up('md') {
-    display: block;
+  // The open menu has the same link. The button comes back when the arch has left the header.
+  @include motion-ok {
+    transition:
+      color var(--duration-adapt),
+      opacity 400ms 450ms,
+      visibility 0s 450ms;
+  }
+
+  :global([data-menu='open']) & {
+    opacity: 0;
+    visibility: hidden;
+
+    @include motion-ok {
+      transition:
+        opacity 300ms,
+        visibility 0s 300ms;
+    }
   }
 }
 
 .overlay {
   position: fixed;
-  z-index: 10;
   inset: 0 0 auto;
 
   @include after-intro(1000ms, $loader-only: true) {
     opacity: 0;
     translate: 0 rem(-16);
-  }
-
-  :focus-visible {
-    outline-color: var(--color-text);
   }
 }

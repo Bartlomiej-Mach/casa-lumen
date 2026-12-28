@@ -23,6 +23,7 @@ body {
 // Its own colour, because it can have a different theme than the page.
 // Weak on purpose: stronger than the reset of links, weaker than the colour of a button.
 :where([data-adaptive]),
-a:where([data-adaptive]) {
+a:where([data-adaptive]),
+button:where([data-adaptive]) {
   color: var(--color-text);
 }

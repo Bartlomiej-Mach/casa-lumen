@@ -1,0 +1,120 @@
+@use 'abstracts' as *;
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: rem(14);
+  min-height: rem(44);
+
+  // Nothing would happen on a click.
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+.labels {
+  display: grid;
+  justify-items: end;
+  overflow: clip;
+
+  > * {
+    grid-area: 1 / 1;
+
+    @include motion-ok {
+      transition:
+        translate 600ms var(--ease-in-out),
+        visibility 600ms;
+    }
+  }
+}
+
+.close {
+  translate: 0 100%;
+  visibility: hidden;
+}
+
+[aria-expanded='true'] {
+  .menu {
+    translate: 0 -100%;
+    visibility: hidden;
+  }
+
+  .close {
+    translate: none;
+    visibility: visible;
+  }
+}
+
+.sun {
+  position: relative;
+  width: rem(30);
+  aspect-ratio: 1;
+
+  @include motion-ok {
+    transition: rotate 900ms var(--ease-in-out);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: rem(10);
+    border-radius: 50%;
+    background: currentcolor;
+
+    @include motion-ok {
+      transition: scale 500ms var(--ease-in-out);
+    }
+  }
+}
+
+.ray {
+  --distance: #{rem(-12)};
+  --length: 1;
+
+  position: absolute;
+  top: calc(50% - #{rem(3)});
+  left: calc(50% - #{rem(1)});
+  width: rem(2);
+  height: rem(6);
+  border-radius: 1px;
+  background: currentcolor;
+  transform: rotate(calc(var(--ray) * 45deg)) translateY(var(--distance)) scaleY(var(--length));
+
+  @include motion-ok {
+    transition: transform 700ms var(--ease-in-out);
+  }
+}
+
+.toggle {
+  @include hover {
+    .sun {
+      rotate: 45deg;
+    }
+  }
+
+  // Four rays grow to the middle and make the cross, the others go out together with the sun.
+  &[aria-expanded='true'] {
+    .sun {
+      rotate: 90deg;
+
+      &::before {
+        scale: 0;
+      }
+    }
+
+    .ray {
+      --distance: #{rem(-6.5)};
+      --length: 0;
+
+      &:nth-child(even) {
+        --length: 2.2;
+      }
+    }
+
+    @include hover {
+      .sun {
+        rotate: 180deg;
+      }
+    }
+  }
+}

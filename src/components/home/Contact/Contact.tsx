@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import Button from '~/components/ui/Button/Button';
 import Logo from '~/components/ui/Logo/Logo';
 import SplitWords from '~/components/ui/SplitWords/SplitWords';
-import { contact } from './Contact.data';
+import { contact } from '~/config/site';
+import { contactTitle } from './Contact.data';
 import { animateContact } from './Contact.motion';
 import styles from './Contact.module.scss';
 
@@ -27,7 +28,7 @@ export default function Contact() {
           <Logo />
         </div>
         <h2 id="contact-title" className="text-tagline" data-part="title">
-          <SplitWords isMasked>{contact.title}</SplitWords>
+          <SplitWords isMasked>{contactTitle}</SplitWords>
         </h2>
         <a href={contact.phone.href} className={styles.phone} data-part="phone">
           <SplitWords isMasked byLetter>
@@ -45,7 +46,7 @@ export default function Contact() {
           ))}
         </address>
         <div data-part="call">
-          <Button href={contact.phone.href} variant="outline">
+          <Button href="/contact" variant="outline">
             Book a call
           </Button>
         </div>

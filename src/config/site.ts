@@ -8,7 +8,15 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { label: 'Residence', href: '/#residence' },
-  { label: 'Location', href: '/#location' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Apartments', href: '/apartments' },
+  { label: 'Contact', href: '/contact' },
 ] as const;
+
+export const contact = {
+  /** Not a real number: no Spanish area code starts with zeros. */
+  phone: { label: '+34 (000) 123-456', href: 'tel:+34000123456' },
+  office: 'Sales office',
+  address: ['Camino de la Luz 8', 'Costa Lumen, Spain'],
+  hours: 'Monday to Friday, 9:00–18:00',
+} as const;

@@ -61,7 +61,7 @@ export default function Architecture({ photo, flowers }: Props) {
               </figcaption>
             </figure>
             <div className={styles.call} data-part="call">
-              <CircleLink href="/#contact">Book a call</CircleLink>
+              <CircleLink href="/contact">Book a call</CircleLink>
             </div>
           </div>
         </div>
