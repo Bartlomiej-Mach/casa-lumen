@@ -20,7 +20,7 @@
 
 .residence {
   // Three parts: a screen, 3040 px of the frame, a screen.
-  --px: calc(100svh / 1080);
+  --px: calc(#{svh(100)} / 1080);
   --coast: #{px(3040)};
 
   background: var(--color-bg);
@@ -28,7 +28,7 @@
 
   @include sideways {
     // One pixel of scroll moves the scene by one pixel, plus a short rest at both ends.
-    height: calc(100lvh + 100vw + var(--coast) + 40lvh);
+    height: calc(#{lvh(100)} + 100vw + var(--coast) + #{lvh(40)});
   }
 }
 
@@ -38,7 +38,7 @@
   @include sideways {
     position: sticky;
     top: 0;
-    height: 100lvh;
+    height: #{lvh(100)};
   }
 }
 
@@ -79,13 +79,13 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  min-height: 100svh;
+  min-height: #{svh(100)};
   padding: var(--header-height) var(--page-margin);
   text-align: center;
 
   @include sideways {
     // Fits the width as well, so the flowers stay clear of the title on squarer screens.
-    --px: min(100vw / 1920, 100svh / 1080);
+    --px: min(100vw / 1920, #{svh(100)} / 1080);
 
     // Above the next part, because the flowers reach into it.
     z-index: 1;
@@ -130,7 +130,7 @@
   width: #{fluid(170, 380)};
 
   @media (max-height: 500px) {
-    width: 28svh;
+    width: #{svh(28)};
   }
   margin-top: #{fluid(-24, -54)};
   transform-origin: 0 0;
@@ -153,8 +153,8 @@
   }
 
   @media (max-height: 500px) {
-    right: -24svh;
-    width: 48svh;
+    right: #{svh(-24)};
+    width: #{svh(48)};
   }
 
   // A third of the flowers is on the first screen, the rest waits behind its edge.
@@ -222,7 +222,7 @@
 
 .photo {
   justify-self: end;
-  width: min(100%, 90svh, #{rem(760)});
+  width: min(100%, #{svh(90)}, #{rem(760)});
   aspect-ratio: 760 / 920;
   // The last line of the title lies over the photo.
   margin-top: calc(-0.35 * min(20.5vw, #{rem(200)}));
@@ -284,7 +284,7 @@
 
   // The last screen shows the whole width of its frame, also on screens that are less wide.
   @include sideways {
-    --px: min(100vw / 1920, 100svh / 1080);
+    --px: min(100vw / 1920, #{svh(100)} / 1080);
 
     display: grid;
     flex: none;

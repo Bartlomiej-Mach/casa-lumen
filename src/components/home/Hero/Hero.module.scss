@@ -1,23 +1,29 @@
 @use 'abstracts' as *;
 
 // The photo is a square of side --side, at least as wide as the screen. At 1920 x 1080
-// that leaves 840 px to scroll, as in Figma. Keep in step with `sizes` in pages/index.astro.
+// that leaves 840 px to scroll, as in Figma. Keep in step with `sizes` in Hero.images.ts.
 .hero {
+  // Phones: one height for each phone, which the browser toolbar cannot change (see lvh()).
   // The minimum keeps the houses below the toggle on short phones.
-  --side: max(100vw, 125svh, #{rem(800)});
+  --side: max(100vw, #{lvh(110)}, #{rem(800)});
 
   position: relative;
   height: var(--side);
   overflow: clip;
 
+  // Upright tablets, also independent of the height.
+  @media (width >= 48rem) and (orientation: portrait) {
+    --side: max(180vw, #{lvh(100)});
+  }
+
   @include wide-frame {
-    --side: max(100vw, 150svh);
+    --side: max(100vw, #{svh(150)});
   }
 
   // Stops when its lower edge meets the bottom of the screen; the arch then rises over it.
   @include pinned {
     position: sticky;
-    top: calc(100lvh - var(--side));
+    top: calc(#{lvh(100)} - var(--side));
   }
 
   :focus-visible {
@@ -67,8 +73,9 @@
 
   position: sticky;
   top: 0;
-  height: 100svh;
-  margin-bottom: -100svh;
+  // The large viewport, so its lower edge never shows when the phone toolbar hides.
+  height: #{lvh(100)};
+  margin-bottom: #{lvh(-100)};
   pointer-events: none;
 
   @include up('lg') {
@@ -110,7 +117,7 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll();
-      animation-range: 0px calc(var(--side) - 100svh);
+      animation-range: 0px calc(var(--side) - #{svh(100)});
     }
 
     &::after {
@@ -136,7 +143,7 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  padding-top: max(20svh, var(--header-height) + #{rem(8)});
+  padding-top: max(#{svh(20)}, var(--header-height) + #{rem(8)});
   text-align: center;
 
   > p {

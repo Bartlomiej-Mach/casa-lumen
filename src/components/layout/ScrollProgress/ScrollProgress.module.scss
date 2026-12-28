@@ -11,11 +11,11 @@
 
   // Figma, 1920 x 1080: 400 px track from y 340, centred under the logo.
   @include up('lg') {
-    --track: 37svh;
+    --track: #{svh(37)};
     --number: #{rem(22)};
     --travel: calc(var(--progress) * (var(--track) - var(--number)));
 
-    inset: 31.5svh auto auto calc(var(--page-margin) + var(--logo-size) / 2);
+    inset: #{svh(31.5)} auto auto calc(var(--page-margin) + var(--logo-size) / 2);
     display: grid;
     justify-items: center;
     translate: -50%;
@@ -83,7 +83,7 @@
 
 // Reads from bottom to top.
 .label {
-  margin-top: 9svh;
+  margin-top: #{svh(9)};
   line-height: 1;
   writing-mode: vertical-rl;
   rotate: 180deg;

@@ -14,13 +14,17 @@
   --font-body: var(--font-manrope);
 
   // Type scale
-  --text-hero: min(27vw, 28svh, #{fluid(104, 256)});
+  --text-hero: min(27vw, #{svh(28)}, #{fluid(104, 256)});
   --text-section: #{fluid(48, 128)};
   --text-tagline: #{fluid(24, 44)};
   --text-h3: #{fluid(24, 32)};
   --text-body: #{rem(16)};
   --text-label: #{rem(16)};
   --text-label-sm: #{rem(14)};
+
+  // Screen height, see svh() and lvh()
+  --svh: 1svh;
+  --lvh: 1lvh;
 
   // Layout
   --page-margin: #{fluid(20, 96)};

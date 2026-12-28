@@ -6,7 +6,7 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
-  min-height: 100svh;
+  min-height: #{svh(100)};
   // Figma: the title starts at y 196, under a 208 px header.
   padding-block: calc(var(--header-height) - #{fluid(0, 12)}) #{fluid(48, 64)};
   text-align: center;
@@ -17,7 +17,7 @@
 
   // Slides in over the last screen of the pinned arch, which already has the page colour.
   @include pinned {
-    margin-top: -100lvh;
+    margin-top: #{lvh(-100)};
   }
 }
 
@@ -32,7 +32,7 @@
 }
 
 .image {
-  --width: min(100%, #{fluid(350, 712)}, 66svh);
+  --width: min(100%, #{fluid(350, 712)}, #{svh(66)});
 
   grid-row: 2;
   width: var(--width);

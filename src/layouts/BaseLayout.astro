@@ -40,7 +40,9 @@ const { title, description, overlayHeader = false } = Astro.props;
     <script>
       import { initBackdrop } from '~/scripts/backdrop';
       import { initSmoothScroll } from '~/scripts/motion';
+      import { initViewport } from '~/scripts/viewport';
 
+      initViewport();
       initBackdrop();
       void initSmoothScroll();
     </script>

@@ -3,13 +3,13 @@
 // Figma: the 1920 x 1430 photo at full width. Narrow screens crop its sides instead.
 // Keep in step with `sizes` in pages/index.astro.
 .garden {
-  --height: max(74.48vw, 120lvh);
+  --height: max(74.48vw, #{lvh(120)});
 
   position: relative;
 
   @include pinned {
     // How long the photo stands still while the quote appears.
-    height: calc(var(--height) + 120lvh);
+    height: calc(var(--height) + #{lvh(120)});
   }
 }
 
@@ -20,7 +20,7 @@
 
   @include pinned {
     position: sticky;
-    top: calc(100lvh - var(--height));
+    top: calc(#{lvh(100)} - var(--height));
   }
 }
 
@@ -123,7 +123,7 @@
   position: absolute;
   right: var(--page-margin);
   // The difference keeps the text above the toolbar of a phone browser.
-  bottom: calc(#{fluid(40, 68)} + 100lvh - 100svh);
+  bottom: calc(#{fluid(40, 68)} + #{lvh(100)} - #{svh(100)});
   left: var(--page-margin);
   display: grid;
   gap: #{fluid(24, 48)};

@@ -1,3 +1,5 @@
+@use 'abstracts' as *;
+
 *,
 *::before,
 *::after {
@@ -12,7 +14,7 @@ html {
 }
 
 body {
-  min-height: 100svh;
+  min-height: #{svh(100)};
 }
 
 img,

@@ -16,10 +16,11 @@ Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`,
 - `src/pages` tylko importy, pobranie danych i układ sekcji, bez stylów i bez przygotowania zdjęć · `src/layouts/BaseLayout.astro` wspólna rama
 - `src/components/{layout,ui,home,apartments}`: każdy komponent ma własny folder, np. `home/Hero/Hero.tsx`, `Hero.module.scss`, `Hero.data.ts`, `Hero.images.ts` (rozmiary i kadry zdjęć sekcji; działa tylko przy buildzie, więc importuj go w `.astro`, nigdy w `.tsx`). `.astro` tylko dla podstron, `BaseLayout` i `Seo`. Bez bloków `<style>`
 - `src/content/apartments/*.json` jeden plik na apartament, schemat w `src/content.config.ts` · `src/config/site.ts` nazwa, opis, nawigacja
-- `src/styles`: `abstracts` (rem, fluid, up, hover, motion-ok), `base` (tokeny, typografia). Kolory tylko przez zmienne `--color-*`; motyw przełącza `data-theme="day|night"` na `<html>` lub na sekcji
+- `src/styles`: `abstracts` (rem, fluid, svh, lvh, up, hover, motion-ok), `base` (tokeny, typografia). Kolory tylko przez zmienne `--color-*`; motyw przełącza `data-theme="day|night"` na `<html>` lub na sekcji
 - `src/hooks`: wspólne hooki React, np. `useMagnetic` (element podąża za kursorem o kilka pikseli)
 - `src/scripts/motion.ts`: GSAP tylko przez `loadGsap()` (ładowany na żądanie); Lenis nie działa na telefonie ani przy reduced motion
 - Wszystkie pliki graficzne w `src/assets`: `images/{hero,garden,reasons,residence,homes,amenities,apartments}`, `icons`, `logo` (oryginały w `logo/original`). Zdjęcia zawsze w `.webp`, każda sekcja ma swój folder, a nazwa pliku to `id` slajdu; oryginały PNG leżą poza projektem w `../graphic`. W `public` tylko `favicon.svg`
+- Wysokość ekranu w stylach tylko przez funkcje `svh()` i `lvh()`, nigdy przez gołe jednostki `vh/svh/lvh/dvh`: na dotyku `scripts/viewport.ts` mierzy ją raz i zmienia tylko po obrocie, więc pasek przeglądarki nie porusza strony (hero ma na telefonie stałą wysokość, decyzja użytkownika). Kadr zdjęcia na telefon wybieraj w `media` po szerokości, nie po proporcjach ekranu
 
 ## Zasady komponentów (ustalone z użytkownikiem)
 - Nie pisz `<img>`, `<picture>` ani `<svg>` w sekcjach. Zdjęcie: `<Image src alt />` (bez `src` pokazuje placeholder; `priority` dla pierwszego ekranu; `src` przygotowuje w `*.images.ts` funkcja `getImageSource()`, a cały folder slajdów `getFolderSources()`). SVG: `<Icon src alt />`, plik importuj z końcówką `?no-inline`, a w pliku daj `id="icon"` i `viewBox`
@@ -72,7 +73,7 @@ Stałe przez całą stronę: nagłówek (znak po lewej, Residence / Location / C
 Zdjęcia dnia i nocy pokrywają się co do piksela: przełączaj je przez krycie, oba w tym samym kadrze.
 
 ## Wymagania
-- Telefon od początku (390 x 844), osobny pionowy kadr hero. Bez hovera: adnotacje otwiera dotknięcie, karta jako panel od dołu. Punkty przeliczaj razem z kadrowaniem `object-fit: cover`.
+- Telefon od początku (390 x 844), osobny pionowy kadr hero. Bez hovera: adnotacje otwiera dotknięcie, karta jako panel przy dolnej krawędzi z odstępem równym marginesowi strony. Punkty przeliczaj razem z kadrowaniem `object-fit: cover`.
 - `prefers-reduced-motion`: bez przypinania i ruchu, treść w całości dostępna.
 - Klawiatura, widoczny focus, kontrast WCAG AA, wysoki wynik Lighthouse.
 - Najpierw działająca, responsywna sekcja, potem animacje. Pracuj sekcja po sekcji i pokazuj podgląd.

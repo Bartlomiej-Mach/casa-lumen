@@ -19,3 +19,14 @@
 @function px($value) {
   @return calc(#{$value} * var(--px));
 }
+
+/// Share of the screen height with the browser toolbar in view. Use it instead of the unit:
+/// on touch screens scripts/viewport.ts fixes its size, so the toolbar cannot move the page.
+@function svh($value) {
+  @return calc(#{$value} * var(--svh));
+}
+
+/// The same with the toolbar hidden, for scenes that must cover the whole screen.
+@function lvh($value) {
+  @return calc(#{$value} * var(--lvh));
+}

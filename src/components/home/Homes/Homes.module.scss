@@ -14,12 +14,12 @@
 
   justify-items: center;
   align-content: center;
-  min-height: 100svh;
+  min-height: #{svh(100)};
   padding: calc(var(--header-height) + #{rem(16)}) var(--page-margin) #{fluid(40, 64)};
 
   // Figma: a frame of 1920 x 1080 with everything placed around the photo.
   @include wide-frame {
-    --px: min(100vw / 1920, 100svh / 1080);
+    --px: min(100vw / 1920, #{svh(100)} / 1080);
     --title: #{px(160)};
 
     grid-template-rows: #{px(1080)};
@@ -31,7 +31,7 @@
 
 .photo {
   grid-row: 1;
-  width: min(100%, 46svh);
+  width: min(100%, #{svh(46)});
 
   img {
     width: 100%;

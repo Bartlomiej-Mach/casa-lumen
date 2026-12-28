@@ -35,10 +35,10 @@
   // Figma: a frame of 1920 x 1080.
   @include wide-frame {
     --photo-height: 100%;
-    --px: min(100vw / 1920, 100svh / 1080);
+    --px: min(100vw / 1920, #{svh(100)} / 1080);
 
     grid-template-rows: 100%;
-    height: 100svh;
+    height: #{svh(100)};
     min-height: rem(560);
     padding: 0;
   }
