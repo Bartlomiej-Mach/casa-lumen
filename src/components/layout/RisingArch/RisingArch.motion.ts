@@ -4,7 +4,7 @@ import { pinnedMotion, type Gsap } from '~/scripts/motion';
 const FIRST_STOP = 0.5926;
 
 /** What a section gets to add its own movements to the arch. */
-export interface ArchScene {
+interface ArchScene {
   gsap: Gsap;
   root: HTMLElement;
   /**

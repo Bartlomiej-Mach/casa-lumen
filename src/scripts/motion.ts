@@ -23,7 +23,7 @@ async function createLenis() {
 }
 
 /** Loads GSAP on demand, so only pages with scroll animations pay for it. */
-export async function loadGsap() {
+async function loadGsap() {
   const [{ gsap }, { ScrollTrigger }, smoothScroll] = await Promise.all([
     import('gsap'),
     import('gsap/ScrollTrigger'),

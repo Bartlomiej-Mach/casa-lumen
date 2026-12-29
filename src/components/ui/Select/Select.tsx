@@ -1,7 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import chevron from '~/assets/icons/chevron-right.svg?no-inline';
 import Icon from '~/components/ui/Icon/Icon';
-import { cx } from '~/utils/cx';
 import styles from './Select.module.scss';
 
 export interface SelectOption<Value extends string> {
@@ -15,7 +14,6 @@ interface Props<Value extends string> {
   options: SelectOption<Value>[];
   value: Value;
   onChange: (value: Value) => void;
-  className?: string | undefined;
 }
 
 /**
@@ -23,7 +21,7 @@ interface Props<Value extends string> {
  * the highlighted option. Keys: arrows, Home, End, Enter, Space, Escape and the first letter.
  */
 export default function Select<Value extends string>(props: Props<Value>) {
-  const { label, options, value, onChange, className } = props;
+  const { label, options, value, onChange } = props;
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -78,7 +76,7 @@ export default function Select<Value extends string>(props: Props<Value>) {
   };
 
   return (
-    <div className={cx(styles.select, className)} data-open={isOpen}>
+    <div className={styles.select} data-open={isOpen}>
       <button
         ref={button}
         type="button"

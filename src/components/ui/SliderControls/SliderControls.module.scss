@@ -30,10 +30,8 @@
   background: currentcolor;
   transform: scaleX(var(--filled));
   transform-origin: left;
-}
 
-// With reduced motion the slides do not change by themselves, so the line shows which one this is.
-.countdown {
+  // With reduced motion the slides do not change by themselves, so the line shows which one this is.
   @include motion-ok {
     transform: scaleX(0);
   }

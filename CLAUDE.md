@@ -14,7 +14,7 @@ Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`,
 
 ## Struktura
 - `src/pages` tylko importy, pobranie danych i układ sekcji, bez stylów i bez przygotowania zdjęć · `src/layouts/BaseLayout.astro` wspólna rama
-- `src/components/{layout,ui,home,apartments,contact}`: każdy komponent ma własny folder, np. `home/Hero/Hero.tsx`, `Hero.module.scss`, `Hero.data.ts`, `Hero.images.ts` (rozmiary i kadry zdjęć sekcji; działa tylko przy buildzie, więc importuj go w `.astro`, nigdy w `.tsx`). `.astro` tylko dla podstron, `BaseLayout` i `Seo`. Bez bloków `<style>`
+- `src/components/{layout,ui,home,apartments,contact}`: każdy komponent ma własny folder, np. `home/Hero/Hero.tsx`, `Hero.module.scss`, `Hero.data.ts`, `Hero.images.ts` (rozmiary i kadry zdjęć sekcji; działa tylko przy buildzie, więc importuj go w `.astro`, nigdy w `.tsx`). `.astro` tylko dla podstron, `BaseLayout` i `Seo`. Bez bloków `<style>`. Strona 404 nie ma stopki (`hasFooter={false}`, decyzja użytkownika)
 - `src/content/apartments/*.json` jeden plik na apartament, schemat w `src/content.config.ts` · `src/config/site.ts` nazwa, opis, nawigacja
 - `src/styles`: `abstracts` (rem, fluid, svh, lvh, up, hover, motion-ok), `base` (tokeny, typografia). Kolory tylko przez zmienne `--color-*`; motyw przełącza `data-theme="day|night"` na `<html>` lub na sekcji
 - `src/hooks`: wspólne hooki React: `useMagnetic` (element podąża za kursorem o kilka pikseli), `useGridMotion` (karty przesuwają się na nowe miejsca po zmianie listy), `useStaggeredArrival` (elementy listy wchodzą po kolei przy scrollu w dół, w górę bez animacji)
@@ -50,7 +50,7 @@ Figma: https://www.figma.com/design/DrOXAJuVXPcDrP34qXyAJp/Casa-Lumen (strony HO
 | Travertine | #D9C7A7 | powierzchnie, linie, placeholdery |
 | Midnight | #101A2E | tekst w dzień, tło w nocy |
 | Bougainvillea | #A8245A (hover: wypełnienie Midnight) | przycisk w dzień, tekst Limestone |
-| Olive | #56624A | tagi, informacje dodatkowe |
+| Olive | #56624A | tagi, informacje dodatkowe (tylko w Figmie, w kodzie nieużywany) |
 | Lagoon | #4FB3BF (hover: wypełnienie Limestone) | przycisk w nocy, tekst Midnight |
 
 Fonty: **Lora** (nagłówki, równe cyfry) i **Manrope** (tekst). Rozmiary przy szerokości 1920:

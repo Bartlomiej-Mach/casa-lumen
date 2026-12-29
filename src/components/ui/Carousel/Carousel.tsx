@@ -193,13 +193,7 @@ export default function Carousel<Slide extends { id: string }>(props: Props<Slid
       {aside}
 
       <div ref={controls} className={props.controlsClassName}>
-        <SliderControls
-          active={active}
-          count={slides.length}
-          item={item}
-          isCountdown
-          onMove={move}
-        />
+        <SliderControls active={active} count={slides.length} item={item} onMove={move} />
         {getName && (
           <SlideNames
             names={slides.map(getName)}

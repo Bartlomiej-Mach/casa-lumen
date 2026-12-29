@@ -6,7 +6,6 @@
   --travertine: #d9c7a7;
   --midnight: #101a2e;
   --bougainvillea: #a8245a;
-  --olive: #56624a;
   --lagoon: #4fb3bf;
 
   // Type families
@@ -75,7 +74,6 @@
   --color-bg: var(--limestone);
   --color-text: var(--midnight);
   --color-line: var(--travertine);
-  --color-tag: var(--olive);
   --color-action: var(--bougainvillea);
   --color-action-hover: var(--midnight);
   --color-on-action: var(--limestone);
@@ -87,7 +85,6 @@
   --color-bg: var(--midnight);
   --color-text: var(--limestone);
   --color-line: color-mix(in srgb, var(--travertine) 40%, transparent);
-  --color-tag: var(--travertine);
   --color-action: var(--lagoon);
   --color-action-hover: var(--limestone);
   --color-on-action: var(--midnight);

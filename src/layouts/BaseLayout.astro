@@ -11,9 +11,11 @@ interface Props {
   description?: string;
   /** Lets the first section run under the header: a photo, or the plain colour of the page. */
   overlayHeader?: 'photo' | 'page';
+  /** The page that says an address does not exist has none. */
+  hasFooter?: boolean;
 }
 
-const { title, description, overlayHeader } = Astro.props;
+const { title, description, overlayHeader, hasFooter = true } = Astro.props;
 const menuPhoto = await getMenuPhoto();
 ---
 
@@ -47,7 +49,7 @@ const menuPhoto = await getMenuPhoto();
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    {hasFooter && <SiteFooter />}
     <script>
       import { initMenu } from '~/components/layout/SiteMenu/SiteMenu.motion';
       import { initBackdrop } from '~/scripts/backdrop';

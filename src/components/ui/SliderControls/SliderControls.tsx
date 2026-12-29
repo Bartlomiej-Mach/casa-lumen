@@ -1,6 +1,5 @@
-import type { CSSProperties, RefObject } from 'react';
+import type { CSSProperties } from 'react';
 import IconButton from '~/components/ui/IconButton/IconButton';
-import { cx } from '~/utils/cx';
 import styles from './SliderControls.module.scss';
 
 interface Props {
@@ -10,26 +9,20 @@ interface Props {
   /** What one slide is called, for the names of the arrows. */
   item: string;
   onMove: (direction: 1 | -1) => void;
-  /** The line starts empty for each slide, see useAutoplay. */
-  isCountdown?: boolean;
-  ref?: RefObject<HTMLDivElement | null>;
-  className?: string | undefined;
 }
 
-/** Arrows, slide number and a line that fills up. */
-export default function SliderControls(props: Props) {
-  const { active, count, item, onMove, isCountdown = false, ref, className } = props;
-
+/** Arrows, slide number and a line that fills up from empty for each slide, see useAutoplay. */
+export default function SliderControls({ active, count, item, onMove }: Props) {
   return (
-    <div ref={ref} className={cx(styles.controls, className)}>
+    <div className={styles.controls}>
       <IconButton direction="left" label={`Previous ${item}`} onClick={() => onMove(-1)} />
       <span className="text-label" aria-hidden="true">
         {active + 1}
       </span>
       <span className={styles.line}>
         <span
-          data-countdown={isCountdown || undefined}
-          className={cx(styles.filled, isCountdown && styles.countdown)}
+          data-countdown
+          className={styles.filled}
           style={{ '--filled': (active + 1) / count } as CSSProperties}
         />
       </span>
