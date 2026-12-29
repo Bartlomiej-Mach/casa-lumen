@@ -89,9 +89,11 @@
   margin-top: 9svh;
 }
 
-.down,
-.up {
+.hint > * {
   grid-area: 1 / 1;
+}
+
+.down {
   display: grid;
   justify-items: center;
   gap: rem(18);
@@ -104,23 +106,9 @@
   }
 }
 
-.up {
-  pointer-events: auto;
-
-  > svg {
-    rotate: 180deg;
-  }
-}
-
-// One leaves the way it points, the other comes from the opposite side.
+// Leaves the way it points, then ToTop comes from below.
 .hint[data-end='true'] .down {
   opacity: 0;
-  translate: 0 rem(24);
-}
-
-.hint[data-end='false'] .up {
-  opacity: 0;
-  visibility: hidden;
   translate: 0 rem(24);
 }
 

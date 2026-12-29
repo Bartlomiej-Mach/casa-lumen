@@ -1,0 +1,113 @@
+@use 'abstracts' as *;
+
+// Figma: 78-1425 (comes in), 78-1479 (whole screen), 78-1503 and 78-1545 (narrows).
+.evenings {
+  --height: max(112.5vw, #{lvh(130)});
+  // The upright photo at full width, always taller than the section, so it can drift.
+  --photo-height: max(133.34vw, var(--height) * 1.15);
+  // What the frame loses on each side at the end, the same as on the home page.
+  --end-side: 15%;
+
+  position: relative;
+  height: var(--height);
+  // Shows when the photo gets narrower and belongs to the contact below.
+  background: var(--midnight);
+
+  @include wide-frame {
+    --end-side: 25%;
+  }
+}
+
+.window {
+  --edge-side: 0%;
+
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 var(--edge-side));
+}
+
+.photo {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--photo-height);
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+}
+
+// Behind the title, then clear for the terrace, then dark again where Midnight begins.
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(16 26 46 / 58%) 55%,
+    rgb(16 26 46 / 14%) 78%,
+    rgb(16 26 46 / 20%) 86%,
+    rgb(16 26 46 / 80%)
+  );
+
+  // Under the path on the left.
+  @include up('lg') {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(16 26 46 / 55%), transparent 22%);
+    }
+  }
+}
+
+// Behind the header. It stays at the top of the screen while the photo scrolls.
+.headerShade {
+  position: sticky;
+  top: 0;
+  height: lvh(36);
+  background: linear-gradient(rgb(16 26 46 / 50%), rgb(16 26 46 / 34%) 40%, transparent);
+}
+
+// Evenings.motion.ts moves it down the photo, so it leaves the screen later than the photo.
+.text {
+  position: absolute;
+  top: lvh(30);
+  right: 0;
+  left: 0;
+  text-align: center;
+}
+
+.title {
+  // Display/Hero, 256 px at 1920. The longer word is 4.8 times as wide.
+  font-size: min(18vw, #{lvh(23.7)});
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+
+  > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  @include up('lg') {
+    font-size: min(13.33vw, #{lvh(23.7)});
+  }
+}
+
+.subtitle {
+  margin-top: #{fluid(16, 37)};
+  font: 400 #{fluid(18, 32)} / 1.2 var(--font-heading);
+  letter-spacing: 0.24em;
+  // The space after the last letter would push the line off the centre.
+  text-indent: 0.24em;
+  text-transform: uppercase;
+
+  > * {
+    text-indent: 0;
+  }
+}

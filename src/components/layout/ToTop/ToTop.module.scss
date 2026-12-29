@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+.button {
+  display: grid;
+  justify-items: center;
+  gap: rem(18);
+  pointer-events: auto;
+
+  > svg {
+    rotate: 180deg;
+  }
+
+  @include motion-ok {
+    transition:
+      opacity 400ms,
+      translate 700ms var(--ease-soft),
+      visibility 400ms;
+  }
+
+  &[data-shown='false'] {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 rem(24);
+  }
+}
+
+// Reads from bottom to top.
+.label {
+  line-height: 1;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}

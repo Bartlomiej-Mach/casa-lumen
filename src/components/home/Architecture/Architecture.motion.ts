@@ -1,4 +1,5 @@
 import { pinnedMotion, PINNED_QUERY, type Gsap, type ScrollTriggerStatic } from '~/scripts/motion';
+import { EXIT_SCREENS, getExitSide } from '~/scripts/photo-exit';
 import { addWords, onArrival } from '~/scripts/reveal';
 
 /** How far the flowers leave to the side, in px of the Figma frame. */
@@ -11,8 +12,6 @@ const TITLE_ZOOM = 0.77;
 const TITLE_VISIBLE = 0.66;
 /** Part of the pinned scroll that opens the photo. The rest is a pause to look at it. */
 const OPEN_SHARE = 0.91;
-/** Share of the screen that the photo travels while it shrinks: the contact with the footer. */
-const EXIT_SCREENS = 0.88;
 
 export const animateArchitecture = (root: HTMLElement) =>
   pinnedMotion((gsap, scrollTrigger) => {
@@ -153,7 +152,7 @@ function openPhoto(gsap: Gsap, scrollTrigger: ScrollTriggerStatic, parts: Parts)
     // Behind the whole photo the page turns to Midnight. Then only the frame gets narrower, slowly
     // at first, while the photo inside keeps its size. The quote is gone before the frame cuts it.
     root.toggleAttribute('data-open', open === 1);
-    if (exit) gsap.set(edges[0]!, { '--edge-side': `${sizes.endSide * exit ** 2.6}%` });
+    if (exit) gsap.set(edges[0]!, { '--edge-side': `${getExitSide(exit, sizes.endSide)}%` });
     gsap.set(about, { opacity: clamp(0, 1, 1 - (exit - 0.12) * 3) });
     // Without the quote the photo needs no shade there, and on Midnight it would be too dark to
     // see. The one behind the header stays, because the grass below it is bright.

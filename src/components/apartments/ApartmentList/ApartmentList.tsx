@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ApartmentCard, { type Apartment } from '~/components/apartments/ApartmentCard/ApartmentCard';
 import ApartmentFilters from '~/components/apartments/ApartmentFilters/ApartmentFilters';
 import PhotoCard from '~/components/apartments/PhotoCard/PhotoCard';
-import Breadcrumbs from '~/components/ui/Breadcrumbs/Breadcrumbs';
+import PagePath from '~/components/layout/PagePath/PagePath';
 import Button from '~/components/ui/Button/Button';
 import Image from '~/components/ui/Image/Image';
 import RollingValue from '~/components/ui/RollingValue/RollingValue';
 import SplitWords from '~/components/ui/SplitWords/SplitWords';
 import { useGridMotion } from '~/hooks/useGridMotion';
 import { useStaggeredArrival } from '~/hooks/useStaggeredArrival';
+import { refreshScrollScenes } from '~/scripts/motion';
 import type { ImageSource } from '~/utils/image';
 import { stories, type Story } from './ApartmentList.data';
 import {
@@ -42,6 +43,9 @@ export default function ApartmentList({ apartments, photos }: Props) {
   const homes = useMemo(() => applyFilters(apartments, filters), [apartments, filters]);
   const options = useMemo(() => getOptions(apartments, filters), [apartments, filters]);
 
+  // The page got shorter or longer, so the scenes under the list have moved.
+  useEffect(refreshScrollScenes, [homes]);
+
   const change = (next: Filters) => {
     rememberPlaces();
     setFilters(next);
@@ -73,7 +77,7 @@ export default function ApartmentList({ apartments, photos }: Props) {
       <div className={styles.flowers}>
         <Image src={photos.flowers} alt="" priority />
       </div>
-      <Breadcrumbs items={path} className={styles.path} adaptive />
+      <PagePath items={path} />
 
       <div className={styles.heading}>
         <h1>

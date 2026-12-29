@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import arrowDown from '~/assets/icons/arrow-down.svg?no-inline';
 import Icon from '~/components/ui/Icon/Icon';
-import RollingText from '~/components/ui/RollingText/RollingText';
-import { scrollPageTo } from '~/scripts/motion';
+import ToTop from '~/components/layout/ToTop/ToTop';
+import { usePageEnd } from '~/hooks/usePageEnd';
 import { adaptiveProps } from '~/utils/adaptive';
 import { cx } from '~/utils/cx';
 import styles from './ScrollProgress.module.scss';
@@ -11,7 +11,7 @@ import styles from './ScrollProgress.module.scss';
 export default function ScrollProgress() {
   const root = useRef<HTMLDivElement>(null);
   const number = useRef<HTMLSpanElement>(null);
-  const [isAtEnd, setIsAtEnd] = useState(false);
+  const isAtEnd = usePageEnd();
 
   useEffect(() => {
     const element = root.current;
@@ -26,7 +26,6 @@ export default function ScrollProgress() {
       const progress = distance > 0 ? Math.min(Math.max(window.scrollY / distance, 0), 1) : 0;
 
       element.style.setProperty('--progress', String(progress));
-      setIsAtEnd(progress > 0.99);
       if (number.current) {
         number.current.textContent = String(Math.round(progress * 100)).padStart(2, '0');
       }
@@ -57,16 +56,7 @@ export default function ScrollProgress() {
           <span className={cx(styles.label, 'text-label-sm')}>Scroll</span>
           <Icon src={arrowDown} width={16} height={54} />
         </div>
-        <button
-          type="button"
-          className={cx(styles.up, 'text-label-sm')}
-          onClick={() => void scrollPageTo(0)}
-        >
-          <Icon src={arrowDown} width={16} height={54} />
-          <span className={styles.label}>
-            <RollingText>To top</RollingText>
-          </span>
-        </button>
+        <ToTop isShown={isAtEnd} />
       </div>
     </div>
   );

@@ -57,6 +57,12 @@ function watchRotation(scrollTrigger: { isTouch: number; refresh: () => void }) 
   });
 }
 
+/** Measures the scroll animations again after the content of the page has changed its height. */
+export function refreshScrollScenes() {
+  // `true` waits until the visitor stops scrolling.
+  void loadGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh(true));
+}
+
 /** Scrolls the page to a position in px, through Lenis where it runs. */
 export async function scrollPageTo(top: number, isInstant = false) {
   const smoothScroll = await initSmoothScroll();

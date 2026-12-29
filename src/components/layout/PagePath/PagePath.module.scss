@@ -1,0 +1,58 @@
+@use 'abstracts' as *;
+
+.path {
+  margin-bottom: rem(20);
+  color: var(--color-text);
+
+  @include motion-ok {
+    animation: appear 900ms ease-out 900ms backwards;
+  }
+
+  @include up('lg') {
+    position: fixed;
+    z-index: 11;
+    bottom: 7.5svh;
+    left: calc(var(--page-margin) + var(--logo-size) / 2);
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    margin: 0;
+    translate: -50%;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+}
+
+// Leaves upwards, the way the button that takes its place points.
+.breadcrumbs {
+  @include up('lg') {
+    @include motion-ok {
+      transition:
+        opacity 400ms,
+        translate 700ms var(--ease-soft),
+        visibility 400ms;
+    }
+
+    [data-end='true'] > & {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 rem(-24);
+    }
+  }
+}
+
+.toTop {
+  display: none;
+
+  @include up('lg') {
+    display: block;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
