@@ -1,7 +1,12 @@
 ---
 import ContactDetails from '~/components/contact/ContactDetails/ContactDetails';
 import OfficeMap from '~/components/contact/OfficeMap/OfficeMap';
+import Contact from '~/components/layout/Contact/Contact';
+import Evenings from '~/components/layout/Evenings/Evenings';
+import { getEveningsPhoto } from '~/components/layout/Evenings/Evenings.images';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+
+const evenings = await getEveningsPhoto();
 ---
 
 <BaseLayout
@@ -11,4 +16,6 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 >
   <ContactDetails client:load />
   <OfficeMap client:idle />
+  <Evenings client:idle photo={evenings} />
+  <Contact client:idle />
 </BaseLayout>
