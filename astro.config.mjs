@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
-  // Set SITE_URL in the hosting environment: canonical, Open Graph and sitemap URLs depend on it.
-  site: process.env.SITE_URL ?? 'http://localhost:4321',
+  // Canonical, Open Graph and sitemap URLs start with it. Change it together with the domain.
+  site: 'https://casa-lumen.netlify.app',
   integrations: [react(), sitemap()],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: {

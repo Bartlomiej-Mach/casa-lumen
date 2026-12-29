@@ -10,7 +10,7 @@ Projekt koncepcyjny do portfolio (stanowisko: wysoki mid / młodszy senior, fron
 ## Stack
 Astro 7 (statyczny, wielostronicowy) + React 19 (komponenty `.tsx`) + TypeScript + SCSS Modules + GSAP (ScrollTrigger) + Lenis. Użytkownik zna Vue, React, SCSS i GSAP. Strona jest w 2D, bez Three.js. Komponenty React renderują się przy buildzie do HTML; `client:*` dostają tylko te, które naprawdę reagują na użytkownika.
 
-Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`, `npm run format`. Na hostingu ustaw `SITE_URL`.
+Komendy: `npm run dev`, `npm run build` (z kontrolą typów), `npm run preview`, `npm run format`. Adres strony (`https://casa-lumen.netlify.app`) jest wpisany w `astro.config.mjs`, bez zmiennych środowiskowych (decyzja użytkownika).
 
 ## Struktura
 - `src/pages` tylko importy, pobranie danych i układ sekcji, bez stylów i bez przygotowania zdjęć · `src/layouts/BaseLayout.astro` wspólna rama
