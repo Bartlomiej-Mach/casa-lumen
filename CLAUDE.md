@@ -1,6 +1,6 @@
 # Casa Lumen
 
-Projekt koncepcyjny do portfolio (stanowisko: wysoki mid / młodszy senior, front-end + UI/UX). Strona fikcyjnej śródziemnomorskiej rezydencji z mieszkaniami na sprzedaż.
+Projekt koncepcyjny: strona fikcyjnej śródziemnomorskiej rezydencji z mieszkaniami na sprzedaż.
 
 - Z użytkownikiem rozmawiaj po polsku. **Wszystkie teksty na stronie są po angielsku.**
 - Inspiracja: era-residence.com (układ i przejścia). Nie kopiuj jej tekstów, zdjęć ani kodu.
