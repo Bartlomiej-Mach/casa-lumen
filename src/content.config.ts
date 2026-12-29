@@ -25,6 +25,8 @@ const apartments = defineCollection({
       summary: z.string(),
       /** Floor plan seen from above, on a transparent background. */
       plan: image(),
+      /** Shown under the plan, in this order. */
+      photos: z.array(z.object({ src: image(), alt: z.string() })).min(1),
     }),
 });
 

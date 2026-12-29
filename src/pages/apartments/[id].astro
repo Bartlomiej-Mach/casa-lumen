@@ -1,8 +1,8 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import ApartmentDetails from '~/components/apartments/ApartmentDetails/ApartmentDetails';
+import ApartmentShowcase from '~/components/apartments/ApartmentShowcase/ApartmentShowcase';
+import { getShowcaseImages } from '~/components/apartments/ApartmentShowcase/ApartmentShowcase.images';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { getImageSource } from '~/utils/image';
 
 export async function getStaticPaths() {
   const apartments = await getCollection('apartments');
@@ -16,16 +16,15 @@ interface Props {
   apartment: CollectionEntry<'apartments'>;
 }
 
-const { apartment } = Astro.props;
-const plan = await getImageSource([
-  {
-    src: apartment.data.plan,
-    widths: [360, 720, 1080, 1670],
-    sizes: '(min-width: 1200px) 1080px, 90vw',
-  },
-]);
+const { id, data } = Astro.props.apartment;
+const { type, floor, bedrooms, area, outdoorArea, ready } = data;
+const images = await getShowcaseImages(data);
 ---
 
-<BaseLayout title={`Apartment ${apartment.id}`} description={apartment.data.summary}>
-  <ApartmentDetails apartment={apartment} plan={plan} />
+<BaseLayout title={`Apartment ${id}`} description={data.summary} overlayHeader="page">
+  <ApartmentShowcase
+    client:load
+    apartment={{ id, type, floor, bedrooms, area, outdoorArea, ready }}
+    images={images}
+  />
 </BaseLayout>

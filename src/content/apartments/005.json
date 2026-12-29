@@ -9,5 +9,23 @@
   "price": 665000,
   "ready": "Q4 2027",
   "summary": "A ground-floor home with a paved terrace and a narrow, easy garden.",
-  "plan": "../../assets/images/apartments/005.webp"
+  "plan": "../../assets/images/apartments/005.webp",
+  "photos": [
+    {
+      "src": "../../assets/images/interiors/living-room.webp",
+      "alt": "Living room with a green velvet sofa, open to the dining table"
+    },
+    {
+      "src": "../../assets/images/interiors/kitchen.webp",
+      "alt": "Kitchen in oak and dark panels, with two stools at the island"
+    },
+    {
+      "src": "../../assets/images/interiors/bedroom.webp",
+      "alt": "Bedroom with a wide bed in front of an oak wall"
+    },
+    {
+      "src": "../../assets/images/interiors/bathroom.webp",
+      "alt": "Bathroom in pale stone with a round mirror and two sinks"
+    }
+  ]
 }

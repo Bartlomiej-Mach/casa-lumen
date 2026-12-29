@@ -21,8 +21,8 @@ export default function SiteHeader({ path, menuPhoto, overlay }: Props) {
   // Without a photo underneath they only react to the menu.
   const adaptive = overlay === 'photo' ? adaptiveProps : { 'data-adaptive': true };
 
-  // On the pages with the apartments a link to them would lead nowhere new.
-  const action = path.startsWith('/apartments')
+  // On the list of the apartments a link to it would lead nowhere new.
+  const action = /^\/apartments\/?$/.test(path)
     ? { label: 'Book a call', href: '/contact' }
     : { label: 'View apartments', href: '/apartments' };
 

@@ -9,6 +9,9 @@
 html {
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-height);
+  // Otherwise a refresh puts the page back by an element that is just coming in with an animation,
+  // and the page ends up lower than it was.
+  overflow-anchor: none;
 }
 
 body {

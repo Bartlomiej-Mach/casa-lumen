@@ -1,0 +1,331 @@
+@use 'abstracts' as *;
+
+// Figma, desktop: 91-1809 (start), 91-1847 (photos), 91-1886 (whole page). Phone: 92-2389, 92-2425.
+.showcase {
+  --title-size: min(18.6vw, #{fluid(72, 128)});
+  --gap: #{fluid(12, 20)};
+
+  position: relative;
+  padding: calc(var(--header-height) + #{fluid(56, 192)}) var(--page-margin) #{fluid(80, 148)};
+
+  @include beside-progress;
+
+  // 1920 x 1080: the pictures from x 240 to 1260, the line at x 1300, the facts from x 1340.
+  @include up('lg') {
+    --title-size: min(6.667vw, #{rem(128)});
+    // Under the buttons of the header, also on low screens.
+    --title-top: max(14.4svh, var(--header-height) / 2 + #{rem(48)});
+
+    display: grid;
+    grid-template-columns: minmax(0, 1020fr) minmax(0, 520fr);
+    column-gap: #{fluid(20, 40)};
+    padding-top: 0;
+  }
+}
+
+.heading {
+  display: grid;
+  gap: rem(4);
+
+  // Lies over the empty top of the plan, in the same cell.
+  @include up('lg') {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1;
+    align-self: start;
+    margin-top: var(--title-top);
+  }
+}
+
+.title {
+  margin-bottom: rem(4);
+  font: 400 var(--title-size) / 1.1 var(--font-heading);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+// The second copy of the title, in the panel.
+.moved {
+  display: none;
+
+  @include up('lg') {
+    display: grid;
+    margin-top: 0;
+  }
+}
+
+// The title rolls out on the left and in on the right, letter by letter like in a button.
+@include up('lg') {
+  .heading {
+    [data-letter],
+    p:not(.title) [data-word] {
+      --place: var(--index, 0);
+
+      @include motion-ok {
+        transition: translate 700ms var(--ease-in-out) calc(var(--place) * 25ms);
+      }
+    }
+
+    [data-letter] {
+      --place: var(--letter);
+    }
+  }
+
+  .showcase[data-title-moved='true'] .heading:not(.moved),
+  .showcase[data-title-moved='false'] .moved {
+    [data-letter],
+    p:not(.title) [data-word] {
+      translate: 0 var(--away, -140%);
+    }
+  }
+
+  .moved {
+    --away: 140%;
+  }
+}
+
+.pictures {
+  margin-top: #{fluid(20, 32)};
+
+  @include up('lg') {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+}
+
+.gallery {
+  display: flex;
+  gap: var(--gap);
+  list-style: none;
+
+  > li {
+    flex: none;
+  }
+
+  // A row to swipe, from one edge of the screen to the other. The next picture looks in.
+  @media (width < 64rem) {
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--page-margin);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    > li {
+      width: min(79.5vw, #{rem(420)});
+      aspect-ratio: 1;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+
+  @include up('lg') {
+    flex-direction: column;
+  }
+}
+
+.plan {
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: contain;
+  }
+
+  // Fills the first screen under the title; the first photo looks in at the bottom.
+  @include up('lg') {
+    height: calc(97.5svh - var(--gap));
+    min-height: rem(560);
+    padding-top: calc(var(--title-top) + var(--title-size) * 1.1 + #{rem(60)});
+  }
+}
+
+.photo {
+  border-radius: var(--radius);
+  overflow: clip;
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  @include up('lg') {
+    aspect-ratio: 1020 / 980;
+  }
+}
+
+.line {
+  display: block;
+  height: 2px;
+  margin-top: rem(20);
+  background: var(--color-line);
+
+  > span {
+    display: block;
+    height: 100%;
+    background: var(--color-text);
+    transform: translateX(calc(var(--position, 0) * var(--steps) * 100%));
+  }
+
+  @include up('lg') {
+    display: none;
+  }
+}
+
+.panel {
+  margin-top: #{fluid(32, 40)};
+
+  @include up('lg') {
+    position: sticky;
+    top: 0;
+    grid-area: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    min-height: 100svh;
+    margin: 0;
+    padding: var(--title-top) 0 8.1svh #{fluid(20, 40)};
+
+    // Starts next to the facts and grows up to the title when that arrives.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--title-top) + #{rem(16)}) auto 8.1svh 0;
+      width: 1px;
+      background: var(--color-line);
+      transform-origin: 0 100%;
+
+      @include motion-ok {
+        transition: transform 900ms var(--ease-in-out);
+      }
+
+      [data-title-moved='false'] > & {
+        transform: scaleY(0.703);
+      }
+    }
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rem(24) var(--gap);
+
+  dd {
+    margin: 0;
+    font: 400 min(12.3vw, #{rem(48)}) / 1.2 var(--font-heading);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  @include up('lg') {
+    gap: 2.8svh #{fluid(20, 40)};
+    margin-block: 5.7svh;
+
+    dd {
+      font-size: min(3.2vw, #{rem(48)});
+    }
+
+    // On a low screen they stay in two columns, so the button still fits.
+    @media (height >= 52rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.request {
+  width: 100%;
+  margin-top: #{fluid(32, 40)};
+
+  @include up('lg') {
+    width: auto;
+    margin-top: auto;
+  }
+}
+
+// When the page opens: the title, the plan, then the facts and the button.
+@include motion-ok {
+  .heading:not(.moved) {
+    [data-letter] {
+      animation: rise 1200ms var(--ease-soft) calc(250ms + var(--letter) * 45ms) backwards;
+    }
+
+    p [data-word] {
+      animation: rise 1000ms var(--ease-soft) calc(550ms + var(--index) * 50ms) backwards;
+    }
+  }
+
+  .facts > *,
+  .request {
+    animation: enter 1000ms var(--ease-soft) calc(700ms + var(--order, 0) * 90ms) backwards;
+  }
+
+  @for $index from 2 through 4 {
+    .facts > :nth-child(#{$index}) {
+      --order: #{$index - 1};
+    }
+  }
+
+  .request {
+    --order: 4;
+  }
+
+  .line {
+    animation: appear 900ms ease-out 900ms backwards;
+  }
+}
+
+// Pictures come in as they enter the screen, see useStaggeredArrival. Without JavaScript they are just there.
+.gallery > li {
+  @include pinned {
+    &:not([data-arrival]) {
+      opacity: 0;
+    }
+
+    &[data-arrival='play'] {
+      animation: enter 1200ms var(--ease-soft) var(--delay) backwards;
+
+      img {
+        animation: settle 1700ms var(--ease-soft) var(--delay) backwards;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(140%);
+  }
+}
+
+@keyframes enter {
+  from {
+    translate: 0 rem(48);
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
