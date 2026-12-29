@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+// Figma 91-2051 and 91-2139: two columns of 514 px in the middle of the page.
+.section {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: #{fluid(32, 50)};
+  padding: rem(40) var(--page-margin);
+
+  // The path on the left stays free, and the other side is the same.
+  @include up('lg') {
+    padding-inline: calc(var(--page-margin) + var(--logo-size) + #{rem(40)});
+  }
+
+  // Slides in over the last screen of the pinned arch, which already has the page colour.
+  @include pinned {
+    margin-top: #{lvh(-100)};
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: #{fluid(12, 20)};
+  width: 100%;
+  max-width: rem(1048);
+
+  @include up('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > li {
+    @include card-arrival;
+  }
+}

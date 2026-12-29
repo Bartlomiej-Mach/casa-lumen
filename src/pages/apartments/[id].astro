@@ -2,6 +2,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ApartmentShowcase from '~/components/apartments/ApartmentShowcase/ApartmentShowcase';
 import { getShowcaseImages } from '~/components/apartments/ApartmentShowcase/ApartmentShowcase.images';
+import SimilarApartments from '~/components/apartments/SimilarApartments/SimilarApartments';
+import { getSimilarApartments } from '~/components/apartments/SimilarApartments/SimilarApartments.images';
+import SimilarTitle from '~/components/apartments/SimilarTitle/SimilarTitle';
+import Amenities from '~/components/layout/Amenities/Amenities';
+import { getAmenityImages } from '~/components/layout/Amenities/Amenities.images';
+import Opening from '~/components/layout/Opening/Opening';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -16,9 +22,14 @@ interface Props {
   apartment: CollectionEntry<'apartments'>;
 }
 
-const { id, data } = Astro.props.apartment;
+const { apartment } = Astro.props;
+const { id, data } = apartment;
 const { type, floor, bedrooms, area, outdoorArea, ready } = data;
-const images = await getShowcaseImages(data);
+const [images, amenities, similar] = await Promise.all([
+  getShowcaseImages(data),
+  getAmenityImages(),
+  getSimilarApartments(apartment),
+]);
 ---
 
 <BaseLayout title={`Apartment ${id}`} description={data.summary} overlayHeader="page">
@@ -27,4 +38,9 @@ const images = await getShowcaseImages(data);
     apartment={{ id, type, floor, bedrooms, area, outdoorArea, ready }}
     images={images}
   />
+  <Opening>
+    <Amenities slot="backdrop" client:idle images={amenities} />
+    <SimilarTitle client:idle />
+  </Opening>
+  <SimilarApartments client:idle apartments={similar} />
 </BaseLayout>

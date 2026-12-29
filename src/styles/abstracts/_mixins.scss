@@ -107,3 +107,34 @@ $breakpoints: (
   --depart: 480ms;
   --depart-step: 40ms;
 }
+
+/// Items of a grid of cards. They rise one after another, see useStaggeredArrival.
+/// Without JavaScript they are just there.
+@mixin card-arrival {
+  position: relative;
+  min-width: 0;
+
+  // The lifted card and its shadow lie over the next ones.
+  &:is(:hover, :focus-within) {
+    z-index: 1;
+  }
+
+  @include pinned {
+    &:not([data-arrival]) {
+      opacity: 0;
+    }
+
+    &[data-arrival='play'] {
+      animation: card-arrival 1100ms var(--ease-soft) var(--delay) backwards;
+    }
+  }
+
+  @at-root {
+    @keyframes card-arrival {
+      from {
+        translate: 0 #{rem(90)};
+        opacity: 0;
+      }
+    }
+  }
+}

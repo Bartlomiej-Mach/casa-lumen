@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+// Keeps the stacking of the pinned scene to itself.
+.opening {
+  position: relative;
+  isolation: isolate;
+}
+
+// The arch has to rise over a full screen, so a lower section ends in more of its own Midnight.
+// A higher one, such as the amenities on a small phone, stops when its end is in view.
+.backdrop {
+  --highest: #{rem(680)};
+
+  @include up('md') {
+    --highest: #{rem(820)};
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    --highest: #{rem(460)};
+  }
+
+  @include wide-frame {
+    --highest: #{rem(560)};
+  }
+
+  @include pinned {
+    position: sticky;
+    top: min(0px, #{lvh(100)} - var(--highest));
+    min-height: #{lvh(100)};
+    background: var(--midnight);
+  }
+}

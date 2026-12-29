@@ -1,0 +1,23 @@
+@use 'abstracts' as *;
+
+// Figma 91-2010: the same dome as on the home page, the title starts at y 484.
+.arch[class] {
+  --details-depth: 0.313;
+  // Half a screen to look at the amenities before the arch rises.
+  --zoom-screens: 0.5;
+  // Without motion it must not cover the text of the amenities.
+  --overlap: 0px;
+}
+
+.title {
+  font-size: min(#{fluid(56, 128)}, #{svh(11.85)});
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+
+  > span {
+    display: block;
+    white-space: nowrap;
+  }
+}
