@@ -13,7 +13,7 @@ export default function RisingLogo() {
         </clipPath>
       </defs>
       <path className={styles.arch} d="M24 108V60A36 36 0 0 1 96 60V108" pathLength="1" />
-      <g className={styles.inside}>
+      <g>
         <g clipPath="url(#rising-logo-sky)">
           <g className={styles.sun}>
             <circle cx="60" cy="60" r="11" />

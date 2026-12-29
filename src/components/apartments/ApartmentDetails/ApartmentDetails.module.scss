@@ -1,13 +1,19 @@
+@use 'abstracts' as *;
+
+.plan {
+  max-width: rem(1080);
+}
+
 .details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(rem(144), 1fr));
+  gap: rem(24);
 
   dt {
     color: var(--color-tag);
-  }
 
-  dd {
-    text-transform: capitalize;
+    &::first-letter {
+      text-transform: uppercase;
+    }
   }
 }

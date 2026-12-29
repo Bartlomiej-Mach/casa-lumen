@@ -1,0 +1,13 @@
+{
+  "type": "penthouse",
+  "block": "C",
+  "floor": 3,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 172,
+  "outdoorArea": 46,
+  "price": 1130000,
+  "ready": "Q4 2027",
+  "summary": "Slanted walls, two terraces and light from morning to evening.",
+  "plan": "../../assets/images/apartments/304.webp"
+}

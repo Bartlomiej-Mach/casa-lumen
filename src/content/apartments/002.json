@@ -1,0 +1,13 @@
+{
+  "type": "basement",
+  "block": "A",
+  "floor": 0,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 146,
+  "outdoorArea": 64,
+  "price": 780000,
+  "ready": "Q4 2027",
+  "summary": "A compact plan around one long living room, with a garden that catches the evening sun.",
+  "plan": "../../assets/images/apartments/002.webp"
+}

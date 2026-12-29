@@ -1,11 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
 import ApartmentList from '~/components/apartments/ApartmentList/ApartmentList';
+import {
+  getApartments,
+  getListPhotos,
+} from '~/components/apartments/ApartmentList/ApartmentList.images';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
-const apartments = (await getCollection('apartments')).sort((a, b) => a.id.localeCompare(b.id));
+const [apartments, photos] = await Promise.all([getApartments(), getListPhotos()]);
 ---
 
-<BaseLayout title="Apartments" description="Browse the apartments for sale at Casa Lumen.">
-  <ApartmentList apartments={apartments} />
+<BaseLayout
+  title="Apartments"
+  description="Browse the apartments for sale at Casa Lumen."
+  overlayHeader="page"
+>
+  <ApartmentList client:load apartments={apartments} photos={photos} />
 </BaseLayout>

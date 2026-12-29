@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "C",
+  "floor": 0,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 134,
+  "outdoorArea": 56,
+  "price": 710000,
+  "ready": "Q4 2027",
+  "summary": "A wide living room that opens onto a terrace and a square, sheltered lawn.",
+  "plan": "../../assets/images/apartments/008.webp"
+}

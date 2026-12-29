@@ -1,0 +1,13 @@
+{
+  "type": "basement",
+  "block": "A",
+  "floor": 0,
+  "bedrooms": 4,
+  "bathrooms": 3,
+  "area": 168,
+  "outdoorArea": 86,
+  "price": 895000,
+  "ready": "Q4 2027",
+  "summary": "A corner home with a garden on three sides and a lit basement below.",
+  "plan": "../../assets/images/apartments/001.webp"
+}

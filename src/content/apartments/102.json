@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "A",
+  "floor": 1,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 118,
+  "outdoorArea": 16,
+  "price": 590000,
+  "ready": "Q4 2027",
+  "summary": "Two terraces, one by the main bedroom and one by the dining table.",
+  "plan": "../../assets/images/apartments/102.webp"
+}

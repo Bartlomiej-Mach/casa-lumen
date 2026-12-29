@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "C",
+  "floor": 1,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 126,
+  "outdoorArea": 18,
+  "price": 625000,
+  "ready": "Q4 2027",
+  "summary": "A family plan with the bedrooms set apart from the living room.",
+  "plan": "../../assets/images/apartments/104.webp"
+}

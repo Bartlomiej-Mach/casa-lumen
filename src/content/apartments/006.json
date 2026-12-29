@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "B",
+  "floor": 0,
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 98,
+  "outdoorArea": 74,
+  "price": 560000,
+  "ready": "Q4 2027",
+  "summary": "A curved garden wall gives this two-bedroom home a lawn of its own shape.",
+  "plan": "../../assets/images/apartments/006.webp"
+}

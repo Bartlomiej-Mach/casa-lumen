@@ -53,7 +53,7 @@ export default function Homes({ images }: Props) {
               <p>
                 <SplitWords isMasked>{text}</SplitWords>
               </p>
-              <Button variant="outline" href="/apartments" data-fade>
+              <Button variant="outline" href={`/apartments?type=${id}`} data-fade>
                 {link}
               </Button>
             </div>

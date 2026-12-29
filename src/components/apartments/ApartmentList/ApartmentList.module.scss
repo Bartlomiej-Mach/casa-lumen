@@ -1,4 +1,161 @@
-.list {
+@use 'abstracts' as *;
+
+// Figma: 78-980 (list), 78-1247 (open filter), 78-1331 (filtered).
+.section {
+  --grid-gap: #{fluid(12, 20)};
+
+  position: relative;
+  padding: calc(var(--header-height) + #{fluid(56, 192)}) var(--page-margin) #{fluid(80, 160)};
+
+  @include beside-progress;
+}
+
+// The branch from the residence, mirrored, so it hangs from the right corner.
+.flowers {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: #{fluid(150, 380)};
+  pointer-events: none;
+  transform: scaleX(-1);
+
+  img {
+    width: 100%;
+    height: auto;
+    transform-origin: 0 0;
+
+    @include motion-ok {
+      animation: hang 1800ms var(--ease-soft) 250ms backwards;
+    }
+  }
+}
+
+.path {
+  margin-bottom: rem(20);
+
+  @include motion-ok {
+    animation: appear 900ms ease-out 900ms backwards;
+  }
+
+  // Stays on the screen under the logo, like the progress bar of the home page.
+  @include up('lg') {
+    position: fixed;
+    z-index: 11;
+    bottom: 7.5svh;
+    left: calc(var(--page-margin) + var(--logo-size) / 2);
+    margin: 0;
+    translate: -50%;
+  }
+}
+
+.heading {
+  // The title with its number takes 7.95 of its own font size.
+  --side: calc(var(--page-margin) * 2);
+
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: #{fluid(24, 50)};
+  font: 400 min(#{rem(200)}, (100vw - var(--side)) / 7.95) / 1.1 var(--font-heading);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+
+  @include up('lg') {
+    --side: calc(var(--page-margin) * 2 + var(--logo-size) + #{rem(40)});
+  }
+
+  h1 {
+    font-size: inherit;
+    line-height: inherit;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @include motion-ok {
+    [data-letter] {
+      animation: rise 1200ms var(--ease-soft) calc(250ms + var(--letter) * 35ms) backwards;
+    }
+  }
+}
+
+.count {
+  overflow: clip;
+
+  > :first-child {
+    display: block;
+
+    @include motion-ok {
+      animation: rise 1200ms var(--ease-soft) 650ms backwards;
+    }
+  }
+}
+
+.grid {
   display: grid;
-  gap: 2rem;
+  gap: var(--grid-gap);
+  margin-top: var(--grid-gap);
+
+  @include up('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (width >= 75rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  > li {
+    position: relative;
+    min-width: 0;
+
+    // The lifted card and its shadow lie over the next ones.
+    &:is(:hover, :focus-within) {
+      z-index: 1;
+    }
+
+    // Cards rise one after another, see useStaggeredArrival. Without JavaScript they are just there.
+    @include pinned {
+      &:not([data-arrival]) {
+        opacity: 0;
+      }
+
+      &[data-arrival='play'] {
+        animation: enter 1100ms var(--ease-soft) var(--delay) backwards;
+      }
+    }
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: rem(24);
+  padding-block: #{fluid(64, 120)};
+  text-align: center;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes hang {
+  from {
+    transform: translateY(-30%) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    translate: 0 rem(90);
+    opacity: 0;
+  }
 }

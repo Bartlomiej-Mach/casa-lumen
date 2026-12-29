@@ -1,0 +1,47 @@
+@use 'abstracts' as *;
+
+.window {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+}
+
+.value,
+.old {
+  display: block;
+}
+
+// Aligned to the end, so digits keep their place when their number changes.
+.old {
+  position: absolute;
+  inset: 0 0 auto auto;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+@include motion-ok {
+  .old {
+    animation: leave 700ms var(--ease-in-out);
+  }
+
+  .new {
+    animation: arrive 700ms var(--ease-in-out);
+  }
+}
+
+@keyframes leave {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: visible;
+    transform: translateY(-105%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(105%);
+  }
+}

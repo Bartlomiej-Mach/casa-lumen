@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "C",
+  "floor": 2,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 142,
+  "outdoorArea": 24,
+  "price": 735000,
+  "ready": "Q4 2027",
+  "summary": "The largest terrace apartment, with views over the olive trees.",
+  "plan": "../../assets/images/apartments/203.webp"
+}

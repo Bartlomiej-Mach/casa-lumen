@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "B",
+  "floor": 2,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 110,
+  "outdoorArea": 15,
+  "price": 565000,
+  "ready": "Q4 2027",
+  "summary": "A terrace for breakfast in the east and one for sunset in the west.",
+  "plan": "../../assets/images/apartments/202.webp"
+}

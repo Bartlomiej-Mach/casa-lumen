@@ -1,0 +1,13 @@
+{
+  "type": "basement",
+  "block": "A",
+  "floor": 0,
+  "bedrooms": 4,
+  "bathrooms": 3,
+  "area": 162,
+  "outdoorArea": 78,
+  "price": 860000,
+  "ready": "Q4 2027",
+  "summary": "Four bedrooms, a paved terrace by the kitchen and lawn on two sides.",
+  "plan": "../../assets/images/apartments/003.webp"
+}

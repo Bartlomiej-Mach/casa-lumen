@@ -9,11 +9,11 @@ import { getMenuPhoto } from '~/components/layout/SiteMenu/SiteMenu.images';
 interface Props {
   title?: string;
   description?: string;
-  /** Lets the first section run under the header. */
-  overlayHeader?: boolean;
+  /** Lets the first section run under the header: a photo, or the plain colour of the page. */
+  overlayHeader?: 'photo' | 'page';
 }
 
-const { title, description, overlayHeader = false } = Astro.props;
+const { title, description, overlayHeader } = Astro.props;
 const menuPhoto = await getMenuPhoto();
 ---
 

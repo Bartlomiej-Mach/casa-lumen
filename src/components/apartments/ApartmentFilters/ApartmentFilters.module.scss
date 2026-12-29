@@ -1,0 +1,89 @@
+@use 'abstracts' as *;
+
+// Figma: 91 px high, its three parts stand over the columns of the list.
+.filters {
+  position: relative;
+  // Above the cards, because the lists open over them.
+  z-index: 2;
+  display: grid;
+  padding: rem(8) rem(20);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+
+  @include up('md') {
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: var(--grid-gap);
+    padding: rem(22) 0;
+
+    > * {
+      padding-inline: #{fluid(16, 40)};
+    }
+  }
+
+  @media (width >= 75rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  // The frame opens from the middle, then its parts rise one after another.
+  @include motion-ok {
+    animation: open 1300ms var(--ease-soft) 450ms backwards;
+
+    > * {
+      animation: rise 1000ms var(--ease-soft) 750ms backwards;
+
+      &:nth-child(2) {
+        animation-delay: 840ms;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 930ms;
+      }
+    }
+  }
+
+  // The one that is open lies over the ones below it.
+  [data-open='true'] {
+    z-index: 1;
+  }
+}
+
+.end {
+  @include up('md') {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.reset {
+  min-height: rem(44);
+  font-weight: 600;
+
+  @include motion-ok {
+    transition: opacity 300ms;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(0 50% round var(--radius));
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 round var(--radius));
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 rem(28);
+    opacity: 0;
+  }
+}

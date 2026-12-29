@@ -1,0 +1,13 @@
+{
+  "type": "penthouse",
+  "block": "A",
+  "floor": 3,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 158,
+  "outdoorArea": 34,
+  "price": 990000,
+  "ready": "Q4 2027",
+  "summary": "A top-floor home with two terraces and an open view of the coast.",
+  "plan": "../../assets/images/apartments/301.webp"
+}

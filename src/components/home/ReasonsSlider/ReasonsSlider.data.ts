@@ -1,6 +1,6 @@
 export type ReasonId = 'sun' | 'stone' | 'neighbours';
 
-export interface Reason {
+interface Reason {
   /** Also the file name of its photo in assets/images/reasons. */
   id: ReasonId;
   title: string;

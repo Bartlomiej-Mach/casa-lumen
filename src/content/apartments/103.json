@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "B",
+  "floor": 1,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 108,
+  "outdoorArea": 14,
+  "price": 535000,
+  "ready": "Q4 2027",
+  "summary": "Light from two sides, with a terrace at each end of the home.",
+  "plan": "../../assets/images/apartments/103.webp"
+}

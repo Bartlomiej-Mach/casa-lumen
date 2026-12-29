@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "C",
+  "floor": 0,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 124,
+  "outdoorArea": 61,
+  "price": 675000,
+  "ready": "Q4 2027",
+  "summary": "Three quiet bedrooms and a deep lawn shaded by the house in the afternoon.",
+  "plan": "../../assets/images/apartments/009.webp"
+}

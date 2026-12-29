@@ -1,0 +1,28 @@
+@use 'abstracts' as *;
+
+.breadcrumbs {
+  ol {
+    display: flex;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: '/' / '';
+    margin-inline: rem(12);
+    opacity: 0.7;
+  }
+
+  a {
+    color: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
+    text-decoration: none;
+  }
+
+  @include up('lg') {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+
+    li + li::before {
+      margin: rem(12) 0;
+    }
+  }
+}

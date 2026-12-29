@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import ArcText from '~/components/ui/ArcText/ArcText';
 import Logo from '~/components/ui/Logo/Logo';
 import { PINNED_QUERY } from '~/scripts/motion';
-import { cx } from '~/utils/cx';
 import { animateArch } from './ReasonsArch.motion';
 import styles from './ReasonsArch.module.scss';
 
@@ -75,7 +74,7 @@ export default function ReasonsArch() {
               <Logo />
             </div>
             <span ref={line} className={styles.line} />
-            <p ref={label} className={cx(styles.label, 'text-label')}>
+            <p ref={label} className="text-label">
               Sun, stone and sea, all year round
             </p>
           </div>

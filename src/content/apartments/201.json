@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "A",
+  "floor": 2,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 132,
+  "outdoorArea": 22,
+  "price": 670000,
+  "ready": "Q4 2027",
+  "summary": "A generous main bedroom and a side terrace above the garden.",
+  "plan": "../../assets/images/apartments/201.webp"
+}

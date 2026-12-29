@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "B",
+  "floor": 0,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 128,
+  "outdoorArea": 38,
+  "price": 665000,
+  "ready": "Q4 2027",
+  "summary": "A ground-floor home with a paved terrace and a narrow, easy garden.",
+  "plan": "../../assets/images/apartments/005.webp"
+}

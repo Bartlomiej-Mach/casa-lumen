@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "C",
+  "floor": 0,
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 102,
+  "outdoorArea": 48,
+  "price": 545000,
+  "ready": "Q4 2027",
+  "summary": "An angled garden wraps two sides of this bright two-bedroom home.",
+  "plan": "../../assets/images/apartments/010.webp"
+}

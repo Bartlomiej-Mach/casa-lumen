@@ -1,0 +1,13 @@
+{
+  "type": "basement",
+  "block": "B",
+  "floor": 0,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "area": 152,
+  "outdoorArea": 92,
+  "price": 825000,
+  "ready": "Q4 2027",
+  "summary": "The largest garden in the residence, with a second terrace outside the main bedroom.",
+  "plan": "../../assets/images/apartments/004.webp"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "garden",
+  "block": "B",
+  "floor": 0,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 96,
+  "outdoorArea": 42,
+  "price": 525000,
+  "ready": "Q4 2027",
+  "summary": "Two gardens, one for the morning and one for the evening, with the rooms in between.",
+  "plan": "../../assets/images/apartments/007.webp"
+}

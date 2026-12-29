@@ -12,14 +12,19 @@ interface Props {
   /** Address of the page, to mark it in the menu. */
   path: string;
   menuPhoto: ImageSource;
-  /** Fixed over the page content instead of sitting above it. */
-  overlay?: boolean;
+  /** Fixed over the page content instead of sitting above it. Says what is under it at the start. */
+  overlay?: 'photo' | 'page' | undefined;
 }
 
-export default function SiteHeader({ path, menuPhoto, overlay = false }: Props) {
+export default function SiteHeader({ path, menuPhoto, overlay }: Props) {
   // Each element adapts on its own, because an arch reaches them at different moments.
   // Without a photo underneath they only react to the menu.
-  const adaptive = overlay ? adaptiveProps : { 'data-adaptive': true };
+  const adaptive = overlay === 'photo' ? adaptiveProps : { 'data-adaptive': true };
+
+  // On the pages with the apartments a link to them would lead nowhere new.
+  const action = path.startsWith('/apartments')
+    ? { label: 'Book a call', href: '/contact' }
+    : { label: 'View apartments', href: '/apartments' };
 
   return (
     <header className={cx(styles.header, overlay && styles.overlay, 'container')} data-site-header>
@@ -27,8 +32,8 @@ export default function SiteHeader({ path, menuPhoto, overlay = false }: Props) 
         <Logo />
       </a>
       <div className={styles.actions}>
-        <Button href="/apartments" className={styles.link} {...adaptive}>
-          View apartments
+        <Button href={action.href} className={styles.link} {...adaptive}>
+          {action.label}
         </Button>
         <MenuToggle {...adaptive} />
       </div>

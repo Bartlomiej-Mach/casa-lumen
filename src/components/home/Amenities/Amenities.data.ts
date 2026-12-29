@@ -1,6 +1,6 @@
 export type AmenityId = 'privacy' | 'pool' | 'parking' | 'spa' | 'gardens';
 
-export interface Amenity {
+interface Amenity {
   /** Also the file name of its photo in assets/images/amenities. */
   id: AmenityId;
   name: string;

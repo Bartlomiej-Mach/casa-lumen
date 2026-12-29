@@ -1,0 +1,13 @@
+{
+  "type": "penthouse",
+  "block": "A",
+  "floor": 3,
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 164,
+  "outdoorArea": 41,
+  "price": 1060000,
+  "ready": "Q4 2027",
+  "summary": "The bedrooms have a wing of their own, away from the living room and its terrace.",
+  "plan": "../../assets/images/apartments/302.webp"
+}

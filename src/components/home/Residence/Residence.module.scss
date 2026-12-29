@@ -12,12 +12,6 @@
 }
 
 // Large screens that do not move sideways: clear of the progress bar on the left.
-@mixin beside-progress {
-  @include up('lg') {
-    padding-left: calc(var(--page-margin) + var(--logo-size) + #{rem(40)});
-  }
-}
-
 .residence {
   // Three parts: a screen, 3040 px of the frame, a screen.
   --px: calc(#{svh(100)} / 1080);

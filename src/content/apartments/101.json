@@ -1,0 +1,13 @@
+{
+  "type": "terrace",
+  "block": "A",
+  "floor": 1,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 126,
+  "outdoorArea": 18,
+  "price": 620000,
+  "ready": "Q4 2027",
+  "summary": "A long terrace runs along the living room and faces the pool.",
+  "plan": "../../assets/images/apartments/101.webp"
+}
