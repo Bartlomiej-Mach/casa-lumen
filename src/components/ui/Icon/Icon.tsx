@@ -5,14 +5,23 @@ interface Props {
   alt?: string;
   width?: number | string;
   height?: number | string;
+  /** For a file with several drawings: the id of one <symbol>. */
+  part?: string;
   className?: string | undefined;
 }
 
 /**
  * Shows an SVG file that keeps currentColor and our CSS variables, which <img> cannot do.
- * The file needs id="icon" and a viewBox on its <svg> element.
+ * The file needs id="icon" and a viewBox on its <svg> element, or on each <symbol>.
  */
-export default function Icon({ src, alt, width = 24, height = width, className }: Props) {
+export default function Icon({
+  src,
+  alt,
+  width = 24,
+  height = width,
+  part = 'icon',
+  className,
+}: Props) {
   return (
     <svg
       className={className}
@@ -20,7 +29,7 @@ export default function Icon({ src, alt, width = 24, height = width, className }
       height={height}
       {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}
     >
-      <use href={`${src}#icon`} />
+      <use href={`${src}#${part}`} />
     </svg>
   );
 }

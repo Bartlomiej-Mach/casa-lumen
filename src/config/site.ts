@@ -16,7 +16,15 @@ export const navigation = [
 export const contact = {
   /** Not a real number: no Spanish area code starts with zeros. */
   phone: { label: '+34 (000) 123-456', href: 'tel:+34000123456' },
+  whatsapp: { label: 'WhatsApp', href: 'https://wa.me/34000123456' },
+  email: 'hello@casalumen.example',
   office: 'Sales office',
   address: ['Camino de la Luz 8', 'Costa Lumen, Spain'],
-  hours: 'Monday to Friday, 9:00–18:00',
+  hours: 'Daily 09:00 – 19:00',
+  /** The residence is not real, so these open the front pages of the services. */
+  socials: [
+    { label: 'In', name: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'Fb', name: 'Facebook', href: 'https://www.facebook.com/' },
+    { label: 'Ig', name: 'Instagram', href: 'https://www.instagram.com/' },
+  ],
 } as const;

@@ -1,8 +1,14 @@
 ---
 import ContactDetails from '~/components/contact/ContactDetails/ContactDetails';
+import OfficeMap from '~/components/contact/OfficeMap/OfficeMap';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contact" description="Call or visit the sales office of Casa Lumen.">
-  <ContactDetails />
+<BaseLayout
+  title="Contact"
+  description="Write to, call or visit the sales office of Casa Lumen."
+  overlayHeader="page"
+>
+  <ContactDetails client:load />
+  <OfficeMap client:idle />
 </BaseLayout>

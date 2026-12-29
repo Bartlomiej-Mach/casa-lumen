@@ -1,0 +1,199 @@
+@use 'abstracts' as *;
+
+// The drawing is 1920 x 1080, see px(). Large screens show all of it.
+// Phones and tablets: 80% of its size, cut around the office like the 390 x 600 frame in Figma.
+.map {
+  --px: #{rem(0.8)};
+  // What is cut off at the top.
+  --cut: 229;
+
+  position: relative;
+  height: px(750);
+  overflow: clip;
+
+  @include up('lg') {
+    --px: calc(100vw / 1920);
+    --cut: 0;
+
+    height: px(1080);
+  }
+
+  @include motion-ok {
+    animation: appear 1400ms ease-out 600ms backwards;
+  }
+}
+
+.plane {
+  position: absolute;
+  top: calc(var(--cut) * -1 * var(--px));
+  // The office in the middle, but never past the right edge of the drawing.
+  left: max(100% - #{px(1920)}, 50% - #{px(1031)});
+  width: px(1920);
+  height: px(1080);
+
+  @include up('lg') {
+    left: 0;
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+// Fades in from the page colour at the top.
+.land {
+  mask-image: linear-gradient(
+    transparent calc(var(--cut) * var(--px)),
+    #000 calc((var(--cut) + 200) * var(--px))
+  );
+}
+
+// The two lower layers of the sea move slowly, each at its own pace. The first one holds the shore.
+.middle,
+.deep {
+  @include motion-ok {
+    animation: swell 5s ease-in-out infinite alternate;
+  }
+}
+
+.deep {
+  --swell: #{px(20)};
+
+  animation-duration: 7s;
+}
+
+// There is no room for the names on small screens.
+.names {
+  display: none;
+
+  @include up('lg') {
+    display: block;
+  }
+
+  > li {
+    position: absolute;
+    top: px(var(--y));
+    left: px(var(--x));
+    white-space: nowrap;
+    translate: 0 -50%;
+  }
+
+  span {
+    display: block;
+  }
+}
+
+.place {
+  padding-left: rem(13);
+
+  // The dot, with its centre on the place.
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - #{rem(5)});
+    left: rem(-5);
+    width: rem(10);
+    height: rem(10);
+    border-radius: 50%;
+    background: currentcolor;
+  }
+}
+
+.names .byOffice {
+  @media (width < 90rem) {
+    display: none;
+  }
+}
+
+.street {
+  --x: 1014;
+  --y: 448;
+
+  color: var(--color-action);
+}
+
+.names .bay {
+  --x: 960;
+  --y: 971;
+
+  translate: -50% -50%;
+
+  > span {
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+  }
+}
+
+// Its lower end is the tip of the card, just above the building.
+.office {
+  position: absolute;
+  bottom: calc(100% - #{px(601)});
+  left: px(1031);
+  translate: -50%;
+}
+
+.card {
+  --logo-size: #{rem(30)};
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(24);
+  width: rem(270);
+  min-height: rem(78);
+  margin-bottom: rem(13);
+  padding: rem(12) rem(30) rem(12) rem(24);
+  border-radius: var(--radius);
+  background: var(--midnight);
+
+  p {
+    display: grid;
+    gap: rem(2);
+    white-space: nowrap;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: calc(50% - #{rem(14)});
+    width: rem(28);
+    height: rem(13);
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+}
+
+.socials {
+  display: none;
+
+  @include up('lg') {
+    position: absolute;
+    top: px(319);
+    left: px(252);
+    display: block;
+    padding-block: rem(16);
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-pill);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: rem(54);
+    height: rem(44);
+    text-decoration: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes swell {
+  to {
+    translate: 0 var(--swell, #{px(12)});
+  }
+}

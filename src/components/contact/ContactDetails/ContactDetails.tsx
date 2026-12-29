@@ -1,28 +1,47 @@
-import Button from '~/components/ui/Button/Button';
-import Section from '~/components/ui/Section/Section';
+import PagePath from '~/components/layout/PagePath/PagePath';
+import RollingText from '~/components/ui/RollingText/RollingText';
+import SplitWords from '~/components/ui/SplitWords/SplitWords';
 import { contact } from '~/config/site';
 import styles from './ContactDetails.module.scss';
 
+/** Top of the page: a large title and three ways to reach the office. */
 export default function ContactDetails() {
   return (
-    <Section>
-      <h1 className="text-section">Contact</h1>
-      <p className="text-tagline">Call us and choose a day to see the homes.</p>
+    <section className={styles.section} aria-labelledby="contact-us-title">
+      <PagePath items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+
+      <h1 id="contact-us-title" className={styles.title}>
+        <SplitWords isMasked byLetter>
+          Contact us
+        </SplitWords>
+      </h1>
+
       <dl className={styles.details}>
         <div>
-          <dt>Phone</dt>
-          <dd>{contact.phone.label}</dd>
+          <dt>Write to us</dt>
+          <dd>
+            <a href={`mailto:${contact.email}`}>
+              <RollingText>{contact.email}</RollingText>
+            </a>
+          </dd>
         </div>
         <div>
           <dt>{contact.office}</dt>
-          <dd>{contact.address.join(', ')}</dd>
+          {contact.address.map((line) => (
+            <dd key={line}>{line}</dd>
+          ))}
         </div>
         <div>
-          <dt>Opening hours</dt>
-          <dd>{contact.hours}</dd>
+          <dt>Talk to us</dt>
+          {[contact.phone, contact.whatsapp].map(({ label, href }) => (
+            <dd key={label}>
+              <a href={href}>
+                <RollingText>{label}</RollingText>
+              </a>
+            </dd>
+          ))}
         </div>
       </dl>
-      <Button href={contact.phone.href}>Call the office</Button>
-    </Section>
+    </section>
   );
 }

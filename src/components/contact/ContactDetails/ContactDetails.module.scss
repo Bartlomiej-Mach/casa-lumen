@@ -1,17 +1,80 @@
 @use 'abstracts' as *;
 
+// Figma 102-2581, 1920 x 1700. Next to it the phone, 390 x 1220.
+.section {
+  display: grid;
+  justify-items: center;
+  padding: calc(var(--header-height) + #{rem(16)}) var(--page-margin) #{fluid(72, 134)};
+  text-align: center;
+
+  @include up('lg') {
+    padding-top: rem(140);
+  }
+}
+
+.title {
+  font-size: min(14vw, #{fluid(55, 158)});
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .details {
   display: grid;
-  gap: rem(24);
+  gap: rem(32);
+  width: 100%;
+  max-width: rem(1644);
+  margin-top: #{fluid(48, 95)};
+
+  @include up('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(16);
+  }
 
   dt {
-    color: var(--color-tag);
-    font-size: var(--text-label-sm);
-    font-weight: 600;
+    margin-bottom: rem(8);
+    font-weight: 500;
   }
 
   dd {
-    font: 400 var(--text-h3) / 1.3 var(--font-heading);
-    font-variant-numeric: lining-nums;
+    font-size: #{fluid(18, 20)};
+    line-height: 1.5;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+// When the page opens: the title letter by letter, then the columns from the left.
+@include motion-ok {
+  .title [data-letter] {
+    animation: rise 1200ms var(--ease-soft) calc(250ms + var(--letter) * 45ms) backwards;
+  }
+
+  .details > div {
+    animation: enter 1000ms var(--ease-soft) calc(700ms + var(--order, 0) * 110ms) backwards;
+
+    &:nth-child(2) {
+      --order: 1;
+    }
+
+    &:nth-child(3) {
+      --order: 2;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(140%);
+  }
+}
+
+@keyframes enter {
+  from {
+    translate: 0 #{rem(48)};
+    opacity: 0;
   }
 }
