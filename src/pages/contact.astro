@@ -4,14 +4,15 @@ import OfficeMap from '~/components/contact/OfficeMap/OfficeMap';
 import Contact from '~/components/layout/Contact/Contact';
 import Evenings from '~/components/layout/Evenings/Evenings';
 import { getEveningsPhoto } from '~/components/layout/Evenings/Evenings.images';
+import { contact } from '~/config/site';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
 const evenings = await getEveningsPhoto();
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Write to, call or visit the sales office of Casa Lumen."
+  title="Contact the sales office"
+  description={`Write to, call or visit the sales office of Casa Lumen at ${contact.address.join(', ')}. ${contact.hours}.`}
   overlayHeader="page"
 >
   <ContactDetails client:load />

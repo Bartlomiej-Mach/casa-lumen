@@ -1,6 +1,8 @@
 export const site = {
   name: 'Casa Lumen',
   tagline: 'A home full of light',
+  /** Title of the home page in search results and link previews. */
+  headline: 'Mediterranean apartments by the sea',
   description:
     'Casa Lumen is a Mediterranean residence of sunlit apartments built from local stone, a few steps from the sea.',
   conceptNote: 'Concept project, not a real residence',

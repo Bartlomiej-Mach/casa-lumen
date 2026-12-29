@@ -17,8 +17,8 @@ const [apartments, photos, evenings] = await Promise.all([
 ---
 
 <BaseLayout
-  title="Apartments"
-  description="Browse the apartments for sale at Casa Lumen."
+  title="Apartments for sale by the sea"
+  description={`Browse ${apartments.length} sunlit apartments at Casa Lumen, from garden homes to penthouses with a terrace. Filter them by type and number of bedrooms.`}
   overlayHeader="page"
 >
   <ApartmentList client:load apartments={apartments} photos={photos} />

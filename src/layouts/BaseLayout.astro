@@ -13,9 +13,11 @@ interface Props {
   overlayHeader?: 'photo' | 'page';
   /** The page that says an address does not exist has none. */
   hasFooter?: boolean;
+  /** Keeps the page out of search results. */
+  isHidden?: boolean;
 }
 
-const { title, description, overlayHeader, hasFooter = true } = Astro.props;
+const { title, description, overlayHeader, hasFooter = true, isHidden } = Astro.props;
 const menuPhoto = await getMenuPhoto();
 ---
 
@@ -38,7 +40,7 @@ const menuPhoto = await getMenuPhoto();
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-lora" preload={[{ style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--font-manrope" preload={[{ subset: 'latin' }]} />
-    <Seo title={title} description={description} />
+    <Seo title={title} description={description} isHidden={isHidden} />
     <slot name="head" />
   </head>
   <body>
