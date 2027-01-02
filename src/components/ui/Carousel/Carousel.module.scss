@@ -1,10 +1,14 @@
 @use 'abstracts' as *;
 
-.carousel {
+// Without weight, so that the layout of a section always wins. The build may load this file after
+// the styles of the section, and then an equal rule here would replace them.
+:where(.carousel) {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
 
+.carousel {
   > * {
     grid-column: 1;
   }
